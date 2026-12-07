@@ -5,10 +5,6 @@ import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
 import { probeStorage } from "../../apps/api/src/admin/system/probe-storage";
 import { newSigningSecret } from "../../apps/api/src/admin/webhooks/new-signing-secret";
 import {
-  creemApiKey,
-  creemWebhookSecret,
-} from "../../apps/api/src/billing/config";
-import {
   decryptSecret,
   encryptSecret,
 } from "../../apps/api/src/notification-preferences/secrets";
@@ -17,7 +13,6 @@ import {
   resolveGithubPrivateKey,
 } from "../../apps/api/src/plugins/github/utils/github-app";
 import { assertStorageConfigured } from "../../apps/api/src/storage/s3";
-import getSettings from "../../apps/api/src/utils/get-settings";
 import { getGithubSsoOAuthCredentials } from "../../apps/api/src/utils/github-sso-env";
 import { verifyTurnstile } from "../../apps/api/src/utils/verify-turnstile";
 
@@ -31,8 +26,6 @@ const secretNames = [
   "NOTIFICATION_SECRET_ENCRYPTION_KEY",
   "S3_ACCESS_KEY_ID",
   "S3_SECRET_ACCESS_KEY",
-  "CREEM_API_KEY",
-  "CREEM_WEBHOOK_SECRET",
 ];
 const keys = [
   ...secretNames,
@@ -155,13 +148,6 @@ describe("secrets read from _FILE variables", () => {
     });
   });
 
-  it("reads Creem billing secrets from files", () => {
-    secretFile("CREEM_API_KEY", "creem-key");
-    secretFile("CREEM_WEBHOOK_SECRET", "creem-webhook");
-    expect(creemApiKey()).toBe("creem-key");
-    expect(creemWebhookSecret()).toBe("creem-webhook");
-  });
-
   it("skips GitHub App secret files when the app is not configured", () => {
     missingSecretFile("GITHUB_PRIVATE_KEY");
     missingSecretFile("GITHUB_WEBHOOK_SECRET");
@@ -183,13 +169,6 @@ describe("secrets read from _FILE variables", () => {
       clientId: "",
       clientSecret: "",
     });
-  });
-
-  it("keeps settings available when a billing secret file is broken", () => {
-    process.env.KANEO_CLOUD = "true";
-    missingSecretFile("CREEM_API_KEY");
-    expect(getSettings().billingEnabled).toBe(false);
-    expect(() => creemApiKey()).toThrow("CREEM_API_KEY_FILE could not be read");
   });
 
   it("keeps S3 secret file paths out of upload errors", () => {

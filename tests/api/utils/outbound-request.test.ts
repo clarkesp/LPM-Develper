@@ -9,7 +9,6 @@ import {
   vi,
 } from "vite-plus/test";
 import { postToGenericWebhook } from "../../../apps/api/src/plugins/generic-webhook/client";
-import { postToTelegram } from "../../../apps/api/src/plugins/telegram/client";
 import {
   safeOutboundError,
   sendOutboundRequest,
@@ -134,13 +133,15 @@ describe("outbound notification transport", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockRejectedValue(
-        new Error(`Cannot reach https://api.telegram.org/bot${secret}`, {
+        new Error(`Cannot reach https://api.example.com/bot${secret}`, {
           cause: { token: secret },
         }),
       ),
     );
     try {
-      await postToTelegram(secret, { chat_id: "chat", text: "private" });
+      await sendOutboundRequest(`https://api.example.com/bot${secret}/send`, {
+        body: "private",
+      });
       expect.fail("Request should fail");
     } catch (error) {
       expect(error).toMatchObject({ reason: "network" });
@@ -149,22 +150,5 @@ describe("outbound notification transport", () => {
       expect(safeOutboundError(error)).toBe("Outbound request failed: network");
     }
     expect(safeOutboundError(new Error(secret))).not.toContain(secret);
-  });
-  it("does not expose Telegram's untrusted response description", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi
-        .fn()
-        .mockResolvedValue(
-          new Response(
-            JSON.stringify({ ok: false, description: "secret-value" }),
-          ),
-        ),
-    );
-    await expect(
-      postToTelegram("token", { chat_id: "chat", text: "text" }),
-    ).rejects.toMatchObject({
-      message: "Outbound request failed: response",
-    });
   });
 });

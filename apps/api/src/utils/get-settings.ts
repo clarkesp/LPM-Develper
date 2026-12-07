@@ -1,6 +1,5 @@
 import { isSmtpConfigured } from "@kaneo/email";
 import { config } from "dotenv-mono";
-import { isBillingEnabled } from "../billing/config";
 import {
   DEFAULT_STORED_SETTINGS,
   type InstanceSettings,
@@ -16,15 +15,6 @@ import { isGithubSsoConfigured } from "./github-sso-env";
 import { isCloud } from "./is-cloud";
 
 config();
-
-// Billing configuration must not prevent the login screen from loading.
-function isBillingAvailable() {
-  try {
-    return isBillingEnabled();
-  } catch {
-    return false;
-  }
-}
 
 function getSettings(
   instance: InstanceSettings = resolveInstanceSettings(
@@ -65,7 +55,6 @@ function getSettings(
     customOAuthLogoutUrl: process.env.CUSTOM_OAUTH_LOGOUT_URL || null,
     customOAuthManagedProfileFields: parseManagedProfileFields(),
     customOAuthAccountUrl: parseCustomOAuthAccountUrl(),
-    billingEnabled: isBillingAvailable(),
   };
 }
 

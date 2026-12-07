@@ -1,6 +1,6 @@
 {
 	"common": {
-		"appName": "Kaneo",
+		"appName": "LPM",
 		"actions": {
 			"cancel": "İptal",
 			"close": "Kapat",
@@ -192,7 +192,8 @@
 				"use_a_permanent_email_address_disposable_addresses_cannot_create_accounts_": "Kalıcı bir e-posta adresi kullanın. Geçici adreslerle hesap oluşturulamaz."
 			},
 			"instanceStatusError": "Sunucuya ulaşılamadı. Lütfen birazdan tekrar deneyin.",
-			"heading": "Kaneo'ya giriş yapın",
+			"heading": "LPM'ya giriş yapın",
+			"devLogin": "Continue with dev login",
 			"submitPassword": "Giriş yap",
 			"invitation": {
 				"title": "{{inviterName}} sizi {{workspaceName}} çalışma alanına davet etti",
@@ -200,7 +201,7 @@
 				"description": "Davetin gönderildiği e-posta adresiyle giriş yapın. Hemen ardından çalışma alanına katılacaksınız."
 			},
 			"footer": {
-				"newHere": "Kaneo'da yeni misiniz?",
+				"newHere": "LPM'da yeni misiniz?",
 				"createAccount": "Hesap oluştur",
 				"inviteOnly": "Burada hesaplar yalnızca davetle oluşturulur. Bir yöneticiden davet isteyin.",
 				"providerSignUp": "Yeni misiniz? Hesap oluşturmak için yukarıdaki sağlayıcılardan biriyle giriş yapın.",
@@ -258,7 +259,7 @@
 			"toggleMessage": "Zaten hesabınız var mı?",
 			"toggleLink": "Giriş yap",
 			"instanceStatusError": "Sunucuya ulaşılamadı. Lütfen birazdan tekrar deneyin.",
-			"instanceAdminTitle": "Kaneo örneğinizi kurun",
+			"instanceAdminTitle": "LPM örneğinizi kurun",
 			"instanceAdminSubtitle": "Bu hesap, tam erişime sahip örnek yöneticisi olur.",
 			"heading": "Hesabınızı oluşturun",
 			"submitPassword": "Hesap oluştur",
@@ -312,7 +313,7 @@
 				"acceptFailed": "Davet kabul edilemedi",
 				"acceptSuccess": "Davet kabul edildi! Aramıza hoş geldiniz."
 			},
-			"description": "{{inviterName}} sizi Kaneo'daki bu çalışma alanına davet etti.",
+			"description": "{{inviterName}} sizi LPM'daki bu çalışma alanına davet etti.",
 			"invitedBy": "Davet eden",
 			"sentTo": "Gönderildiği adres",
 			"signedInAs": "Giriş yapılan hesap",
@@ -320,7 +321,7 @@
 			"notNow": "Şimdi değil",
 			"join": "Çalışma alanına katıl",
 			"switchAccount": "Hesap değiştir",
-			"goToKaneo": "Kaneo'ya git",
+			"goToKaneo": "LPM'ya git",
 			"mismatch": {
 				"title": "Farklı bir e-postayla giriş yaptınız",
 				"description": "Bu davet {{invitedEmail}} adresine gönderildi. {{email}} hesabıyla giriş yaptınız."
@@ -339,7 +340,7 @@
 			}
 		},
 		"onboarding": {
-			"pageTitle": "Kaneo'ya Hoş Geldiniz",
+			"pageTitle": "LPM'ya Hoş Geldiniz",
 			"workspaceName": "Çalışma alanı adı",
 			"workspaceNamePlaceholder": "örn. Acme Inc, Ekibim",
 			"toast": {
@@ -364,11 +365,6 @@
 					"sent_other": "{{count}} invitations sent",
 					"skip": "Skip for now"
 				},
-				"plan": {
-					"continueTrial": "Start free trial",
-					"recommended": "Recommended",
-					"trialUsed": "You've already used your free trial. Pick a plan to start creating projects and tasks."
-				},
 				"usageLabel": "Who will use this workspace?",
 				"usageSolo": "Just me",
 				"usageSoloDescription": "Keep track of your own work",
@@ -387,7 +383,7 @@
 				},
 				"invite": {
 					"title": "Ekibinizi davet edin",
-					"description": "Kaneo herkes dahil olduğunda en iyi şekilde çalışır. İnsanları e-postayla davet etmek için kenar çubuğunda **Üyeler** bölümünü açın."
+					"description": "LPM herkes dahil olduğunda en iyi şekilde çalışır. İnsanları e-postayla davet etmek için kenar çubuğunda **Üyeler** bölümünü açın."
 				},
 				"integrations": {
 					"title": "GitHub, GitLab veya Gitea bağlayın",
@@ -423,22 +419,6 @@
 				"send_one": "{{count}} davet gönder",
 				"send_other": "{{count}} davet gönder",
 				"sendNone": "Davet gönder"
-			},
-			"plan": {
-				"title": "Nasıl başlamak istersiniz?",
-				"descriptionTrial_one": "Her plan sınırsız proje ve görev içerir. {{name}} çalışma alanını {{count}} gün ücretsiz deneyin veya hemen abone olun.",
-				"descriptionTrial_other": "Her plan sınırsız proje ve görev içerir. {{name}} çalışma alanını {{count}} gün ücretsiz deneyin veya hemen abone olun.",
-				"choose": "Bir plan seçin",
-				"description": {
-					"team": "Sınırsız üye, rol ve izin",
-					"personal": "Tek kişi için"
-				},
-				"perUserMonth": "kullanıcı başına / ay",
-				"perMonth": "aylık",
-				"subscribe": "{{plan}} planına abone ol",
-				"checkout": "Ödemeye geç",
-				"trialNote": "Deneme için kart gerekmez. Ödemeler Creem tarafından işlenir.",
-				"paymentNote": "Ödemeler Creem tarafından işlenir."
 			},
 			"ready": {
 				"title": "{{name}} hazır",
@@ -511,7 +491,7 @@
 		"device": {
 			"connect": {
 				"title": "Cihaz bağlayın",
-				"description": "Kaneo hesabınıza bağlamak için terminalinizde veya uygulamanızda gösterilen kodu girin.",
+				"description": "LPM hesabınıza bağlamak için terminalinizde veya uygulamanızda gösterilen kodu girin.",
 				"label": "Cihaz kodu",
 				"submit": "Devam et",
 				"noCode": "Henüz kodunuz yok mu? Önce uygulamanızdan giriş yapmaya başlayın.",
@@ -545,7 +525,7 @@
 				"description": "Onaylamak için hemen buraya geri döneceksiniz.",
 				"submit": "Giriş yap"
 			},
-			"openApp": "Open Kaneo"
+			"openApp": "Open LPM"
 		},
 		"mcp": {
 			"authorize": {
@@ -618,7 +598,7 @@
 		"notificationsPage": {
 			"pageTitle": "Bildirimler",
 			"title": "Bildirimler",
-			"subtitle": "Kaneo'nun sizi neler hakkında bilgilendirdiği ve size nereden ulaştığı.",
+			"subtitle": "LPM'nun sizi neler hakkında bilgilendirdiği ve size nereden ulaştığı.",
 			"statusConnected": "Bağlı",
 			"statusPaused": "Duraklatıldı",
 			"emailTitle": "E-posta",
@@ -651,7 +631,7 @@
 			"webhookUrlPlaceholder": "https://example.com/webhooks/kaneo",
 			"webhookSecretPlaceholder": "İsteğe bağlı paylaşılan gizli anahtar",
 			"webhookSecretHintConfigured": "Bir imzalama gizli anahtarı zaten yapılandırılmış ({{masked}}). Değiştirmek için yeni bir tane girin.",
-			"webhookSecretHintOptional": "Bir gizli anahtar ayarlandığında Kaneo istek gövdesini imzalar.",
+			"webhookSecretHintOptional": "Bir gizli anahtar ayarlandığında LPM istek gövdesini imzalar.",
 			"connectWebhook": "Webhook bağla",
 			"allProjects": "Tüm projeler",
 			"noProjectsInWorkspace": "Bu çalışma alanında henüz proje yok.",
@@ -689,7 +669,7 @@
 			"saveEventPreferences": "Bildirim türlerini kaydet",
 			"channelNotConnected": "Bağlı değil",
 			"channelOff": "Kapalı",
-			"channelsDescription": "Bildirimler her zaman Kaneo'da görünür. Başka bir yerde de almak için bir kanal bağlayın.",
+			"channelsDescription": "Bildirimler her zaman LPM'da görünür. Başka bir yerde de almak için bir kanal bağlayın.",
 			"channelsTitle": "Kanallar",
 			"configure": "Yapılandır",
 			"configureChannel": "{{channel}} yapılandır",
@@ -705,7 +685,7 @@
 			"eventStatusChangesHint": "Taleplerinizden biri başka bir sütuna taşındığında.",
 			"eventTaskAssignmentsHint": "Biri size bir talep atadığında.",
 			"loadFailed": "Bildirim ayarları yüklenemedi.",
-			"onlyInKaneo": "Yalnızca Kaneo'da",
+			"onlyInKaneo": "Yalnızca LPM'da",
 			"optional": "İsteğe bağlı",
 			"projectCount_one": "{{count}} proje",
 			"projectCount_other": "{{count}} proje",
@@ -731,14 +711,14 @@
 			"statusSending": "Gönderiliyor",
 			"stopping": "Durduruluyor...",
 			"stopSending": "Göndermeyi durdur",
-			"stopSendingDescription": "Bu çalışma alanındaki bildirimler yalnızca Kaneo'da görünecek.",
+			"stopSendingDescription": "Bu çalışma alanındaki bildirimler yalnızca LPM'da görünecek.",
 			"stopSendingTitle": "{{workspaceName}} için gönderim durdurulsun mu?",
 			"workspacesDescription": "Kanallarınızı hangi çalışma alanlarının ve projelerin kullanabileceğini seçin.",
 			"workspacesTitle": "Çalışma alanları"
 		},
 		"preferencesPage": {
 			"title": "Tercihler",
-			"subtitle": "Kaneo'nun sizin için nasıl göründüğü ve çalıştığı.",
+			"subtitle": "LPM'nun sizin için nasıl göründüğü ve çalıştığı.",
 			"appearanceTitle": "Genel",
 			"theme": "Tema",
 			"selectTheme": "Tema seçin",
@@ -782,7 +762,7 @@
 		"developerPage": {
 			"pageTitle": "API anahtarları",
 			"title": "API anahtarları",
-			"subtitle": "Betikler, CLI ve MCP istemcileri Kaneo'yu sizin adınıza kullanabilir.",
+			"subtitle": "Betikler, CLI ve MCP istemcileri LPM'yu sizin adınıza kullanabilir.",
 			"unnamedKey": "Adsız",
 			"emptyDescription": "CLI, bir MCP istemcisi veya kendi betikleriniz için bir anahtar oluşturun.",
 			"emptyTitle": "Henüz API anahtarı yok",
@@ -940,16 +920,8 @@
 			"githubSectionSubtitle": "Talepleri GitHub sorunlarıyla senkronize edin ve çift yönlü senkronizasyonu etkinleştirin.",
 			"giteaSectionTitle": "Gitea Entegrasyonu",
 			"giteaSectionSubtitle": "Talepleri kendi sunucunuzda barındırılan bir Gitea örneğiyle senkronize edin (sorunlar, PR'lar, webhook'lar).",
-			"discordSectionTitle": "Discord Entegrasyonu",
-			"discordSectionSubtitle": "Proje talep güncellemelerini bir webhook ile Discord kanalına gönderin.",
 			"genericWebhookSectionTitle": "Webhook'lar",
 			"genericWebhookSectionSubtitle": "Proje talep olaylarını JSON olarak herhangi bir HTTP uç noktasına gönderin.",
-			"slackSectionTitle": "Slack Entegrasyonu",
-			"slackSectionSubtitle": "Proje talep güncellemelerini gelen bir webhook ile Slack kanalına gönderin.",
-			"telegramSectionTitle": "Telegram Entegrasyonu",
-			"telegramSectionSubtitle": "Proje talep güncellemelerini bir bot ile Telegram sohbetine veya konusuna gönderin.",
-			"mattermostSectionSubtitle": "Send project task updates into a Mattermost channel with an incoming webhook.",
-			"mattermostSectionTitle": "Mattermost Integration",
 			"gitlabSectionSubtitle": "Talepleri GitLab.com veya kendi yönettiğiniz bir sunucuyla senkronize edin.",
 			"gitlabSectionTitle": "GitLab Integration",
 			"codeHostingTitle": "Kod barındırma",
@@ -959,8 +931,7 @@
 			"connect": "Bağla",
 			"configure": "Yapılandır",
 			"done": "Bitti",
-			"turnedOffByAdmin": "Turned off by an administrator",
-			"tangledSectionSubtitle": "Link Tangled branches to tasks and automate task status."
+			"turnedOffByAdmin": "Turned off by an administrator"
 		},
 		"projectVisibility": {
 			"pageTitle": "Proje Görünürlüğü",
@@ -1027,11 +998,11 @@
 				"removeError": "GitHub entegrasyonu kaldırılamadı",
 				"issuesImported": "Sorunlar başarıyla içe aktarıldı",
 				"importError": "Sorunlar içe aktarılamadı",
-				"commentOnEnabled": "Kaneo yeni sorunlara talep bağlantısıyla yorum yapacak",
+				"commentOnEnabled": "LPM yeni sorunlara talep bağlantısıyla yorum yapacak",
 				"commentOnDisabled": "Yeni sorunlardaki talep bağlantısı yorumları kapatıldı",
 				"settingsUpdateError": "GitHub entegrasyonu güncellenemedi"
 			},
-			"commentTaskLinkTitle": "Yeni sorunlara Kaneo bağlantısıyla yorum yap",
+			"commentTaskLinkTitle": "Yeni sorunlara LPM bağlantısıyla yorum yap",
 			"commentTaskLinkHint": "Böylece GitHub kullanıcıları doğrudan talebe gidebilir.",
 			"updatePermissions": "İzinleri güncelle",
 			"installGithubApp": "GitHub Uygulamasını Kur",
@@ -1048,9 +1019,9 @@
 			"linkAccountTitle": "GitHub hesabınızı bağlayın",
 			"linked": "Bağlandı",
 			"linkGithub": "GitHub'ı bağla",
-			"verifyMissingPermissions": "Kaneo GitHub uygulamasında eksik izinler var: {{list}}.",
-			"verifyNotInstalled": "Kaneo GitHub uygulaması bu depoya kurulu değil.",
-			"verifyReady": "Kaneo GitHub uygulaması gereken izinlerle kurulu.",
+			"verifyMissingPermissions": "LPM GitHub uygulamasında eksik izinler var: {{list}}.",
+			"verifyNotInstalled": "LPM GitHub uygulaması bu depoya kurulu değil.",
+			"verifyReady": "LPM GitHub uygulaması gereken izinlerle kurulu.",
 			"workflowHint": "Pull request'ler açıldığında veya birleştirildiğinde talepleri taşımak için",
 			"workflowLink": "İş akışı"
 		},
@@ -1068,13 +1039,13 @@
 				"removeError": "Gitea entegrasyonu kaldırılamadı",
 				"issuesImported": "Sorunlar başarıyla içe aktarıldı",
 				"importError": "Sorunlar içe aktarılamadı",
-				"commentOnEnabled": "Kaneo yeni sorunlara talep bağlantısıyla yorum yapacak",
+				"commentOnEnabled": "LPM yeni sorunlara talep bağlantısıyla yorum yapacak",
 				"commentOnDisabled": "Yeni sorunlardaki talep bağlantısı yorumları kapatıldı",
 				"settingsUpdateError": "Gitea entegrasyonu güncellenemedi"
 			},
-			"commentTaskLinkTitle": "Yeni sorunlara Kaneo bağlantısıyla yorum yap",
+			"commentTaskLinkTitle": "Yeni sorunlara LPM bağlantısıyla yorum yap",
 			"commentTaskLinkHint": "Böylece Gitea kullanıcıları doğrudan talebe gidebilir.",
-			"webhookHint": "Değişikliklerin Kaneo'ya yansıması için bu webhook'u depo ayarlarına ekleyin.",
+			"webhookHint": "Değişikliklerin LPM'ya yansıması için bu webhook'u depo ayarlarına ekleyin.",
 			"baseUrlLabel": "Gitea URL'si",
 			"tokenLabel": "Kişisel erişim belirteci",
 			"tokenPlaceholder": "Belirteci yapıştır",
@@ -1086,42 +1057,6 @@
 			"browseEmpty": "Bu belirteç hiçbir depoyu göremiyor.",
 			"chooseRepositoryDescription": "Depoyu owner/name biçiminde yazın veya listeden seçin.",
 			"webhookEvents": "Push, pull request, sorun, sorun yorumu ve create olaylarını açın."
-		},
-		"slackIntegration": {
-			"validation": {
-				"webhookInvalid": "Geçerli bir Slack webhook URL'si girin"
-			},
-			"toast": {
-				"saved": "Slack entegrasyonu başarıyla kaydedildi",
-				"saveError": "Slack entegrasyonu kaydedilemedi",
-				"enabled": "Slack bildirimleri etkinleştirildi",
-				"disabled": "Slack bildirimleri duraklatıldı",
-				"updateError": "Slack entegrasyonu güncellenemedi",
-				"removed": "Slack entegrasyonu başarıyla kaldırıldı",
-				"removeError": "Slack entegrasyonu kaldırılamadı"
-			},
-			"webhookPlaceholder": "https://hooks.slack.com/services/...",
-			"webhookHint": "Slack'te bir gelen webhook oluşturun ve buraya yapıştırın.",
-			"connect": "Slack bağla",
-			"update": "Slack'i güncelle"
-		},
-		"discordIntegration": {
-			"validation": {
-				"webhookInvalid": "Geçerli bir Discord webhook URL'si girin"
-			},
-			"toast": {
-				"saved": "Discord entegrasyonu başarıyla kaydedildi",
-				"saveError": "Discord entegrasyonu kaydedilemedi",
-				"enabled": "Discord bildirimleri etkinleştirildi",
-				"disabled": "Discord bildirimleri duraklatıldı",
-				"updateError": "Discord entegrasyonu güncellenemedi",
-				"removed": "Discord entegrasyonu başarıyla kaldırıldı",
-				"removeError": "Discord entegrasyonu kaldırılamadı"
-			},
-			"webhookPlaceholder": "https://discord.com/api/webhooks/...",
-			"webhookHint": "Discord'da bir kanal webhook'u oluşturun ve buraya yapıştırın.",
-			"connect": "Discord bağla",
-			"update": "Discord'u güncelle"
 		},
 		"genericWebhookIntegration": {
 			"validation": {
@@ -1139,10 +1074,10 @@
 			},
 			"webhookLabel": "Uç nokta URL'si",
 			"webhookPlaceholder": "https://example.com/webhooks/kaneo",
-			"webhookHint": "Kaneo, etkinleştirilen her olay için JSON yükü ile POST istekleri gönderir.",
+			"webhookHint": "LPM, etkinleştirilen her olay için JSON yükü ile POST istekleri gönderir.",
 			"secretLabel": "İmzalama gizli anahtarı",
 			"secretPlaceholder": "Paylaşılan gizli anahtar",
-			"secretHint": "Kaneo her isteği bununla imzalar ve özeti X-Kaneo-Signature başlığında gönderir.",
+			"secretHint": "LPM her isteği bununla imzalar ve özeti X-LPM-Signature başlığında gönderir.",
 			"secretHintConfigured": "Mevcut gizli anahtar: {{secret}}. Değiştirmek için yenisini yapıştırın.",
 			"eventsTitle": "Şu durumlarda gönder",
 			"events": {
@@ -1162,48 +1097,14 @@
 			"connect": "Webhook bağla",
 			"reminderLeadTimeLabel": "Talebin bitiş tarihinden kaç saat önce",
 			"activeTitle": "Olaylar gönderiliyor",
-			"disconnectDescription": "Kaneo olay göndermeyi durdurur ve kayıtlı uç noktayı ve gizli anahtarı kaldırır.",
+			"disconnectDescription": "LPM olay göndermeyi durdurur ve kayıtlı uç noktayı ve gizli anahtarı kaldırır.",
 			"disconnectTitle": "Webhook bağlantısı kesilsin mi?",
 			"reminderLeadTimeAfter": "saat önce gönder",
 			"reminderLeadTimeBefore": "Hatırlatmaları talebin bitiş tarihinden"
 		},
-		"telegramIntegration": {
-			"validation": {
-				"botTokenInvalid": "Geçerli bir Telegram bot belirteci girin",
-				"chatIdRequired": "Sohbet kimliği gereklidir",
-				"threadIdInvalid": "Geçerli bir konu kimliği girin",
-				"botTokenRequiredForServer": "Enter the bot token again to use a different server",
-				"serverUrlInvalid": "Enter a valid server URL, for example https://tg.example.com"
-			},
-			"toast": {
-				"saved": "Telegram entegrasyonu başarıyla kaydedildi",
-				"saveError": "Telegram entegrasyonu kaydedilemedi",
-				"enabled": "Telegram bildirimleri etkinleştirildi",
-				"disabled": "Telegram bildirimleri duraklatıldı",
-				"updateError": "Telegram entegrasyonu güncellenemedi",
-				"removed": "Telegram entegrasyonu başarıyla kaldırıldı",
-				"removeError": "Telegram entegrasyonu kaldırılamadı"
-			},
-			"botTokenLabel": "Bot belirteci",
-			"botTokenPlaceholder": "123456789:AAExampleBotToken",
-			"botTokenHint": "BotFather ile bir bot oluşturun ve belirtecini buraya yapıştırın.",
-			"botTokenHintConfigured": "Mevcut belirteç: {{token}}",
-			"serverUrlHint": "Optional. Set this if you run your own Bot API server. Leave empty to use api.telegram.org.",
-			"serverUrlLabel": "Bot API server URL",
-			"serverUrlPlaceholder": "https://api.telegram.org",
-			"chatIdLabel": "Sohbet kimliği",
-			"chatIdPlaceholder": "-1001234567890 veya @takim_guncellemeleri",
-			"threadIdLabel": "Konu kimliği",
-			"threadIdPlaceholder": "Forum konuları için",
-			"chatLabelLabel": "Sohbet adı",
-			"chatLabelPlaceholder": "Mühendislik Güncellemeleri",
-			"connect": "Telegram bağla",
-			"botTokenSavedPlaceholder": "Kaydedildi. Değiştirmek için yeni bir belirteç yapıştırın.",
-			"loadError": "Telegram ayarları yüklenemedi."
-		},
 		"repositoryBrowser": {
 			"title": "Bir depo seçin",
-			"description": "Kaneo GitHub uygulamasının görebildiği depolar.",
+			"description": "LPM GitHub uygulamasının görebildiği depolar.",
 			"searchPlaceholder": "Depo ara",
 			"loadError": "Depolar yüklenemedi.",
 			"tryAgain": "Tekrar dene",
@@ -1522,24 +1423,6 @@
 			"sectionTitle": "Çalışma alanı etiketleri",
 			"subtitleWithWorkspace": "Etiketler {{workspaceName}} içindeki tüm projelerde ortaktır."
 		},
-		"mattermostIntegration": {
-			"connect": "Connect Mattermost",
-			"toast": {
-				"disabled": "Mattermost notifications paused",
-				"enabled": "Mattermost notifications enabled",
-				"removed": "Mattermost integration removed successfully",
-				"removeError": "Failed to remove Mattermost integration",
-				"saved": "Mattermost integration saved successfully",
-				"saveError": "Failed to save Mattermost integration",
-				"updateError": "Failed to update Mattermost integration"
-			},
-			"update": "Update Mattermost",
-			"validation": {
-				"webhookInvalid": "Enter a valid Mattermost webhook URL"
-			},
-			"webhookHint": "Mattermost'ta bir gelen webhook oluşturun ve buraya yapıştırın.",
-			"webhookPlaceholder": "https://your-mattermost-server.com/hooks/..."
-		},
 		"customFields": {
 			"createError": "Failed to create custom field.",
 			"createSuccess": "Custom field created.",
@@ -1689,7 +1572,7 @@
 				"active": "Active",
 				"deactivated": "Deactivated"
 			},
-			"subtitle": "Bu Kaneo örneğinde hesabı olan herkes.",
+			"subtitle": "Bu LPM örneğinde hesabı olan herkes.",
 			"title": "Kullanıcılar",
 			"toast": {
 				"actionError": "Failed to update user status",
@@ -1786,7 +1669,7 @@
 			"sectionTitle": "Oturum açma",
 			"submit": "Parolayı değiştir",
 			"submitting": "Değiştiriliyor...",
-			"subtitle": "Kaneo'da nasıl oturum açtığınız.",
+			"subtitle": "LPM'da nasıl oturum açtığınız.",
 			"title": "Security",
 			"updateError": "Failed to update password.",
 			"updateSuccess": "Password updated.",
@@ -1815,14 +1698,14 @@
 			"browseModalHint": "Belirtecinizin üyesi olduğu projeler.",
 			"browseNeedsCredentials": "Göz atmak için GitLab URL'sini ve bir belirteç girin.",
 			"commentTaskLinkHint": "Böylece GitLab kullanıcıları doğrudan talebe gidebilir.",
-			"commentTaskLinkTitle": "Comment a Kaneo link on issues opened in GitLab",
+			"commentTaskLinkTitle": "Comment a LPM link on issues opened in GitLab",
 			"importSectionHint": "Açık sorunları ve merge request'leri talep olarak içe aktarın.",
 			"openInGitlab": "Open {{project}} in GitLab",
 			"projectPathLabel": "Project path",
 			"searchProjects": "Proje ara",
 			"toast": {
 				"commentOnDisabled": "Task link comments on issues opened in GitLab are turned off",
-				"commentOnEnabled": "Kaneo will comment with a task link on issues opened in GitLab",
+				"commentOnEnabled": "LPM will comment with a task link on issues opened in GitLab",
 				"importError": "Failed to import issues",
 				"issuesImported": "Issues imported successfully",
 				"removed": "GitLab integration removed",
@@ -1844,7 +1727,7 @@
 				"baseUrlRequired": "GitLab base URL is required",
 				"pathInvalid": "Enter the full path, e.g. group/project"
 			},
-			"webhookHint": "Değişikliklerin Kaneo'ya yansıması için bu webhook'u proje ayarlarına ekleyin.",
+			"webhookHint": "Değişikliklerin LPM'ya yansıması için bu webhook'u proje ayarlarına ekleyin.",
 			"loadProjectsError": "Projeler yüklenemedi.",
 			"importPermissionHint": "Importing requires permission to create and update tasks.",
 			"browseEmpty": "Bu belirteç hiçbir projenin üyesi değil.",
@@ -1890,107 +1773,6 @@
 			"revoking": "İptal ediliyor…"
 		},
 		"invitationEmailFailed": "Invitation saved, but email delivery failed. Check SMTP settings and resend the invitation.",
-		"billing": {
-			"accessEnds": "Access ends",
-			"adminsOnly": "Only workspace owners and admins can manage billing.",
-			"choose": "Choose {{plan}}",
-			"choosePlan": {
-				"subtitle": "Switch anytime. Cancel whenever you like.",
-				"title": "Choose a plan"
-			},
-			"currentPlan": {
-				"title": "Current plan"
-			},
-			"disabled": "Billing isn't enabled on this instance. Self-hosted Kaneo includes every feature, free forever.",
-			"expiredCallout": {
-				"action": "Choose a plan",
-				"adminDescription": "You can still view everything, but creating and editing are paused until you choose a plan. Nothing has been deleted.",
-				"memberDescription": "You can still view everything, but creating and editing are paused until a workspace owner or admin chooses a plan.",
-				"title": "Your free trial has ended"
-			},
-			"features": {
-				"backups": "Automatic backups and updates",
-				"emailSupport": "Email support",
-				"prioritySupport": "Priority email support",
-				"roles": "Workspace roles and permissions",
-				"singleUser": "Single user",
-				"unlimitedMembers": "Unlimited team members",
-				"unlimitedProjects": "Unlimited projects and tasks"
-			},
-			"foundingFree": {
-				"badge": "Free",
-				"description": "This workspace has free access to Kaneo Cloud as an early supporter. Thank you for being here from the start.",
-				"title": "Founding Free"
-			},
-			"interval": {
-				"annual": "Annual",
-				"annualBadge": "2 months free",
-				"monthly": "Monthly"
-			},
-			"manage": "Manage billing",
-			"mostPopular": "Most popular",
-			"opening": "Opening...",
-			"pageTitle": "Billing",
-			"plans": {
-				"personal": {
-					"name": "Personal",
-					"tagline": "For individuals"
-				},
-				"team": {
-					"name": "Team",
-					"tagline": "For teams working together"
-				}
-			},
-			"portalHint": "Faturalar, ödeme yöntemi ve iptal işlemleri Creem üzerinden yönetilir.",
-			"price": {
-				"billedMonthly": "Billed monthly",
-				"billedYearly": "{{price}} / month, billed yearly",
-				"billedYearlyPerUser": "{{price}} / user / month, billed yearly",
-				"perMonth": "/ month",
-				"perUserMonth": "/ user / month",
-				"perUserYear": "/ user / year",
-				"perYear": "/ year"
-			},
-			"processedBy": "Payments are securely processed by Creem. Prices exclude tax where applicable.",
-			"renews": "Renews",
-			"seats_one": "{{count}} seat",
-			"seats_other": "{{count}} seats",
-			"starting": "Starting...",
-			"status": {
-				"active": "Active",
-				"canceled": "Canceled",
-				"expired": "Expired",
-				"past_due": "Payment past due",
-				"paused": "Paused",
-				"scheduled_cancel": "Cancels soon",
-				"trialing": "Trial"
-			},
-			"subtitle": "{{workspace}} için planınız.",
-			"trial": {
-				"activeTitle": "Free trial",
-				"expiredDescription": "Subscribe to a plan below to keep creating and editing. Your data stays safe and exportable in the meantime.",
-				"expiredTitle": "Your trial has ended",
-				"noDate": "Choose a plan below to continue after your trial.",
-				"badgeDaysLeft_one": "{{count}} gün kaldı",
-				"badgeDaysLeft_other": "{{count}} gün kaldı"
-			},
-			"trialCard": {
-				"activeDescription": "Upgrade anytime to keep your workspace after the trial.",
-				"choosePlan": "Choose a plan",
-				"daysLeft_one": "{{count}} day left in trial",
-				"daysLeft_other": "{{count}} days left in trial",
-				"dismiss": "Dismiss",
-				"ended": "Trial ended",
-				"endingDescription": "Pick a plan now so your team isn't interrupted.",
-				"expiredDescription": "Subscribe to keep creating and editing.",
-				"viewPlans": "View plans"
-			},
-			"openFailed": "Couldn't open billing for this workspace",
-			"checkoutSuccess": {
-				"title": "Abone olduğunuz için teşekkürler",
-				"description": "Ödeme alındı. Aşağıdaki plan onaylandığında güncellenecek."
-			}
-		},
 		"workspacePlugins": {
 			"empty": {
 				"description": "Eklentiler, örnek yöneticisi tarafından kaneo.config.ts dosyasına eklenir. Yüklenen eklentiler burada görünür ve çalışma alanı yöneticileri bunları etkinleştirebilir.",
@@ -2040,8 +1822,8 @@
 			"filtered": "Only matching labels",
 			"impact": "{{matching}} of {{total}} tasks match. {{create}} tasks will be exported, {{pause}} links will pause, and {{review}} links need review to resume.",
 			"impactTitle": "What will change",
-			"incoming": "Repository → Kaneo",
-			"incomingHint": "Choose which issues can be imported or create tasks. Use exact repository label names. Existing links follow the Kaneo task rule.",
+			"incoming": "Repository → LPM",
+			"incomingHint": "Choose which issues can be imported or create tasks. Use exact repository label names. Existing links follow the LPM task rule.",
 			"loadError": "Sync rules could not be loaded.",
 			"loading": "Loading sync rules…",
 			"matchLabels": "Label matching",
@@ -2051,8 +1833,8 @@
 			"noDescription": "No description",
 			"noLabels": "Create workspace labels before configuring a task filter.",
 			"open": "Open",
-			"outgoing": "Kaneo → repository",
-			"outgoingHint": "Choose which Kaneo tasks can sync. Losing a matching label pauses both directions for an existing task.",
+			"outgoing": "LPM → repository",
+			"outgoingHint": "Choose which LPM tasks can sync. Losing a matching label pauses both directions for an existing task.",
 			"paused": "Sync paused",
 			"pausedHint": "Records and links are preserved. Tasks that match again need review before syncing resumes.",
 			"preserveHint": "Pausing keeps both records and their link. Resuming requires a comparison; historical comments are never replayed.",
@@ -2074,7 +1856,7 @@
 			"sharedHint": "These rules apply to everyone using this project. Hiding advanced settings does not disable them.",
 			"title": "Neler senkronize edilir",
 			"unavailableLabel": "Unavailable label",
-			"useKaneo": "Keep Kaneo values",
+			"useKaneo": "Keep LPM values",
 			"useRepository": "Keep repository values",
 			"exportPending": "Export matching tasks",
 			"inactiveHint": "This integration is paused. No tasks will be exported until it is reactivated.",
@@ -2087,10 +1869,10 @@
 			"issuesLabelled": "Şu etiketlere sahip sorunlar",
 			"joinAnd": "ve",
 			"joinOr": "veya",
-			"kaneoToProvider": "Kaneo → {{provider}}",
+			"kaneoToProvider": "LPM → {{provider}}",
 			"pausedSummary_one": "{{count}} talep, artık senkronizasyon kurallarıyla eşleşmediği için senkronize edilmiyor.",
 			"pausedSummary_other": "{{count}} talep, artık senkronizasyon kurallarıyla eşleşmediği için senkronize edilmiyor.",
-			"providerToKaneo": "{{provider}} → Kaneo",
+			"providerToKaneo": "{{provider}} → LPM",
 			"reviewPaused": "İncele",
 			"tasksLabelled": "Şu etiketlere sahip talepler"
 		},
@@ -2176,7 +1958,7 @@
 			"searchCount_other": "{{count}} matching workspaces",
 			"searchLabel": "Search workspaces",
 			"searchPlaceholder": "Ad veya slug ile ara",
-			"subtitle": "Üyesi olmadıklarınız dahil, bu Kaneo örneğindeki tüm çalışma alanları.",
+			"subtitle": "Üyesi olmadıklarınız dahil, bu LPM örneğindeki tüm çalışma alanları.",
 			"title": "Çalışma alanları",
 			"toast": {
 				"added": "Member added",
@@ -2472,7 +2254,7 @@
 			"channelLabel": "Kanal",
 			"channelPlaceholder": "#team-updates",
 			"disconnect": "Bağlantıyı kes",
-			"disconnectDescription": "Kaneo, {{provider}} üzerinde paylaşımı durdurur ve kayıtlı ayarları kaldırır.",
+			"disconnectDescription": "LPM, {{provider}} üzerinde paylaşımı durdurur ve kayıtlı ayarları kaldırır.",
 			"disconnecting": "Bağlantı kesiliyor…",
 			"disconnectTitle": "{{provider}} bağlantısı kesilsin mi?",
 			"events": {
@@ -2696,7 +2478,7 @@
 				"storageOk": "Bucket reachable",
 				"storageWarning": "Can't check the bucket with these credentials ({{code}}).",
 				"title": "Instance",
-				"version": "Kaneo version",
+				"version": "LPM version",
 				"versionUnknown": "Unknown"
 			},
 			"integrations": {
@@ -2890,43 +2672,6 @@
 			"title": "Webhooks",
 			"url": "URL",
 			"save": "Save"
-		},
-		"tangledIntegration": {
-			"active": "Enable this connection",
-			"baseUrl": "Tangled read API origin",
-			"branchPattern": "Branch naming pattern",
-			"connect": "Connect Tangled",
-			"disconnectDescription": "This removes the connection and its managed links. Manual links and tasks remain.",
-			"disconnectTitle": "Disconnect Tangled?",
-			"instructions": "Choose a spindle in Tangled, then create a signed webhook using the URL below. The Kaneo API must be publicly reachable without redirects. Pull request events are not linked automatically.",
-			"loadError": "Could not load the Tangled connection.",
-			"outcomeEmpty": "No Tangled deliveries have been processed yet.",
-			"outcomeError": "Could not load the latest delivery result.",
-			"outcomeLoading": "Loading the latest delivery result…",
-			"outcomes": {
-				"branchConflict": "The branch is linked to a different task. Review the existing link.",
-				"branchLinked": "A branch was linked to a task.",
-				"branchUnchanged": "The branch link is up to date.",
-				"branchUnmatched": "The branch name does not match this project's pattern.",
-				"prUnsupported": "Pull request events cannot be linked automatically yet.",
-				"repositoryChanged": "The repository identity changed. Verify and update the connection.",
-				"tagIgnored": "Tag updates are not linked to tasks.",
-				"taskNotFound": "No task matches the branch name.",
-				"upstreamFailed": "Could not read the current branch from Tangled. Check the read API and retry.",
-				"branchMissing": "The branch no longer exists. Scheduled reconciliation removes its link."
-			},
-			"removed": "Tangled connection removed",
-			"removeError": "Could not disconnect Tangled. Try again.",
-			"repositoryDid": "Repository DID",
-			"repositoryId": "Webhook repository identity (owner DID/name)",
-			"repositoryUrl": "Repository URL",
-			"retry": "Retry",
-			"saved": "Tangled connection saved",
-			"saveError": "Could not save the Tangled connection. Check the repository identity and read API, then retry.",
-			"secret": "Webhook secret",
-			"secretHint": "Leave the secret blank to keep the current secret. Use the same secret in Tangled.",
-			"webhookUrl": "Webhook URL",
-			"repositoryDidHint": "Disconnect and reconnect Tangled to change the repository DID."
 		}
 	},
 	"navigation": {
@@ -3973,13 +3718,13 @@
 		},
 		"email": {
 			"subject": "{{inviterName}}, sizi {{instanceName}}'da {{workspaceName}} çalışma alanına davet etti",
-			"preview": "Kaneo'da {{workspaceName}} çalışma alanına davet edildiniz",
+			"preview": "LPM'da {{workspaceName}} çalışma alanına davet edildiniz",
 			"title": "{{workspaceName}} çalışma alanına katılın",
-			"subtitle": "{{inviterName}} ({{inviterEmail}}) sizi Kaneo'da birlikte çalışmaya davet etti.",
+			"subtitle": "{{inviterName}} ({{inviterEmail}}) sizi LPM'da birlikte çalışmaya davet etti.",
 			"cta": "Daveti kabul et",
 			"sameEmail": "Daveti, bu mesajı alan e-posta adresiyle kabul edebilirsiniz.",
 			"ignore": "Bu davet beklenmedikse bu e-postayı güvenle yok sayabilirsiniz.",
-			"footer": "Kaneo çalışma alanı daveti",
+			"footer": "LPM çalışma alanı daveti",
 			"details": {
 				"title": "Davet ayrıntıları",
 				"sentTo": "Gönderilen adres",
@@ -4232,55 +3977,55 @@
 	},
 	"press": {
 		"title": "Press kit",
-		"headline": "Kaneo press kit",
-		"intro": "Kaneo logos and product screenshots for articles, videos, and other media.",
-		"description": "Kaneo press resources: product information, logos, screenshots, and contact details for journalists and creators.",
+		"headline": "LPM press kit",
+		"intro": "LPM logos and product screenshots for articles, videos, and other media.",
+		"description": "LPM press resources: product information, logos, screenshots, and contact details for journalists and creators.",
 		"downloadKit": "Download all assets",
-		"boilerplateTitle": "About Kaneo",
+		"boilerplateTitle": "About LPM",
 		"boilerplate": "Kaneo is an open-source project management platform created by Andrej Acevski. Teams can organize tasks in board and list views, assign work, set priorities and due dates, and connect GitHub. Kaneo is available under the MIT license for self-hosting, or as a managed service through Kaneo Cloud.",
 		"logosTitle": "Logos",
 		"darkLogo": "Dark wordmark",
-		"darkLogoAlt": "Dark Kaneo logo on a light background",
+		"darkLogoAlt": "Dark LPM logo on a light background",
 		"darkLogoDetail": "SVG",
 		"lightLogo": "Light wordmark",
-		"lightLogoAlt": "Light Kaneo logo on a dark background",
+		"lightLogoAlt": "Light LPM logo on a dark background",
 		"lightLogoDetail": "SVG",
 		"icon": "App icon",
-		"iconAlt": "Kaneo app icon",
+		"iconAlt": "LPM app icon",
 		"iconDetail": "PNG, 512 × 512",
 		"download": "Download",
 		"screenshotsTitle": "Screenshots",
 		"lightScreenshot": "Board (light)",
-		"lightScreenshotAlt": "Kaneo board in light theme, with task cards arranged by status",
+		"lightScreenshotAlt": "LPM board in light theme, with task cards arranged by status",
 		"darkScreenshot": "Board (dark)",
-		"darkScreenshotAlt": "Kaneo board in dark theme, with task cards arranged by status",
+		"darkScreenshotAlt": "LPM board in dark theme, with task cards arranged by status",
 		"contactTitle": "Press enquiries",
-		"contactBody": "Contact the Kaneo team for product questions, interviews, or additional materials.",
+		"contactBody": "Contact the LPM team for product questions, interviews, or additional materials.",
 		"usageContrast": "Choose the light wordmark for dark backgrounds and the dark wordmark for light backgrounds.",
 		"usageProportions": "Keep the original proportions and colours, without stretching or adding effects.",
 		"usageSpace": "Leave enough space around the logo to keep it clear and readable.",
 		"darkListScreenshot": "List (dark)",
-		"darkListScreenshotAlt": "Kaneo task list in dark theme, grouped by status with assignees, priorities, labels, and due dates",
+		"darkListScreenshotAlt": "LPM task list in dark theme, grouped by status with assignees, priorities, labels, and due dates",
 		"darkTaskScreenshot": "Task details (dark)",
-		"darkTaskScreenshotAlt": "Kaneo task details in dark theme, with a description, checklist, team comment, and task properties",
+		"darkTaskScreenshotAlt": "LPM task details in dark theme, with a description, checklist, team comment, and task properties",
 		"darkTimelineScreenshot": "Timeline (dark)",
-		"darkTimelineScreenshotAlt": "Kaneo Gantt timeline in dark theme, showing scheduled tasks and their durations",
+		"darkTimelineScreenshotAlt": "LPM Gantt timeline in dark theme, showing scheduled tasks and their durations",
 		"lightListScreenshot": "List (light)",
-		"lightListScreenshotAlt": "Kaneo task list in light theme, grouped by status with assignees, priorities, labels, and due dates",
+		"lightListScreenshotAlt": "LPM task list in light theme, grouped by status with assignees, priorities, labels, and due dates",
 		"lightTaskScreenshot": "Task details (light)",
-		"lightTaskScreenshotAlt": "Kaneo task details in light theme, with a description, checklist, team comment, and task properties",
+		"lightTaskScreenshotAlt": "LPM task details in light theme, with a description, checklist, team comment, and task properties",
 		"lightTimelineScreenshot": "Timeline (light)",
-		"lightTimelineScreenshotAlt": "Kaneo Gantt timeline in light theme, showing scheduled tasks and their durations"
+		"lightTimelineScreenshotAlt": "LPM Gantt timeline in light theme, showing scheduled tasks and their durations"
 	},
 	"landing": {
 		"sponsors": {
 			"ciSponsor": "İş ortakları"
 		},
 		"founder": {
-			"title": "Why Kaneo exists",
-			"intro": "I'm Andrej, and I created Kaneo because I was tired of project management tools that got in the way more than they helped. After years of using bloated, overcomplicated platforms that distracted from actual work, I knew there had to be a better way.",
+			"title": "Why LPM exists",
+			"intro": "I'm Andrej, and I created LPM because I was tired of project management tools that got in the way more than they helped. After years of using bloated, overcomplicated platforms that distracted from actual work, I knew there had to be a better way.",
 			"problem": "The problem wasn't that these tools lacked features - it was that they had too many. Every notification, every unnecessary button, every complex workflow was pulling my team away from what mattered: building great products.",
-			"principle": "I believe the best tools are invisible. They should amplify your team's natural workflow, not force you to adapt to theirs. Kaneo is built on the principle that less is more - every feature exists because it solves a real problem, not because it looks impressive in a demo."
+			"principle": "I believe the best tools are invisible. They should amplify your team's natural workflow, not force you to adapt to theirs. LPM is built on the principle that less is more - every feature exists because it solves a real problem, not because it looks impressive in a demo."
 		},
 		"hero": {
 			"cloudCta": "Try Kaneo Cloud",
@@ -4305,12 +4050,12 @@
 			"community": "Topluluk",
 			"menu": "Menu",
 			"closeMenu": "Close menu",
-			"home": "Kaneo home",
+			"home": "LPM home",
 			"signIn": "Sign In",
 			"getStarted": "Get Started"
 		},
 		"showcase": {
-			"label": "Kaneo product views",
+			"label": "LPM product views",
 			"controls": "Choose a product view",
 			"play": "Play product views",
 			"pause": "Pause product views",
@@ -4333,7 +4078,7 @@
 			"hosting": {
 				"title": "Run it on your own server.",
 				"description": "Deploy with Docker and keep your workspace on infrastructure you control.",
-				"link": "Self-host Kaneo"
+				"link": "Self-host LPM"
 			},
 			"source": {
 				"title": "The code is open, too.",
@@ -4341,8 +4086,8 @@
 				"link": "View the source"
 			},
 			"preview": {
-				"taskAlt": "Interactive Kaneo task and subtask preview.",
-				"githubAlt": "Interactive preview of a GitHub merge updating a Kaneo task.",
+				"taskAlt": "Interactive LPM task and subtask preview.",
+				"githubAlt": "Interactive preview of a GitHub merge updating a LPM task.",
 				"taskTitle": "Publish the new homepage",
 				"taskDescription": "Update the copy and check the layout before the next release.",
 				"checklistDone": "Review the copy",
@@ -4352,7 +4097,7 @@
 				"date": "Oct 12",
 				"design": "design",
 				"done": "Done",
-				"relationsAlt": "Interactive Kaneo task dependencies preview.",
+				"relationsAlt": "Interactive LPM task dependencies preview.",
 				"inReview": "In Review",
 				"trySubtasks": "Try checking off a subtask.",
 				"tryGithub": "Preview a merge to see the task update.",
@@ -4374,13 +4119,13 @@
 			}
 		},
 		"seo": {
-			"title": "Kaneo — Open-source, self-hosted project management",
+			"title": "LPM — Open-source, self-hosted project management",
 			"description": "Open-source project management with boards, Gantt charts, and GitHub integration. Self-host for free with SSO included, or use Kaneo Cloud."
 		},
 		"resources": {
 			"eyebrow": "Make it your own",
 			"title": "A clear path from trying it to using it.",
-			"description": "Set up your server, connect your tools, or compare Kaneo with your current tracker.",
+			"description": "Set up your server, connect your tools, or compare LPM with your current tracker.",
 			"sso": {
 				"title": "Bring your own identity provider",
 				"description": "Configure OIDC single sign-on in the free self-hosted build."
@@ -4390,7 +4135,7 @@
 				"description": "Use MCP to work with tasks and projects through an AI client."
 			},
 			"linear": {
-				"title": "Compare Kaneo and Linear",
+				"title": "Compare LPM and Linear",
 				"description": "See the differences in hosting, licensing, and workflow."
 			},
 			"startups": {
@@ -4403,23 +4148,23 @@
 			"description": "The practical details about hosting, planning, and connecting your team.",
 			"overview": "Kaneo is an open-source, MIT-licensed project management platform with boards, backlog, Gantt and calendar views, custom fields, time tracking, and GitHub integration. Self-host it on your own infrastructure or use Kaneo Cloud.",
 			"hosting": {
-				"question": "Is Kaneo free to self-host?",
-				"answer": "Yes. Kaneo is MIT licensed and free to self-host, with single sign-on included. Run the application alongside PostgreSQL using Docker Compose, or deploy with the official Helm chart. You manage infrastructure, updates, and backups.",
+				"question": "Is LPM free to self-host?",
+				"answer": "Yes. LPM is MIT licensed and free to self-host, with single sign-on included. Run the application alongside PostgreSQL using Docker Compose, or deploy with the official Helm chart. You manage infrastructure, updates, and backups.",
 				"link": "Read the installation guide"
 			},
 			"planning": {
-				"question": "Does Kaneo have Gantt charts?",
-				"answer": "Yes. Kaneo includes Gantt and calendar views alongside boards, lists, and backlog planning. Use task start dates and due dates to plan work on a timeline. Budgeting, baseline comparisons, and sprint burndown reports are outside its current scope.",
+				"question": "Does LPM have Gantt charts?",
+				"answer": "Yes. LPM includes Gantt and calendar views alongside boards, lists, and backlog planning. Use task start dates and due dates to plan work on a timeline. Budgeting, baseline comparisons, and sprint burndown reports are outside its current scope.",
 				"link": "Compare planning features"
 			},
 			"sso": {
 				"question": "Is single sign-on included?",
-				"answer": "Yes. The free self-hosted build supports Google, GitHub, Discord, and custom OAuth/OIDC providers. Configure your provider on your instance without purchasing a separate Kaneo edition.",
+				"answer": "Yes. The free self-hosted build supports Google, GitHub, Discord, and custom OAuth/OIDC providers. Configure your provider on your instance without purchasing a separate LPM edition.",
 				"link": "Configure OIDC"
 			},
 			"agents": {
-				"question": "Can AI clients work with Kaneo?",
-				"answer": "Yes. Kaneo provides an MCP server through the @kaneo/mcp package and an HTTP endpoint. Compatible AI clients can read and update tasks using an API key tied to a user, subject to workspace permissions.",
+				"question": "Can AI clients work with LPM?",
+				"answer": "Yes. LPM provides an MCP server through the @kaneo/mcp package and an HTTP endpoint. Compatible AI clients can read and update tasks using an API key tied to a user, subject to workspace permissions.",
 				"link": "Read the MCP guide"
 			},
 			"mobile": {
@@ -4435,9 +4180,9 @@
 		},
 		"selfHostingGuide": {
 			"summary": "What self-hosting involves, with links to the maintained Docker Compose configuration and installation steps.",
-			"answer": "To self-host Kaneo, run the application and PostgreSQL with Docker Compose, configure your public URL and secrets, and put a TLS reverse proxy in front. The installation guide specifies at least 2 GB of RAM and 10 GB of disk space. Plan for ongoing updates, database backups, and storage for uploaded files.",
+			"answer": "To self-host LPM, run the application and PostgreSQL with Docker Compose, configure your public URL and secrets, and put a TLS reverse proxy in front. The installation guide specifies at least 2 GB of RAM and 10 GB of disk space. Plan for ongoing updates, database backups, and storage for uploaded files.",
 			"requirements": "The documented minimum is 2 GB of RAM and 10 GB of disk space, with Docker 20.10 or newer and Docker Compose V2. Allow more capacity for your workload, database growth, and uploaded files.",
-			"compose": "Use the maintained compose.yml in the Docker Compose guide. It defines PostgreSQL, a persistent database volume, the Kaneo application, and health checks. Configure the environment file before starting the services; for production, pin an image version so updates are deliberate.",
+			"compose": "Use the maintained compose.yml in the Docker Compose guide. It defines PostgreSQL, a persistent database volume, the LPM application, and health checks. Configure the environment file before starting the services; for production, pin an image version so updates are deliberate.",
 			"backups": "Back up both PostgreSQL and any object storage used for uploads. Choose a schedule based on how much work your team can afford to lose, store copies off the application server, and test restoring them before you need them.",
 			"worth": "Self-hosting makes sense when you need control over infrastructure and data, and someone can own maintenance. Include server capacity, storage, backups, and that maintenance time when comparing costs with a managed service.",
 			"minimum": "The installation guide specifies Docker 20.10 or newer, Docker Compose V2, at least 2 GB of RAM, and 10 GB of disk space. The Compose setup includes PostgreSQL. Redis is optional for a single API instance.",
@@ -4462,7 +4207,7 @@
 				"delivery": "İletim ve etkinlikler",
 				"deliveryHint": "E-posta, ntfy, Gotify, webhook'lar",
 				"invitations": "Davetler",
-				"permissionDenied": "Önce sistem ayarlarında Kaneo bildirimlerine izin verin.",
+				"permissionDenied": "Önce sistem ayarlarında LPM bildirimlerine izin verin.",
 				"phone": "Telefon bildirimleri",
 				"phoneHint": "Yaklaşık 15 dakikada bir kontrol edilir",
 				"title": "Bildirimler"
@@ -4525,7 +4270,7 @@
 		},
 		"background": {
 			"channelDescription": "Çalışma alanlarınızdaki atamalar, yorumlar ve bahsetmeler",
-			"channelName": "Kaneo etkinliği",
+			"channelName": "LPM etkinliği",
 			"summary_one": "{{count}} yeni bildirim daha",
 			"summary_other": "{{count}} yeni bildirim daha"
 		},
@@ -4615,10 +4360,10 @@
 			"apiKeyRejected": "Bu API anahtarı reddedildi.",
 			"deviceFailed": "Cihazla giriş başarısız (HTTP {{status}}).",
 			"forbidden": "Bunu yapma izniniz yok.",
-			"noInstance": "{{url}} adresinde Kaneo örneği bulunamadı (HTTP {{status}}).",
+			"noInstance": "{{url}} adresinde LPM örneği bulunamadı (HTTP {{status}}).",
 			"noSession": "Sunucu oturum döndürmedi. Tarayıcı üzerinden giriş yapmayı deneyin.",
 			"notFound": "Bulunamadı.",
-			"notKaneo": "{{url}} bir Kaneo sunucusuna benzemiyor.",
+			"notKaneo": "{{url}} bir LPM sunucusuna benzemiyor.",
 			"notSignedIn": "Giriş yapılmadı",
 			"requestFailed": "İstek başarısız ({{status}}).",
 			"serverProblem": "Sunucuda bir sorun oluştu ({{status}}).",
@@ -4847,7 +4592,7 @@
 				"webhook": "Webhook",
 				"webhookHint": "Bildirimleri bir URL'ye POST ile gönder"
 			},
-			"description": "Kaneo'nun size nereden ve ne hakkında ulaşacağı.",
+			"description": "LPM'nun size nereden ve ne hakkında ulaşacağı.",
 			"events": {
 				"assignments": "Atamalar",
 				"assignmentsHint": "Size bir talep atandığında",
@@ -5041,7 +4786,7 @@
 				"expired": "Giriş kodunun süresi doldu. Yeni bir kod almak için tekrar başlayın.",
 				"gettingCode": "Kod alınıyor…",
 				"linkCopied": "Bağlantı kopyalandı",
-				"message": "Bu cihazı Kaneo web sitesinden onaylayın. GitHub, Google, Discord ve SSO orada çalışır.",
+				"message": "Bu cihazı LPM web sitesinden onaylayın. GitHub, Google, Discord ve SSO orada çalışır.",
 				"openBrowser": "Tarayıcıyı aç",
 				"openFailed": "Tarayıcı açılamadı. Bağlantıyı kopyalayın.",
 				"tryAgain": "Tekrar dene",
@@ -5051,7 +4796,7 @@
 			"email": "E-posta",
 			"emailCode": "E-postayla giriş kodu gönder",
 			"invalidClient": "Bu sunucu cihazla girişe izin vermiyor. Yöneticisinden DEVICE_AUTH_CLIENT_IDS içine “kaneo-cli” eklemesini isteyin veya parola ya da API anahtarıyla giriş yapın.",
-			"newToKaneo": "Kaneo'da yeni misiniz?",
+			"newToKaneo": "LPM'da yeni misiniz?",
 			"noPassword": "Parola gerekmez",
 			"or": "veya",
 			"password": "Parola",
@@ -5059,7 +4804,7 @@
 			"selfHosted": "Kendi sunucunuzda",
 			"sendTo": "{{email}} adresine gönder",
 			"serverAddress": "Sunucu adresi",
-			"serverAddressHint": "Kaneo'yu açtığınız adres. TLS olmayan sunucular için http:// kullanın. API başka bir sunucuda çalışıyorsa API adresini girin.",
+			"serverAddressHint": "LPM'yu açtığınız adres. TLS olmayan sunucular için http:// kullanın. API başka bir sunucuda çalışıyorsa API adresini girin.",
 			"signIn": "Giriş yap",
 			"signUp": {
 				"name": "Ad Soyad",
@@ -5294,7 +5039,7 @@
 			"title": "Çalışma alanları"
 		},
 		"permissions": {
-			"photos": "Kaneo, taleplere ve yorumlara görsel eklemek ve profil fotoğrafınız için fotoğraflarınızı kullanır."
+			"photos": "LPM, taleplere ve yorumlara görsel eklemek ve profil fotoğrafınız için fotoğraflarınızı kullanır."
 		}
 	}
 }

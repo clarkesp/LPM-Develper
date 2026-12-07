@@ -65,10 +65,10 @@ describe("Kaneo API OpenAPI spec", () => {
     );
     for (const op of [
       "GET /config",
-      "GET /mattermost-integration/project/{projectId}",
-      "POST /mattermost-integration/project/{projectId}",
-      "PATCH /mattermost-integration/project/{projectId}",
-      "DELETE /mattermost-integration/project/{projectId}",
+      "GET /generic-webhook-integration/project/{projectId}",
+      "POST /generic-webhook-integration/project/{projectId}",
+      "PATCH /generic-webhook-integration/project/{projectId}",
+      "DELETE /generic-webhook-integration/project/{projectId}",
       "GET /label/{id}",
       "POST /label",
       "GET /project",

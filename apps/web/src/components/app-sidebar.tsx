@@ -6,7 +6,6 @@ import { NavMain } from "@/components/nav-main";
 import { NavProjects } from "@/components/nav-projects";
 import { NavSecondary } from "@/components/nav-secondary";
 import { ThemeToggleDropdown } from "@/components/theme-toggle-dropdown";
-import { TrialCard } from "@/components/trial-card";
 import {
   Sidebar,
   SidebarContent,
@@ -43,7 +42,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarContent>
       <SidebarFooter>
         <NavSecondary />
-        <TrialCard />
         <div className="flex items-center justify-between">
           <VersionDisplay />
           <ThemeToggleDropdown />

@@ -10,7 +10,6 @@ export {
   sendOtpEmail,
   sendPasswordResetEmail,
   sendTestEmail,
-  sendTrialReminderEmail,
   sendWorkspaceInvitationEmail,
 } from "./send-email";
 export { isSmtpConfigured } from "./smtp-config";

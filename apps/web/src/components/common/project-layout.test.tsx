@@ -83,6 +83,9 @@ vi.mock("@/components/common/layout", () => {
   return { default: Layout };
 });
 vi.mock("@/components/ui/sidebar", () => ({ SidebarTrigger: () => null }));
+vi.mock("@/components/project/local-folder-badge", () => ({
+  LocalFolderBadge: () => null,
+}));
 vi.mock("@/components/common/header/mobile-project-nav", () => ({
   default: () => null,
 }));

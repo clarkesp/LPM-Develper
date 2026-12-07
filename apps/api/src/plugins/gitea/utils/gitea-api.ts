@@ -1,5 +1,4 @@
 import { providerRateLimitHeaders } from "../../sync/provider-rate-limit-headers";
-import * as Sentry from "@sentry/node";
 import { destinationFetch } from "../../../import/destination-fetch";
 import { assertPublicDestination } from "../../../utils/assert-public-destination";
 import type { GiteaConfig } from "../config";
@@ -102,11 +101,6 @@ export async function giteaFetch<T>(
   }
 
   try {
-    Sentry.addBreadcrumb({
-      category: "integration",
-      level: "info",
-      data: { integration: "gitea" },
-    });
     const res = await destinationFetch(url, {
       ...init,
       signal: controller.signal,

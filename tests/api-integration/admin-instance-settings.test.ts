@@ -136,21 +136,21 @@ describe("instance settings API", () => {
       body: {
         instanceName: "  Acme Tasks ",
         passwordRegistrationEnabled: false,
-        disabledIntegrations: ["slack", "slack", "discord"],
+        disabledIntegrations: ["generic-webhook", "generic-webhook", "gitlab"],
       },
     });
     expect(saved.status).toBe(200);
     expect(await saved.json()).toMatchObject({
       instanceName: "Acme Tasks",
       passwordRegistrationEnabled: false,
-      disabledIntegrations: ["discord", "slack"],
+      disabledIntegrations: ["generic-webhook", "gitlab"],
     });
     // Repeating the same values records nothing.
     await admin.api("/settings", {
       method: "PATCH",
       body: {
         instanceName: "Acme Tasks",
-        disabledIntegrations: ["slack", "discord"],
+        disabledIntegrations: ["gitlab", "generic-webhook"],
       },
     });
 
@@ -161,7 +161,7 @@ describe("instance settings API", () => {
     expect(config).toMatchObject({
       instanceName: "Acme Tasks",
       disablePasswordRegistration: true,
-      disabledIntegrations: ["discord", "slack"],
+      disabledIntegrations: ["generic-webhook", "gitlab"],
       hasGuestAccess: false,
     });
 
@@ -178,7 +178,7 @@ describe("instance settings API", () => {
           {
             setting: "disabledIntegrations",
             from: [],
-            to: ["discord", "slack"],
+            to: ["generic-webhook", "gitlab"],
           },
         ],
       },
@@ -527,8 +527,8 @@ describe("integration providers", () => {
     });
     const { project } = await createProjectFixture({ workspaceId: "ws-int" });
     await db.insert(schema.integrationTable).values([
-      { projectId: project.id, type: "slack", config: "{}" },
-      { projectId: project.id, type: "discord", config: "{}" },
+      { projectId: project.id, type: "generic-webhook", config: "{}" },
+      { projectId: project.id, type: "gitlab", config: "{}" },
     ]);
     const activeTypes = async () =>
       (
@@ -539,16 +539,16 @@ describe("integration providers", () => {
       )
         .map((row) => row.type)
         .sort();
-    expect(await activeTypes()).toEqual(["discord", "slack"]);
+    expect(await activeTypes()).toEqual(["generic-webhook", "gitlab"]);
 
     await admin.api("/settings", {
       method: "PATCH",
-      body: { disabledIntegrations: ["slack"] },
+      body: { disabledIntegrations: ["generic-webhook"] },
     });
-    expect(await activeTypes()).toEqual(["discord"]);
+    expect(await activeTypes()).toEqual(["gitlab"]);
 
-    const slack = (method: string) =>
-      app.request(`/api/slack-integration/project/${project.id}`, {
+    const webhook = (method: string) =>
+      app.request(`/api/generic-webhook-integration/project/${project.id}`, {
         method,
         headers: { ...json, cookie: admin.cookies },
         body:
@@ -557,29 +557,29 @@ describe("integration providers", () => {
             : JSON.stringify({}),
       });
     for (const method of ["POST", "PATCH"]) {
-      const response = await slack(method);
+      const response = await webhook(method);
       expect(response.status, method).toBe(403);
       expect(await readErrorBody(response)).toMatchObject({
         code: "INTEGRATION_PROVIDER_DISABLED",
       });
     }
-    expect((await slack("GET")).status).toBe(200);
-    expect((await slack("DELETE")).status).not.toBe(403);
+    expect((await webhook("GET")).status).toBe(200);
+    expect((await webhook("DELETE")).status).not.toBe(403);
     // Other providers are untouched.
-    const discord = await app.request(
-      `/api/discord-integration/project/${project.id}`,
+    const gitlab = await app.request(
+      `/api/gitlab-integration/project/${project.id}`,
       {
         method: "PATCH",
         headers: { ...json, cookie: admin.cookies },
         body: JSON.stringify({}),
       },
     );
-    expect(discord.status).not.toBe(403);
+    expect(gitlab.status).not.toBe(403);
 
     // Sync rules and paused-link resumes write through the provider too.
     await admin.api("/settings", {
       method: "PATCH",
-      body: { disabledIntegrations: ["slack", "github"] },
+      body: { disabledIntegrations: ["generic-webhook", "github"] },
     });
     const sync = (method: string, suffix = "") =>
       app.request(

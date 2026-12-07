@@ -65,3 +65,11 @@ apps/web/.tanstack/
 
 # local PGlite database
 data/
+
+# Personal, not shared
+zbox/
+CLAUDE.local.md
+
+# Local database backups
+backups/
+data.before-restore-*/

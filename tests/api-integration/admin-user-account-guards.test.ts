@@ -33,7 +33,7 @@ afterAll(() => {
 beforeEach(resetTestDatabase);
 
 describe("admin account guards", () => {
-  it.each(["audit", "billing"])(
+  it.each(["audit", "cleanup"])(
     "deletes an account while its administrator deletes their workspace before %s",
     async (pauseBefore) => {
       expect(getDatabasePool().options.max).toBe(2);
@@ -50,8 +50,8 @@ describe("admin account guards", () => {
       vi.spyOn(workspaceLock, "lockWorkspaceRow").mockImplementation(
         async (...args) => {
           const workspace = await lock(...args);
-          if (pauseBefore === "billing") {
-            // Account deletion must occupy the other connection before billing.
+          if (pauseBefore === "cleanup") {
+            // Account deletion must occupy the other connection before cleanup.
             workspacePaused.resolve();
             await cleanupStarted.promise;
           }

@@ -17,7 +17,6 @@ vi.mock("@kaneo/libs", () => ({
     },
   },
 }));
-vi.mock("@sentry/react", () => ({ captureException: vi.fn() }));
 vi.mock("@/lib/http-error", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/http-error")>()),
   handleUnauthorized,

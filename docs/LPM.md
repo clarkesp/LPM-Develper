@@ -18,7 +18,8 @@ AI assistants: use this file to find the project board for **this folder** and k
 **Start the app** (if http://localhost:1337/api/health doesn't answer):
 
 ```bash
-cd /path/to/LPM-Develper && bun run dev
+cd /path/to/LPM-Develper && bun run service start   # if installed as a background service
+cd /path/to/LPM-Develper && bun run dev             # otherwise, in a terminal you keep open
 ```
 
 Bun only. Never use pnpm, npm or yarn there.
@@ -36,9 +37,35 @@ Bun only. Never use pnpm, npm or yarn there.
    - Blocked or waiting on review → `in-review`, with a note in the description.
 6. At the end of a session, make sure the board reflects what actually happened.
 
+## Easiest: the `lpm` command
+
+Run it from anywhere inside the project. It uses the git root's folder name as the project name.
+
+```bash
+lpm init                         # find or create this folder's project (run once)
+lpm status                       # board with task numbers (add --all to see done)
+lpm add "Fix checkout bug" -p high -d "notes (markdown ok)" --due 2026-12-20
+lpm start 3                      # → in-progress
+lpm review 3                     # → in-review
+lpm done 3 4                     # → done
+lpm edit 3 --title "New title" -p urgent --due none
+lpm show 3                       # full description
+lpm projects                     # every project with progress
+```
+
+If `lpm` isn't found, install it once: `cd /path/to/LPM-Develper && bun run cli:install`.
+
+The curl recipes below do the same thing without the CLI.
+
+## Even better: MCP tools
+
+If the `lpm` MCP server is connected (check with `claude mcp list`), use its tools directly, e.g. `list_projects`, `create_project`, `list_tasks`, `create_task`, `update_task_status`, `move_task`, `update_task` and `create_task_comment`. The same rules apply: only touch this folder's project.
+
+Set it up once with `lpm mcp install` (Claude Code), or `lpm mcp` to print a config for Cursor and other IDEs.
+
 ## How to update the board (copy-paste recipes)
 
-Run these from the project's root folder (not a subfolder). They use `curl` and `python3` and nothing else.
+Without the CLI: run these from the project's root folder (not a subfolder). They use `curl` and `python3` and nothing else.
 
 ### 1. Log in and find the workspace
 
@@ -135,7 +162,8 @@ For anything else (labels, due dates, subtasks/relations, comments), look it up 
 
 - It lives in `/path/to/LPM-Develper/data/` (PGlite = Postgres stored as files, no server).
 - **Don't edit it directly**, AI or human. Always use the app or the API.
-- **Backup:** stop the app, then copy the folder: `cp -r data ~/lpm-backup-$(date +%F)`.
+- **Backups** happen automatically: one on startup and one daily into `backups/` (last 14 kept). `lpm backup` makes one now.
+- **Restore:** stop the app, then run `bun run restore backups/<file>.tar.gz` in the LPM-Develper folder.
 - **Start over:** stop the app, delete `data/`, start the app. It rebuilds empty.
 
 ## Add LPM to a project

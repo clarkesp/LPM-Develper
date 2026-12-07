@@ -5,23 +5,20 @@ export type OnboardingStepId =
   | "usage"
   | "project"
   | "invite"
-  | "plan"
   | "ready";
 
 type StepOptions = {
   usage: WorkspaceUsage;
   canInvite: boolean;
-  offersPlan: boolean;
 };
 
 export function getOnboardingSteps({
   usage,
   canInvite,
-  offersPlan,
 }: StepOptions): OnboardingStepId[] {
   const steps: OnboardingStepId[] = ["workspace", "usage", "project"];
   if (usage === "team" && canInvite) steps.push("invite");
-  steps.push(offersPlan ? "plan" : "ready");
+  steps.push("ready");
   return steps;
 }
 

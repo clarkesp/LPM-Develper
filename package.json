@@ -2,11 +2,30 @@
   "private": true,
   "type": "module",
   "name": "lpm-develper",
-  "description": "LPM – a local, single-user project manager your IDE AI can update. Based on Kaneo.",
+  "description": "LPM – a local-first, self-hosted kanban board and project manager your AI coding assistant (Claude Code, Cursor, MCP) can update. PGlite + Bun, no cloud. Based on Kaneo.",
+  "keywords": [
+    "project-management",
+    "kanban",
+    "local-first",
+    "self-hosted",
+    "offline",
+    "task-manager",
+    "ai",
+    "mcp",
+    "model-context-protocol",
+    "claude-code",
+    "cursor",
+    "pglite",
+    "bun",
+    "kaneo"
+  ],
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/clarkesp/LPM-Develper.git"
+  },
+  "bin": {
+    "lpm": "cli/lpm.ts"
   },
   "version": "0.1.0",
   "workspaces": {
@@ -26,12 +45,17 @@
     "dev": "bun run build:deps && bun run --filter @kaneo/api --filter @kaneo/web dev",
     "build:deps": "bun run --filter './packages/*' --filter './plugins/*' build",
     "build": "bun run build:deps && bun run --filter @kaneo/api --filter @kaneo/web build",
+    "start": "bun run --filter @kaneo/api --filter @kaneo/web start",
+    "service": "bash scripts/lpm-service.sh",
     "typecheck": "bun run --filter './apps/*' --filter './packages/*' --filter './plugins/*' typecheck",
     "test": "bun run --filter './apps/*' --filter './packages/*' --filter './plugins/*' test",
     "lint": "vp check",
     "format": "vp fmt",
     "i18n:check": "node ./scripts/i18n/check.mjs",
-    "i18n:check:fix": "node ./scripts/i18n/check.mjs --fix"
+    "i18n:check:fix": "node ./scripts/i18n/check.mjs --fix",
+    "cli:install": "mkdir -p ~/.local/bin && ln -sf \"$PWD/cli/lpm.ts\" ~/.local/bin/lpm && echo \"✓ lpm installed to ~/.local/bin/lpm\"",
+    "backup": "bun cli/lpm.ts backup",
+    "restore": "bun apps/api/scripts/restore.ts"
   },
   "dependencies": {
     "dotenv-mono": "^1.5.1"

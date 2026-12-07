@@ -1,6 +1,6 @@
 {
 	"common": {
-		"appName": "Kaneo",
+		"appName": "LPM",
 		"actions": {
 			"cancel": "Ακύρωση",
 			"close": "Κλείσιμο",
@@ -192,7 +192,8 @@
 				"use_a_permanent_email_address_disposable_addresses_cannot_create_accounts_": "Χρησιμοποιήστε μια μόνιμη διεύθυνση email. Με προσωρινές διευθύνσεις δεν μπορούν να δημιουργηθούν λογαριασμοί."
 			},
 			"instanceStatusError": "Δεν ήταν δυνατή η επικοινωνία με τον διακομιστή. Δοκιμάστε ξανά σε λίγο.",
-			"heading": "Σύνδεση στο Kaneo",
+			"heading": "Σύνδεση στο LPM",
+			"devLogin": "Continue with dev login",
 			"submitPassword": "Σύνδεση",
 			"invitation": {
 				"title": "Ο/Η {{inviterName}} σας προσκάλεσε στο {{workspaceName}}",
@@ -200,7 +201,7 @@
 				"description": "Συνδεθείτε με το email που έλαβε την πρόσκληση. Θα μπείτε στον χώρο εργασίας αμέσως μετά."
 			},
 			"footer": {
-				"newHere": "Πρώτη φορά στο Kaneo;",
+				"newHere": "Πρώτη φορά στο LPM;",
 				"createAccount": "Δημιουργία λογαριασμού",
 				"inviteOnly": "Οι λογαριασμοί εδώ δημιουργούνται μόνο με πρόσκληση. Ζητήστε πρόσκληση από έναν διαχειριστή.",
 				"providerSignUp": "Πρώτη φορά εδώ; Συνδεθείτε με έναν από τους παρόχους παραπάνω για να δημιουργήσετε λογαριασμό.",
@@ -258,7 +259,7 @@
 			"toggleMessage": "Έχετε ήδη λογαριασμό;",
 			"toggleLink": "Σύνδεση",
 			"instanceStatusError": "Δεν ήταν δυνατή η επικοινωνία με τον διακομιστή. Δοκιμάστε ξανά σε λίγο.",
-			"instanceAdminTitle": "Ρυθμίστε την εγκατάσταση Kaneo σας",
+			"instanceAdminTitle": "Ρυθμίστε την εγκατάσταση LPM σας",
 			"instanceAdminSubtitle": "Αυτός ο λογαριασμός γίνεται ο διαχειριστής της εγκατάστασης με πλήρη πρόσβαση.",
 			"heading": "Δημιουργήστε τον λογαριασμό σας",
 			"submitPassword": "Δημιουργία λογαριασμού",
@@ -312,7 +313,7 @@
 				"acceptFailed": "Αποτυχία αποδοχής πρόσκλησης",
 				"acceptSuccess": "Η πρόσκληση έγινε αποδεκτή! Καλώς ήρθατε στην ομάδα."
 			},
-			"description": "Ο/Η {{inviterName}} σας προσκάλεσε σε αυτόν τον χώρο εργασίας στο Kaneo.",
+			"description": "Ο/Η {{inviterName}} σας προσκάλεσε σε αυτόν τον χώρο εργασίας στο LPM.",
 			"invitedBy": "Πρόσκληση από",
 			"sentTo": "Στάλθηκε στο",
 			"signedInAs": "Σύνδεση ως",
@@ -320,7 +321,7 @@
 			"notNow": "Όχι τώρα",
 			"join": "Συμμετοχή στον χώρο εργασίας",
 			"switchAccount": "Αλλαγή λογαριασμού",
-			"goToKaneo": "Μετάβαση στο Kaneo",
+			"goToKaneo": "Μετάβαση στο LPM",
 			"mismatch": {
 				"title": "Έχετε συνδεθεί με διαφορετικό email",
 				"description": "Αυτή η πρόσκληση στάλθηκε στο {{invitedEmail}}. Έχετε συνδεθεί ως {{email}}."
@@ -339,7 +340,7 @@
 			}
 		},
 		"onboarding": {
-			"pageTitle": "Καλώς ήρθατε στο Kaneo",
+			"pageTitle": "Καλώς ήρθατε στο LPM",
 			"workspaceName": "Όνομα χώρου εργασίας",
 			"workspaceNamePlaceholder": "π.χ. Acme Inc, My Team",
 			"toast": {
@@ -364,11 +365,6 @@
 					"sent_other": "{{count}} invitations sent",
 					"skip": "Skip for now"
 				},
-				"plan": {
-					"continueTrial": "Start free trial",
-					"recommended": "Recommended",
-					"trialUsed": "You've already used your free trial. Pick a plan to start creating projects and tasks."
-				},
 				"usageLabel": "Who will use this workspace?",
 				"usageSolo": "Just me",
 				"usageSoloDescription": "Keep track of your own work",
@@ -387,7 +383,7 @@
 				},
 				"invite": {
 					"title": "Προσκαλέστε την ομάδα σας",
-					"description": "Το Kaneo λειτουργεί καλύτερα όταν συμμετέχουν όλοι. Ανοίξτε τα **Μέλη** στην πλαϊνή στήλη για να προσκαλέσετε άτομα μέσω email."
+					"description": "Το LPM λειτουργεί καλύτερα όταν συμμετέχουν όλοι. Ανοίξτε τα **Μέλη** στην πλαϊνή στήλη για να προσκαλέσετε άτομα μέσω email."
 				},
 				"integrations": {
 					"title": "Συνδέστε GitHub, GitLab ή Gitea",
@@ -423,22 +419,6 @@
 				"send_one": "Αποστολή {{count}} πρόσκλησης",
 				"send_other": "Αποστολή {{count}} προσκλήσεων",
 				"sendNone": "Αποστολή προσκλήσεων"
-			},
-			"plan": {
-				"title": "Πώς θέλετε να ξεκινήσετε;",
-				"descriptionTrial_one": "Κάθε πρόγραμμα περιλαμβάνει απεριόριστα έργα και εργασίες. Δοκιμάστε το {{name}} δωρεάν για {{count}} ημέρα ή γίνετε συνδρομητές τώρα.",
-				"descriptionTrial_other": "Κάθε πρόγραμμα περιλαμβάνει απεριόριστα έργα και εργασίες. Δοκιμάστε το {{name}} δωρεάν για {{count}} ημέρες ή γίνετε συνδρομητές τώρα.",
-				"choose": "Επιλέξτε πρόγραμμα",
-				"description": {
-					"team": "Απεριόριστα μέλη, ρόλοι και δικαιώματα",
-					"personal": "Για ένα άτομο"
-				},
-				"perUserMonth": "ανά χρήστη / μήνα",
-				"perMonth": "ανά μήνα",
-				"subscribe": "Συνδρομή στο {{plan}}",
-				"checkout": "Συνέχεια στην πληρωμή",
-				"trialNote": "Δεν χρειάζεται κάρτα για τη δοκιμή. Οι πληρωμές διεκπεραιώνονται από την Creem.",
-				"paymentNote": "Οι πληρωμές διεκπεραιώνονται από την Creem."
 			},
 			"ready": {
 				"title": "Το {{name}} είναι έτοιμο",
@@ -511,7 +491,7 @@
 		"device": {
 			"connect": {
 				"title": "Σύνδεση συσκευής",
-				"description": "Εισάγετε τον κωδικό που εμφανίζεται στο τερματικό ή στην εφαρμογή σας για να τη συνδέσετε με τον λογαριασμό σας στο Kaneo.",
+				"description": "Εισάγετε τον κωδικό που εμφανίζεται στο τερματικό ή στην εφαρμογή σας για να τη συνδέσετε με τον λογαριασμό σας στο LPM.",
 				"label": "Κωδικός συσκευής",
 				"submit": "Συνέχεια",
 				"noCode": "Δεν έχετε κωδικό ακόμη; Ξεκινήστε πρώτα τη σύνδεση από την εφαρμογή σας.",
@@ -545,7 +525,7 @@
 				"description": "Θα επιστρέψετε αμέσως εδώ για να την εγκρίνετε.",
 				"submit": "Σύνδεση"
 			},
-			"openApp": "Open Kaneo"
+			"openApp": "Open LPM"
 		},
 		"mcp": {
 			"authorize": {
@@ -618,7 +598,7 @@
 		"notificationsPage": {
 			"pageTitle": "Ειδοποιήσεις",
 			"title": "Ειδοποιήσεις",
-			"subtitle": "Για τι σας ειδοποιεί το Kaneo και πού.",
+			"subtitle": "Για τι σας ειδοποιεί το LPM και πού.",
 			"statusConnected": "Connected",
 			"statusPaused": "Paused",
 			"emailTitle": "Email",
@@ -651,7 +631,7 @@
 			"webhookUrlPlaceholder": "https://example.com/webhooks/kaneo",
 			"webhookSecretPlaceholder": "Προαιρετικό κοινόχρηστο μυστικό",
 			"webhookSecretHintConfigured": "Ένα μυστικό υπογραφής έχει ήδη ρυθμιστεί ({{masked}}). Εισαγάγετε νέο για να το αντικαταστήσετε.",
-			"webhookSecretHintOptional": "Το Kaneo υπογράφει το σώμα του αιτήματος όταν έχει οριστεί μυστικό.",
+			"webhookSecretHintOptional": "Το LPM υπογράφει το σώμα του αιτήματος όταν έχει οριστεί μυστικό.",
 			"connectWebhook": "Σύνδεση webhook",
 			"allProjects": "All projects",
 			"noProjectsInWorkspace": "Δεν υπάρχουν ακόμα διαθέσιμα έργα για αυτόν τον χώρο εργασίας.",
@@ -689,7 +669,7 @@
 			"saveEventPreferences": "Αποθήκευση τύπων ειδοποιήσεων",
 			"channelNotConnected": "Μη συνδεδεμένο",
 			"channelOff": "Ανενεργό",
-			"channelsDescription": "Οι ειδοποιήσεις εμφανίζονται πάντα στο Kaneo. Συνδέστε ένα κανάλι για να τις λαμβάνετε και αλλού.",
+			"channelsDescription": "Οι ειδοποιήσεις εμφανίζονται πάντα στο LPM. Συνδέστε ένα κανάλι για να τις λαμβάνετε και αλλού.",
 			"channelsTitle": "Κανάλια",
 			"configure": "Ρύθμιση",
 			"configureChannel": "Ρύθμιση {{channel}}",
@@ -705,7 +685,7 @@
 			"eventStatusChangesHint": "Όταν μια εργασία σας μετακινείται σε άλλη στήλη.",
 			"eventTaskAssignmentsHint": "Όταν κάποιος σας αναθέτει μια εργασία.",
 			"loadFailed": "Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων ειδοποιήσεων.",
-			"onlyInKaneo": "Μόνο στο Kaneo",
+			"onlyInKaneo": "Μόνο στο LPM",
 			"optional": "Προαιρετικό",
 			"projectCount_one": "{{count}} έργο",
 			"projectCount_other": "{{count}} έργα",
@@ -731,14 +711,14 @@
 			"statusSending": "Ενεργό",
 			"stopping": "Γίνεται διακοπή...",
 			"stopSending": "Διακοπή αποστολής",
-			"stopSendingDescription": "Οι ειδοποιήσεις από αυτόν τον χώρο εργασίας θα εμφανίζονται μόνο στο Kaneo.",
+			"stopSendingDescription": "Οι ειδοποιήσεις από αυτόν τον χώρο εργασίας θα εμφανίζονται μόνο στο LPM.",
 			"stopSendingTitle": "Διακοπή αποστολής από το {{workspaceName}};",
 			"workspacesDescription": "Επιλέξτε ποιοι χώροι εργασίας και ποια έργα μπορούν να χρησιμοποιούν τα κανάλια σας.",
 			"workspacesTitle": "Χώροι εργασίας"
 		},
 		"preferencesPage": {
 			"title": "Προτιμήσεις",
-			"subtitle": "Πώς φαίνεται και λειτουργεί το Kaneo για εσάς.",
+			"subtitle": "Πώς φαίνεται και λειτουργεί το LPM για εσάς.",
 			"appearanceTitle": "Γενικά",
 			"theme": "Θέμα",
 			"selectTheme": "Επιλέξτε θέμα",
@@ -782,7 +762,7 @@
 		"developerPage": {
 			"pageTitle": "Κλειδιά API",
 			"title": "Κλειδιά API",
-			"subtitle": "Επιτρέψτε σε scripts, στο CLI και σε clients MCP να χρησιμοποιούν το Kaneo εκ μέρους σας.",
+			"subtitle": "Επιτρέψτε σε scripts, στο CLI και σε clients MCP να χρησιμοποιούν το LPM εκ μέρους σας.",
 			"unnamedKey": "Χωρίς όνομα",
 			"emptyDescription": "Δημιουργήστε ένα κλειδί για να χρησιμοποιήσετε το CLI, έναν client MCP ή τα δικά σας scripts.",
 			"emptyTitle": "Δεν υπάρχουν ακόμη κλειδιά API",
@@ -940,16 +920,8 @@
 			"githubSectionSubtitle": "Συγχρονίστε εργασίες με GitHub issues και ενεργοποιήστε αμφίδρομο συγχρονισμό.",
 			"giteaSectionTitle": "Ενσωμάτωση Gitea",
 			"giteaSectionSubtitle": "Συγχρονίστε εργασίες με μια αυτο-φιλοξενούμενη εγκατάσταση Gitea (issues, PRs, webhooks).",
-			"telegramSectionTitle": "Ενσωμάτωση Telegram",
-			"telegramSectionSubtitle": "Στείλτε ενημερώσεις εργασιών έργου σε συνομιλία ή θέμα Telegram με bot.",
-			"discordSectionTitle": "Ενσωμάτωση Discord",
-			"discordSectionSubtitle": "Στείλτε ενημερώσεις εργασιών έργου σε κανάλι Discord μέσω webhook.",
 			"genericWebhookSectionTitle": "Webhooks",
 			"genericWebhookSectionSubtitle": "Στείλτε γεγονότα εργασιών έργου σε οποιοδήποτε HTTP endpoint ως JSON.",
-			"slackSectionTitle": "Ενσωμάτωση Slack",
-			"slackSectionSubtitle": "Στείλτε ενημερώσεις εργασιών έργου σε κανάλι Slack μέσω εισερχόμενου webhook.",
-			"mattermostSectionSubtitle": "Send project task updates into a Mattermost channel with an incoming webhook.",
-			"mattermostSectionTitle": "Mattermost Integration",
 			"gitlabSectionSubtitle": "Συγχρονίστε εργασίες με το GitLab.com ή με μια αυτοδιαχειριζόμενη εγκατάσταση.",
 			"gitlabSectionTitle": "GitLab Integration",
 			"codeHostingTitle": "Φιλοξενία κώδικα",
@@ -959,8 +931,7 @@
 			"connect": "Σύνδεση",
 			"configure": "Ρύθμιση",
 			"done": "Τέλος",
-			"turnedOffByAdmin": "Turned off by an administrator",
-			"tangledSectionSubtitle": "Link Tangled branches to tasks and automate task status."
+			"turnedOffByAdmin": "Turned off by an administrator"
 		},
 		"projectVisibility": {
 			"pageTitle": "Ορατότητα έργου",
@@ -1027,11 +998,11 @@
 				"removeError": "Αποτυχία αφαίρεσης ενσωμάτωσης GitHub",
 				"issuesImported": "Τα issues εισήχθησαν με επιτυχία",
 				"importError": "Αποτυχία εισαγωγής issues",
-				"commentOnEnabled": "Το Kaneo θα δημοσιεύει σχόλιο με σύνδεσμο εργασίας στα νέα issues",
+				"commentOnEnabled": "Το LPM θα δημοσιεύει σχόλιο με σύνδεσμο εργασίας στα νέα issues",
 				"commentOnDisabled": "Τα σχόλια με σύνδεσμο εργασίας στα νέα issues είναι απενεργοποιημένα",
 				"settingsUpdateError": "Αποτυχία ενημέρωσης ενσωμάτωσης GitHub"
 			},
-			"commentTaskLinkTitle": "Σχόλιο με σύνδεσμο Kaneo σε νέα issues",
+			"commentTaskLinkTitle": "Σχόλιο με σύνδεσμο LPM σε νέα issues",
 			"commentTaskLinkHint": "Για να μπορούν όσοι είναι στο GitHub να μεταβαίνουν στην εργασία.",
 			"updatePermissions": "Ενημέρωση δικαιωμάτων",
 			"installGithubApp": "Εγκατάσταση εφαρμογής GitHub",
@@ -1048,9 +1019,9 @@
 			"linkAccountTitle": "Σύνδεση του λογαριασμού σας GitHub",
 			"linked": "Συνδέθηκε",
 			"linkGithub": "Σύνδεση GitHub",
-			"verifyMissingPermissions": "Λείπουν δικαιώματα από την εφαρμογή Kaneo GitHub: {{list}}.",
-			"verifyNotInstalled": "Η εφαρμογή Kaneo GitHub δεν είναι εγκατεστημένη σε αυτό το αποθετήριο.",
-			"verifyReady": "Η εφαρμογή Kaneo GitHub είναι εγκατεστημένη με τα δικαιώματα που χρειάζεται.",
+			"verifyMissingPermissions": "Λείπουν δικαιώματα από την εφαρμογή LPM GitHub: {{list}}.",
+			"verifyNotInstalled": "Η εφαρμογή LPM GitHub δεν είναι εγκατεστημένη σε αυτό το αποθετήριο.",
+			"verifyReady": "Η εφαρμογή LPM GitHub είναι εγκατεστημένη με τα δικαιώματα που χρειάζεται.",
 			"workflowHint": "Μετακινήστε εργασίες όταν ανοίγουν ή συγχωνεύονται pull requests στη",
 			"workflowLink": "Ροή εργασίας"
 		},
@@ -1068,13 +1039,13 @@
 				"removeError": "Αποτυχία αφαίρεσης ενσωμάτωσης Gitea",
 				"issuesImported": "Τα issues εισήχθησαν με επιτυχία",
 				"importError": "Αποτυχία εισαγωγής issues",
-				"commentOnEnabled": "Το Kaneo θα δημοσιεύει σχόλιο με σύνδεσμο εργασίας στα νέα issues",
+				"commentOnEnabled": "Το LPM θα δημοσιεύει σχόλιο με σύνδεσμο εργασίας στα νέα issues",
 				"commentOnDisabled": "Τα σχόλια με σύνδεσμο εργασίας στα νέα issues είναι απενεργοποιημένα",
 				"settingsUpdateError": "Αποτυχία ενημέρωσης ενσωμάτωσης Gitea"
 			},
-			"commentTaskLinkTitle": "Σχόλιο με σύνδεσμο Kaneo σε νέα issues",
+			"commentTaskLinkTitle": "Σχόλιο με σύνδεσμο LPM σε νέα issues",
 			"commentTaskLinkHint": "Για να μπορούν όσοι είναι στο Gitea να μεταβαίνουν στην εργασία.",
-			"webhookHint": "Προσθέστε αυτό το webhook στις ρυθμίσεις του αποθετηρίου, ώστε οι αλλαγές να επιστρέφουν στο Kaneo.",
+			"webhookHint": "Προσθέστε αυτό το webhook στις ρυθμίσεις του αποθετηρίου, ώστε οι αλλαγές να επιστρέφουν στο LPM.",
 			"baseUrlLabel": "Gitea URL",
 			"tokenLabel": "Προσωπικό token πρόσβασης",
 			"tokenPlaceholder": "Paste token",
@@ -1086,42 +1057,6 @@
 			"browseEmpty": "Αυτό το token δεν έχει πρόσβαση σε κανένα αποθετήριο.",
 			"chooseRepositoryDescription": "Πληκτρολογήστε owner/name ή επιλέξτε ένα από τη λίστα.",
 			"webhookEvents": "Ενεργοποιήστε τα γεγονότα push, pull request, issue, issue comment και create."
-		},
-		"slackIntegration": {
-			"connect": "Σύνδεση Slack",
-			"toast": {
-				"disabled": "Οι ειδοποιήσεις Slack τέθηκαν σε παύση",
-				"enabled": "Οι ειδοποιήσεις Slack ενεργοποιήθηκαν",
-				"removed": "Η ενσωμάτωση Slack αφαιρέθηκε με επιτυχία",
-				"removeError": "Αποτυχία αφαίρεσης της ενσωμάτωσης Slack",
-				"saved": "Η ενσωμάτωση Slack αποθηκεύτηκε με επιτυχία",
-				"saveError": "Αποτυχία αποθήκευσης της ενσωμάτωσης Slack",
-				"updateError": "Αποτυχία ενημέρωσης της ενσωμάτωσης Slack"
-			},
-			"update": "Ενημέρωση Slack",
-			"validation": {
-				"webhookInvalid": "Εισαγάγετε ένα έγκυρο URL webhook Slack"
-			},
-			"webhookHint": "Δημιουργήστε ένα εισερχόμενο webhook στο Slack και επικολλήστε το εδώ.",
-			"webhookPlaceholder": "https://hooks.slack.com/services/..."
-		},
-		"discordIntegration": {
-			"connect": "Σύνδεση Discord",
-			"toast": {
-				"disabled": "Οι ειδοποιήσεις Discord τέθηκαν σε παύση",
-				"enabled": "Οι ειδοποιήσεις Discord ενεργοποιήθηκαν",
-				"removed": "Η ενσωμάτωση Discord αφαιρέθηκε με επιτυχία",
-				"removeError": "Αποτυχία αφαίρεσης της ενσωμάτωσης Discord",
-				"saved": "Η ενσωμάτωση Discord αποθηκεύτηκε με επιτυχία",
-				"saveError": "Αποτυχία αποθήκευσης της ενσωμάτωσης Discord",
-				"updateError": "Αποτυχία ενημέρωσης της ενσωμάτωσης Discord"
-			},
-			"update": "Ενημέρωση Discord",
-			"validation": {
-				"webhookInvalid": "Εισαγάγετε ένα έγκυρο URL webhook Discord"
-			},
-			"webhookHint": "Δημιουργήστε ένα webhook καναλιού στο Discord και επικολλήστε το εδώ.",
-			"webhookPlaceholder": "https://discord.com/api/webhooks/..."
 		},
 		"genericWebhookIntegration": {
 			"connect": "Σύνδεση webhook",
@@ -1140,7 +1075,7 @@
 				"dueDateReminder": "Υπενθύμιση ημερομηνίας λήξης"
 			},
 			"eventsTitle": "Αποστολή όταν",
-			"secretHint": "Το Kaneo υπογράφει κάθε αίτημα με αυτό και στέλνει το digest στην κεφαλίδα X-Kaneo-Signature.",
+			"secretHint": "Το LPM υπογράφει κάθε αίτημα με αυτό και στέλνει το digest στην κεφαλίδα X-LPM-Signature.",
 			"secretHintConfigured": "Τρέχον μυστικό: {{secret}}. Επικολλήστε νέο για να το αντικαταστήσετε.",
 			"secretLabel": "Μυστικό υπογραφής",
 			"secretPlaceholder": "Κοινόχρηστο μυστικό",
@@ -1157,53 +1092,19 @@
 				"webhookInvalid": "Εισαγάγετε ένα έγκυρο URL webhook",
 				"leadTimeRange": "Επιλέξτε χρόνο μεταξύ 5 λεπτών και 720 ωρών."
 			},
-			"webhookHint": "Το Kaneo στέλνει αιτήματα POST με JSON payload για κάθε ενεργοποιημένο γεγονός.",
+			"webhookHint": "Το LPM στέλνει αιτήματα POST με JSON payload για κάθε ενεργοποιημένο γεγονός.",
 			"webhookLabel": "URL endpoint",
 			"webhookPlaceholder": "https://example.com/webhooks/kaneo",
 			"reminderLeadTimeLabel": "Ώρες πριν από τη λήξη μιας εργασίας",
 			"activeTitle": "Αποστολή γεγονότων",
-			"disconnectDescription": "Το Kaneo σταματά να στέλνει γεγονότα και αφαιρεί το αποθηκευμένο endpoint και το μυστικό.",
+			"disconnectDescription": "Το LPM σταματά να στέλνει γεγονότα και αφαιρεί το αποθηκευμένο endpoint και το μυστικό.",
 			"disconnectTitle": "Αποσύνδεση webhook;",
 			"reminderLeadTimeAfter": "ώρες πριν από τη λήξη μιας εργασίας",
 			"reminderLeadTimeBefore": "Αποστολή υπενθυμίσεων"
 		},
-		"telegramIntegration": {
-			"validation": {
-				"botTokenInvalid": "Εισαγάγετε έγκυρο token bot Telegram",
-				"chatIdRequired": "Το αναγνωριστικό συνομιλίας είναι υποχρεωτικό",
-				"threadIdInvalid": "Εισαγάγετε έγκυρο αναγνωριστικό θέματος",
-				"botTokenRequiredForServer": "Enter the bot token again to use a different server",
-				"serverUrlInvalid": "Enter a valid server URL, for example https://tg.example.com"
-			},
-			"toast": {
-				"saved": "Η ενσωμάτωση Telegram αποθηκεύτηκε με επιτυχία",
-				"saveError": "Αποτυχία αποθήκευσης της ενσωμάτωσης Telegram",
-				"enabled": "Οι ειδοποιήσεις Telegram ενεργοποιήθηκαν",
-				"disabled": "Οι ειδοποιήσεις Telegram μπήκαν σε παύση",
-				"updateError": "Αποτυχία ενημέρωσης της ενσωμάτωσης Telegram",
-				"removed": "Η ενσωμάτωση Telegram αφαιρέθηκε με επιτυχία",
-				"removeError": "Αποτυχία αφαίρεσης της ενσωμάτωσης Telegram"
-			},
-			"botTokenLabel": "Token bot",
-			"botTokenPlaceholder": "123456789:AAExampleBotToken",
-			"botTokenHint": "Δημιουργήστε bot με το BotFather και επικολλήστε εδώ το token του.",
-			"botTokenHintConfigured": "Τρέχον token: {{token}}",
-			"serverUrlHint": "Optional. Set this if you run your own Bot API server. Leave empty to use api.telegram.org.",
-			"serverUrlLabel": "Bot API server URL",
-			"serverUrlPlaceholder": "https://api.telegram.org",
-			"chatIdLabel": "Αναγνωριστικό συνομιλίας",
-			"chatIdPlaceholder": "-1001234567890 ή @team_updates",
-			"threadIdLabel": "Αναγνωριστικό θέματος",
-			"threadIdPlaceholder": "Για θέματα φόρουμ",
-			"chatLabelLabel": "Όνομα συνομιλίας",
-			"chatLabelPlaceholder": "Ενημερώσεις ομάδας μηχανικών",
-			"connect": "Σύνδεση Telegram",
-			"botTokenSavedPlaceholder": "Αποθηκεύτηκε. Επικολλήστε νέο token για να το αντικαταστήσετε.",
-			"loadError": "Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων Telegram."
-		},
 		"repositoryBrowser": {
 			"title": "Επιλέξτε αποθετήριο",
-			"description": "Αποθετήρια στα οποία έχει πρόσβαση η εφαρμογή Kaneo GitHub.",
+			"description": "Αποθετήρια στα οποία έχει πρόσβαση η εφαρμογή LPM GitHub.",
 			"searchPlaceholder": "Αναζήτηση αποθετηρίων",
 			"loadError": "Δεν ήταν δυνατή η φόρτωση των αποθετηρίων.",
 			"tryAgain": "Επανάληψη",
@@ -1522,24 +1423,6 @@
 			"sectionTitle": "Ετικέτες χώρου εργασίας",
 			"subtitleWithWorkspace": "Οι ετικέτες είναι κοινές για όλα τα έργα του {{workspaceName}}."
 		},
-		"mattermostIntegration": {
-			"connect": "Connect Mattermost",
-			"toast": {
-				"disabled": "Mattermost notifications paused",
-				"enabled": "Mattermost notifications enabled",
-				"removed": "Mattermost integration removed successfully",
-				"removeError": "Failed to remove Mattermost integration",
-				"saved": "Mattermost integration saved successfully",
-				"saveError": "Failed to save Mattermost integration",
-				"updateError": "Failed to update Mattermost integration"
-			},
-			"update": "Update Mattermost",
-			"validation": {
-				"webhookInvalid": "Enter a valid Mattermost webhook URL"
-			},
-			"webhookHint": "Δημιουργήστε ένα εισερχόμενο webhook στο Mattermost και επικολλήστε το εδώ.",
-			"webhookPlaceholder": "https://your-mattermost-server.com/hooks/..."
-		},
 		"customFields": {
 			"createError": "Failed to create custom field.",
 			"createSuccess": "Custom field created.",
@@ -1689,7 +1572,7 @@
 				"active": "Active",
 				"deactivated": "Deactivated"
 			},
-			"subtitle": "Όλοι όσοι έχουν λογαριασμό σε αυτήν την εγκατάσταση Kaneo.",
+			"subtitle": "Όλοι όσοι έχουν λογαριασμό σε αυτήν την εγκατάσταση LPM.",
 			"title": "Χρήστες",
 			"toast": {
 				"actionError": "Failed to update user status",
@@ -1786,7 +1669,7 @@
 			"sectionTitle": "Σύνδεση",
 			"submit": "Αλλαγή κωδικού πρόσβασης",
 			"submitting": "Γίνεται αλλαγή...",
-			"subtitle": "Πώς συνδέεστε στο Kaneo.",
+			"subtitle": "Πώς συνδέεστε στο LPM.",
 			"title": "Security",
 			"updateError": "Failed to update password.",
 			"updateSuccess": "Password updated.",
@@ -1815,14 +1698,14 @@
 			"browseModalHint": "Έργα στα οποία είναι μέλος το token σας.",
 			"browseNeedsCredentials": "Εισαγάγετε το URL του GitLab και ένα token για περιήγηση.",
 			"commentTaskLinkHint": "Για να μπορούν όσοι είναι στο GitLab να μεταβαίνουν στην εργασία.",
-			"commentTaskLinkTitle": "Comment a Kaneo link on issues opened in GitLab",
+			"commentTaskLinkTitle": "Comment a LPM link on issues opened in GitLab",
 			"importSectionHint": "Εισαγάγετε ανοιχτά issues και merge requests ως εργασίες.",
 			"openInGitlab": "Open {{project}} in GitLab",
 			"projectPathLabel": "Project path",
 			"searchProjects": "Αναζήτηση έργων",
 			"toast": {
 				"commentOnDisabled": "Task link comments on issues opened in GitLab are turned off",
-				"commentOnEnabled": "Kaneo will comment with a task link on issues opened in GitLab",
+				"commentOnEnabled": "LPM will comment with a task link on issues opened in GitLab",
 				"importError": "Failed to import issues",
 				"issuesImported": "Issues imported successfully",
 				"removed": "GitLab integration removed",
@@ -1844,7 +1727,7 @@
 				"baseUrlRequired": "GitLab base URL is required",
 				"pathInvalid": "Enter the full path, e.g. group/project"
 			},
-			"webhookHint": "Προσθέστε αυτό το webhook στις ρυθμίσεις του έργου, ώστε οι αλλαγές να επιστρέφουν στο Kaneo.",
+			"webhookHint": "Προσθέστε αυτό το webhook στις ρυθμίσεις του έργου, ώστε οι αλλαγές να επιστρέφουν στο LPM.",
 			"loadProjectsError": "Δεν ήταν δυνατή η φόρτωση των έργων.",
 			"importPermissionHint": "Importing requires permission to create and update tasks.",
 			"browseEmpty": "Αυτό το token δεν είναι μέλος σε κανένα έργο.",
@@ -1890,107 +1773,6 @@
 			"revoking": "Γίνεται ανάκληση…"
 		},
 		"invitationEmailFailed": "Invitation saved, but email delivery failed. Check SMTP settings and resend the invitation.",
-		"billing": {
-			"accessEnds": "Access ends",
-			"adminsOnly": "Only workspace owners and admins can manage billing.",
-			"choose": "Choose {{plan}}",
-			"choosePlan": {
-				"subtitle": "Switch anytime. Cancel whenever you like.",
-				"title": "Choose a plan"
-			},
-			"currentPlan": {
-				"title": "Current plan"
-			},
-			"disabled": "Billing isn't enabled on this instance. Self-hosted Kaneo includes every feature, free forever.",
-			"expiredCallout": {
-				"action": "Choose a plan",
-				"adminDescription": "You can still view everything, but creating and editing are paused until you choose a plan. Nothing has been deleted.",
-				"memberDescription": "You can still view everything, but creating and editing are paused until a workspace owner or admin chooses a plan.",
-				"title": "Your free trial has ended"
-			},
-			"features": {
-				"backups": "Automatic backups and updates",
-				"emailSupport": "Email support",
-				"prioritySupport": "Priority email support",
-				"roles": "Workspace roles and permissions",
-				"singleUser": "Single user",
-				"unlimitedMembers": "Unlimited team members",
-				"unlimitedProjects": "Unlimited projects and tasks"
-			},
-			"foundingFree": {
-				"badge": "Free",
-				"description": "This workspace has free access to Kaneo Cloud as an early supporter. Thank you for being here from the start.",
-				"title": "Founding Free"
-			},
-			"interval": {
-				"annual": "Annual",
-				"annualBadge": "2 months free",
-				"monthly": "Monthly"
-			},
-			"manage": "Manage billing",
-			"mostPopular": "Most popular",
-			"opening": "Opening...",
-			"pageTitle": "Billing",
-			"plans": {
-				"personal": {
-					"name": "Personal",
-					"tagline": "For individuals"
-				},
-				"team": {
-					"name": "Team",
-					"tagline": "For teams working together"
-				}
-			},
-			"portalHint": "Τα τιμολόγια, ο τρόπος πληρωμής και η ακύρωση διαχειρίζονται στο Creem.",
-			"price": {
-				"billedMonthly": "Billed monthly",
-				"billedYearly": "{{price}} / month, billed yearly",
-				"billedYearlyPerUser": "{{price}} / user / month, billed yearly",
-				"perMonth": "/ month",
-				"perUserMonth": "/ user / month",
-				"perUserYear": "/ user / year",
-				"perYear": "/ year"
-			},
-			"processedBy": "Payments are securely processed by Creem. Prices exclude tax where applicable.",
-			"renews": "Renews",
-			"seats_one": "{{count}} seat",
-			"seats_other": "{{count}} seats",
-			"starting": "Starting...",
-			"status": {
-				"active": "Active",
-				"canceled": "Canceled",
-				"expired": "Expired",
-				"past_due": "Payment past due",
-				"paused": "Paused",
-				"scheduled_cancel": "Cancels soon",
-				"trialing": "Trial"
-			},
-			"subtitle": "Το πρόγραμμά σας για το {{workspace}}.",
-			"trial": {
-				"activeTitle": "Free trial",
-				"expiredDescription": "Subscribe to a plan below to keep creating and editing. Your data stays safe and exportable in the meantime.",
-				"expiredTitle": "Your trial has ended",
-				"noDate": "Choose a plan below to continue after your trial.",
-				"badgeDaysLeft_one": "Απομένει {{count}} ημέρα",
-				"badgeDaysLeft_other": "Απομένουν {{count}} ημέρες"
-			},
-			"trialCard": {
-				"activeDescription": "Upgrade anytime to keep your workspace after the trial.",
-				"choosePlan": "Choose a plan",
-				"daysLeft_one": "{{count}} day left in trial",
-				"daysLeft_other": "{{count}} days left in trial",
-				"dismiss": "Dismiss",
-				"ended": "Trial ended",
-				"endingDescription": "Pick a plan now so your team isn't interrupted.",
-				"expiredDescription": "Subscribe to keep creating and editing.",
-				"viewPlans": "View plans"
-			},
-			"openFailed": "Couldn't open billing for this workspace",
-			"checkoutSuccess": {
-				"title": "Ευχαριστούμε για τη συνδρομή σας",
-				"description": "Η πληρωμή ελήφθη. Το πρόγραμμα παρακάτω θα ενημερωθεί μόλις επιβεβαιωθεί."
-			}
-		},
 		"workspacePlugins": {
 			"empty": {
 				"description": "Τα πρόσθετα προστίθενται από τον διαχειριστή της εγκατάστασης στο kaneo.config.ts. Μόλις εγκατασταθεί ένα πρόσθετο, εμφανίζεται εδώ για να το ενεργοποιήσουν οι διαχειριστές του χώρου εργασίας.",
@@ -2040,8 +1822,8 @@
 			"filtered": "Only matching labels",
 			"impact": "{{matching}} of {{total}} tasks match. {{create}} tasks will be exported, {{pause}} links will pause, and {{review}} links need review to resume.",
 			"impactTitle": "What will change",
-			"incoming": "Repository → Kaneo",
-			"incomingHint": "Choose which issues can be imported or create tasks. Use exact repository label names. Existing links follow the Kaneo task rule.",
+			"incoming": "Repository → LPM",
+			"incomingHint": "Choose which issues can be imported or create tasks. Use exact repository label names. Existing links follow the LPM task rule.",
 			"loadError": "Sync rules could not be loaded.",
 			"loading": "Loading sync rules…",
 			"matchLabels": "Label matching",
@@ -2051,8 +1833,8 @@
 			"noDescription": "No description",
 			"noLabels": "Create workspace labels before configuring a task filter.",
 			"open": "Open",
-			"outgoing": "Kaneo → repository",
-			"outgoingHint": "Choose which Kaneo tasks can sync. Losing a matching label pauses both directions for an existing task.",
+			"outgoing": "LPM → repository",
+			"outgoingHint": "Choose which LPM tasks can sync. Losing a matching label pauses both directions for an existing task.",
 			"paused": "Sync paused",
 			"pausedHint": "Records and links are preserved. Tasks that match again need review before syncing resumes.",
 			"preserveHint": "Pausing keeps both records and their link. Resuming requires a comparison; historical comments are never replayed.",
@@ -2074,7 +1856,7 @@
 			"sharedHint": "These rules apply to everyone using this project. Hiding advanced settings does not disable them.",
 			"title": "Τι συγχρονίζεται",
 			"unavailableLabel": "Unavailable label",
-			"useKaneo": "Keep Kaneo values",
+			"useKaneo": "Keep LPM values",
 			"useRepository": "Keep repository values",
 			"exportPending": "Export matching tasks",
 			"inactiveHint": "This integration is paused. No tasks will be exported until it is reactivated.",
@@ -2087,10 +1869,10 @@
 			"issuesLabelled": "Issues με ετικέτα",
 			"joinAnd": "και",
 			"joinOr": "ή",
-			"kaneoToProvider": "Από το Kaneo στο {{provider}}",
+			"kaneoToProvider": "Από το LPM στο {{provider}}",
 			"pausedSummary_one": "{{count}} εργασία σταμάτησε να συγχρονίζεται επειδή δεν ταιριάζει πλέον με τους κανόνες συγχρονισμού.",
 			"pausedSummary_other": "{{count}} εργασίες σταμάτησαν να συγχρονίζονται επειδή δεν ταιριάζουν πλέον με τους κανόνες συγχρονισμού.",
-			"providerToKaneo": "Από το {{provider}} στο Kaneo",
+			"providerToKaneo": "Από το {{provider}} στο LPM",
 			"reviewPaused": "Έλεγχος",
 			"tasksLabelled": "Εργασίες με ετικέτα"
 		},
@@ -2176,7 +1958,7 @@
 			"searchCount_other": "{{count}} matching workspaces",
 			"searchLabel": "Search workspaces",
 			"searchPlaceholder": "Αναζήτηση με όνομα ή slug",
-			"subtitle": "Όλοι οι χώροι εργασίας σε αυτήν την εγκατάσταση Kaneo, ακόμη και αυτοί στους οποίους δεν ανήκετε.",
+			"subtitle": "Όλοι οι χώροι εργασίας σε αυτήν την εγκατάσταση LPM, ακόμη και αυτοί στους οποίους δεν ανήκετε.",
 			"title": "Χώροι εργασίας",
 			"toast": {
 				"added": "Member added",
@@ -2472,7 +2254,7 @@
 			"channelLabel": "Κανάλι",
 			"channelPlaceholder": "#team-updates",
 			"disconnect": "Αποσύνδεση",
-			"disconnectDescription": "Το Kaneo σταματά να δημοσιεύει στο {{provider}} και αφαιρεί τις αποθηκευμένες ρυθμίσεις.",
+			"disconnectDescription": "Το LPM σταματά να δημοσιεύει στο {{provider}} και αφαιρεί τις αποθηκευμένες ρυθμίσεις.",
 			"disconnecting": "Γίνεται αποσύνδεση…",
 			"disconnectTitle": "Αποσύνδεση του {{provider}};",
 			"events": {
@@ -2696,7 +2478,7 @@
 				"storageOk": "Bucket reachable",
 				"storageWarning": "Can't check the bucket with these credentials ({{code}}).",
 				"title": "Instance",
-				"version": "Kaneo version",
+				"version": "LPM version",
 				"versionUnknown": "Unknown"
 			},
 			"integrations": {
@@ -2890,43 +2672,6 @@
 			"title": "Webhooks",
 			"url": "URL",
 			"save": "Save"
-		},
-		"tangledIntegration": {
-			"active": "Enable this connection",
-			"baseUrl": "Tangled read API origin",
-			"branchPattern": "Branch naming pattern",
-			"connect": "Connect Tangled",
-			"disconnectDescription": "This removes the connection and its managed links. Manual links and tasks remain.",
-			"disconnectTitle": "Disconnect Tangled?",
-			"instructions": "Choose a spindle in Tangled, then create a signed webhook using the URL below. The Kaneo API must be publicly reachable without redirects. Pull request events are not linked automatically.",
-			"loadError": "Could not load the Tangled connection.",
-			"outcomeEmpty": "No Tangled deliveries have been processed yet.",
-			"outcomeError": "Could not load the latest delivery result.",
-			"outcomeLoading": "Loading the latest delivery result…",
-			"outcomes": {
-				"branchConflict": "The branch is linked to a different task. Review the existing link.",
-				"branchLinked": "A branch was linked to a task.",
-				"branchUnchanged": "The branch link is up to date.",
-				"branchUnmatched": "The branch name does not match this project's pattern.",
-				"prUnsupported": "Pull request events cannot be linked automatically yet.",
-				"repositoryChanged": "The repository identity changed. Verify and update the connection.",
-				"tagIgnored": "Tag updates are not linked to tasks.",
-				"taskNotFound": "No task matches the branch name.",
-				"upstreamFailed": "Could not read the current branch from Tangled. Check the read API and retry.",
-				"branchMissing": "The branch no longer exists. Scheduled reconciliation removes its link."
-			},
-			"removed": "Tangled connection removed",
-			"removeError": "Could not disconnect Tangled. Try again.",
-			"repositoryDid": "Repository DID",
-			"repositoryId": "Webhook repository identity (owner DID/name)",
-			"repositoryUrl": "Repository URL",
-			"retry": "Retry",
-			"saved": "Tangled connection saved",
-			"saveError": "Could not save the Tangled connection. Check the repository identity and read API, then retry.",
-			"secret": "Webhook secret",
-			"secretHint": "Leave the secret blank to keep the current secret. Use the same secret in Tangled.",
-			"webhookUrl": "Webhook URL",
-			"repositoryDidHint": "Disconnect and reconnect Tangled to change the repository DID."
 		}
 	},
 	"navigation": {
@@ -3955,13 +3700,13 @@
 	"invitations": {
 		"email": {
 			"subject": "Ο/Η {{inviterName}} σας προσκάλεσε να συμμετάσχετε στο {{workspaceName}} στο {{instanceName}}",
-			"preview": "Έχετε πρόσκληση για το {{workspaceName}} στο Kaneo",
+			"preview": "Έχετε πρόσκληση για το {{workspaceName}} στο LPM",
 			"title": "Συμμετοχή στο {{workspaceName}}",
-			"subtitle": "Ο/Η {{inviterName}} ({{inviterEmail}}) σας προσκάλεσε να συνεργαστείτε στο Kaneo.",
+			"subtitle": "Ο/Η {{inviterName}} ({{inviterEmail}}) σας προσκάλεσε να συνεργαστείτε στο LPM.",
 			"cta": "Αποδοχή πρόσκλησης",
 			"sameEmail": "Μπορείτε να αποδεχτείτε την πρόσκληση με το ίδιο email που έλαβε αυτό το μήνυμα.",
 			"ignore": "Αν δεν το περιμένατε, μπορείτε να αγνοήσετε με ασφάλεια αυτό το email.",
-			"footer": "Πρόσκληση χώρου εργασίας Kaneo",
+			"footer": "Πρόσκληση χώρου εργασίας LPM",
 			"details": {
 				"title": "Λεπτομέρειες πρόσκλησης",
 				"sentTo": "Στάλθηκε σε",
@@ -4232,55 +3977,55 @@
 	},
 	"press": {
 		"title": "Press kit",
-		"headline": "Kaneo press kit",
-		"intro": "Kaneo logos and product screenshots for articles, videos, and other media.",
-		"description": "Kaneo press resources: product information, logos, screenshots, and contact details for journalists and creators.",
+		"headline": "LPM press kit",
+		"intro": "LPM logos and product screenshots for articles, videos, and other media.",
+		"description": "LPM press resources: product information, logos, screenshots, and contact details for journalists and creators.",
 		"downloadKit": "Download all assets",
-		"boilerplateTitle": "About Kaneo",
+		"boilerplateTitle": "About LPM",
 		"boilerplate": "Kaneo is an open-source project management platform created by Andrej Acevski. Teams can organize tasks in board and list views, assign work, set priorities and due dates, and connect GitHub. Kaneo is available under the MIT license for self-hosting, or as a managed service through Kaneo Cloud.",
 		"logosTitle": "Logos",
 		"darkLogo": "Dark wordmark",
-		"darkLogoAlt": "Dark Kaneo logo on a light background",
+		"darkLogoAlt": "Dark LPM logo on a light background",
 		"darkLogoDetail": "SVG",
 		"lightLogo": "Light wordmark",
-		"lightLogoAlt": "Light Kaneo logo on a dark background",
+		"lightLogoAlt": "Light LPM logo on a dark background",
 		"lightLogoDetail": "SVG",
 		"icon": "App icon",
-		"iconAlt": "Kaneo app icon",
+		"iconAlt": "LPM app icon",
 		"iconDetail": "PNG, 512 × 512",
 		"download": "Download",
 		"screenshotsTitle": "Screenshots",
 		"lightScreenshot": "Board (light)",
-		"lightScreenshotAlt": "Kaneo board in light theme, with task cards arranged by status",
+		"lightScreenshotAlt": "LPM board in light theme, with task cards arranged by status",
 		"darkScreenshot": "Board (dark)",
-		"darkScreenshotAlt": "Kaneo board in dark theme, with task cards arranged by status",
+		"darkScreenshotAlt": "LPM board in dark theme, with task cards arranged by status",
 		"contactTitle": "Press enquiries",
-		"contactBody": "Contact the Kaneo team for product questions, interviews, or additional materials.",
+		"contactBody": "Contact the LPM team for product questions, interviews, or additional materials.",
 		"usageContrast": "Choose the light wordmark for dark backgrounds and the dark wordmark for light backgrounds.",
 		"usageProportions": "Keep the original proportions and colours, without stretching or adding effects.",
 		"usageSpace": "Leave enough space around the logo to keep it clear and readable.",
 		"darkListScreenshot": "List (dark)",
-		"darkListScreenshotAlt": "Kaneo task list in dark theme, grouped by status with assignees, priorities, labels, and due dates",
+		"darkListScreenshotAlt": "LPM task list in dark theme, grouped by status with assignees, priorities, labels, and due dates",
 		"darkTaskScreenshot": "Task details (dark)",
-		"darkTaskScreenshotAlt": "Kaneo task details in dark theme, with a description, checklist, team comment, and task properties",
+		"darkTaskScreenshotAlt": "LPM task details in dark theme, with a description, checklist, team comment, and task properties",
 		"darkTimelineScreenshot": "Timeline (dark)",
-		"darkTimelineScreenshotAlt": "Kaneo Gantt timeline in dark theme, showing scheduled tasks and their durations",
+		"darkTimelineScreenshotAlt": "LPM Gantt timeline in dark theme, showing scheduled tasks and their durations",
 		"lightListScreenshot": "List (light)",
-		"lightListScreenshotAlt": "Kaneo task list in light theme, grouped by status with assignees, priorities, labels, and due dates",
+		"lightListScreenshotAlt": "LPM task list in light theme, grouped by status with assignees, priorities, labels, and due dates",
 		"lightTaskScreenshot": "Task details (light)",
-		"lightTaskScreenshotAlt": "Kaneo task details in light theme, with a description, checklist, team comment, and task properties",
+		"lightTaskScreenshotAlt": "LPM task details in light theme, with a description, checklist, team comment, and task properties",
 		"lightTimelineScreenshot": "Timeline (light)",
-		"lightTimelineScreenshotAlt": "Kaneo Gantt timeline in light theme, showing scheduled tasks and their durations"
+		"lightTimelineScreenshotAlt": "LPM Gantt timeline in light theme, showing scheduled tasks and their durations"
 	},
 	"landing": {
 		"sponsors": {
 			"ciSponsor": "Συνεργάτες"
 		},
 		"founder": {
-			"title": "Why Kaneo exists",
-			"intro": "I'm Andrej, and I created Kaneo because I was tired of project management tools that got in the way more than they helped. After years of using bloated, overcomplicated platforms that distracted from actual work, I knew there had to be a better way.",
+			"title": "Why LPM exists",
+			"intro": "I'm Andrej, and I created LPM because I was tired of project management tools that got in the way more than they helped. After years of using bloated, overcomplicated platforms that distracted from actual work, I knew there had to be a better way.",
 			"problem": "The problem wasn't that these tools lacked features - it was that they had too many. Every notification, every unnecessary button, every complex workflow was pulling my team away from what mattered: building great products.",
-			"principle": "I believe the best tools are invisible. They should amplify your team's natural workflow, not force you to adapt to theirs. Kaneo is built on the principle that less is more - every feature exists because it solves a real problem, not because it looks impressive in a demo."
+			"principle": "I believe the best tools are invisible. They should amplify your team's natural workflow, not force you to adapt to theirs. LPM is built on the principle that less is more - every feature exists because it solves a real problem, not because it looks impressive in a demo."
 		},
 		"hero": {
 			"cloudCta": "Try Kaneo Cloud",
@@ -4305,12 +4050,12 @@
 			"community": "Κοινότητα",
 			"menu": "Menu",
 			"closeMenu": "Close menu",
-			"home": "Kaneo home",
+			"home": "LPM home",
 			"signIn": "Sign In",
 			"getStarted": "Get Started"
 		},
 		"showcase": {
-			"label": "Kaneo product views",
+			"label": "LPM product views",
 			"controls": "Choose a product view",
 			"play": "Play product views",
 			"pause": "Pause product views",
@@ -4333,7 +4078,7 @@
 			"hosting": {
 				"title": "Run it on your own server.",
 				"description": "Deploy with Docker and keep your workspace on infrastructure you control.",
-				"link": "Self-host Kaneo"
+				"link": "Self-host LPM"
 			},
 			"source": {
 				"title": "The code is open, too.",
@@ -4341,8 +4086,8 @@
 				"link": "View the source"
 			},
 			"preview": {
-				"taskAlt": "Interactive Kaneo task and subtask preview.",
-				"githubAlt": "Interactive preview of a GitHub merge updating a Kaneo task.",
+				"taskAlt": "Interactive LPM task and subtask preview.",
+				"githubAlt": "Interactive preview of a GitHub merge updating a LPM task.",
 				"taskTitle": "Publish the new homepage",
 				"taskDescription": "Update the copy and check the layout before the next release.",
 				"checklistDone": "Review the copy",
@@ -4352,7 +4097,7 @@
 				"date": "Oct 12",
 				"design": "design",
 				"done": "Done",
-				"relationsAlt": "Interactive Kaneo task dependencies preview.",
+				"relationsAlt": "Interactive LPM task dependencies preview.",
 				"inReview": "In Review",
 				"trySubtasks": "Try checking off a subtask.",
 				"tryGithub": "Preview a merge to see the task update.",
@@ -4374,13 +4119,13 @@
 			}
 		},
 		"seo": {
-			"title": "Kaneo — Open-source, self-hosted project management",
+			"title": "LPM — Open-source, self-hosted project management",
 			"description": "Open-source project management with boards, Gantt charts, and GitHub integration. Self-host for free with SSO included, or use Kaneo Cloud."
 		},
 		"resources": {
 			"eyebrow": "Make it your own",
 			"title": "A clear path from trying it to using it.",
-			"description": "Set up your server, connect your tools, or compare Kaneo with your current tracker.",
+			"description": "Set up your server, connect your tools, or compare LPM with your current tracker.",
 			"sso": {
 				"title": "Bring your own identity provider",
 				"description": "Configure OIDC single sign-on in the free self-hosted build."
@@ -4390,7 +4135,7 @@
 				"description": "Use MCP to work with tasks and projects through an AI client."
 			},
 			"linear": {
-				"title": "Compare Kaneo and Linear",
+				"title": "Compare LPM and Linear",
 				"description": "See the differences in hosting, licensing, and workflow."
 			},
 			"startups": {
@@ -4403,23 +4148,23 @@
 			"description": "The practical details about hosting, planning, and connecting your team.",
 			"overview": "Kaneo is an open-source, MIT-licensed project management platform with boards, backlog, Gantt and calendar views, custom fields, time tracking, and GitHub integration. Self-host it on your own infrastructure or use Kaneo Cloud.",
 			"hosting": {
-				"question": "Is Kaneo free to self-host?",
-				"answer": "Yes. Kaneo is MIT licensed and free to self-host, with single sign-on included. Run the application alongside PostgreSQL using Docker Compose, or deploy with the official Helm chart. You manage infrastructure, updates, and backups.",
+				"question": "Is LPM free to self-host?",
+				"answer": "Yes. LPM is MIT licensed and free to self-host, with single sign-on included. Run the application alongside PostgreSQL using Docker Compose, or deploy with the official Helm chart. You manage infrastructure, updates, and backups.",
 				"link": "Read the installation guide"
 			},
 			"planning": {
-				"question": "Does Kaneo have Gantt charts?",
-				"answer": "Yes. Kaneo includes Gantt and calendar views alongside boards, lists, and backlog planning. Use task start dates and due dates to plan work on a timeline. Budgeting, baseline comparisons, and sprint burndown reports are outside its current scope.",
+				"question": "Does LPM have Gantt charts?",
+				"answer": "Yes. LPM includes Gantt and calendar views alongside boards, lists, and backlog planning. Use task start dates and due dates to plan work on a timeline. Budgeting, baseline comparisons, and sprint burndown reports are outside its current scope.",
 				"link": "Compare planning features"
 			},
 			"sso": {
 				"question": "Is single sign-on included?",
-				"answer": "Yes. The free self-hosted build supports Google, GitHub, Discord, and custom OAuth/OIDC providers. Configure your provider on your instance without purchasing a separate Kaneo edition.",
+				"answer": "Yes. The free self-hosted build supports Google, GitHub, Discord, and custom OAuth/OIDC providers. Configure your provider on your instance without purchasing a separate LPM edition.",
 				"link": "Configure OIDC"
 			},
 			"agents": {
-				"question": "Can AI clients work with Kaneo?",
-				"answer": "Yes. Kaneo provides an MCP server through the @kaneo/mcp package and an HTTP endpoint. Compatible AI clients can read and update tasks using an API key tied to a user, subject to workspace permissions.",
+				"question": "Can AI clients work with LPM?",
+				"answer": "Yes. LPM provides an MCP server through the @kaneo/mcp package and an HTTP endpoint. Compatible AI clients can read and update tasks using an API key tied to a user, subject to workspace permissions.",
 				"link": "Read the MCP guide"
 			},
 			"mobile": {
@@ -4435,9 +4180,9 @@
 		},
 		"selfHostingGuide": {
 			"summary": "What self-hosting involves, with links to the maintained Docker Compose configuration and installation steps.",
-			"answer": "To self-host Kaneo, run the application and PostgreSQL with Docker Compose, configure your public URL and secrets, and put a TLS reverse proxy in front. The installation guide specifies at least 2 GB of RAM and 10 GB of disk space. Plan for ongoing updates, database backups, and storage for uploaded files.",
+			"answer": "To self-host LPM, run the application and PostgreSQL with Docker Compose, configure your public URL and secrets, and put a TLS reverse proxy in front. The installation guide specifies at least 2 GB of RAM and 10 GB of disk space. Plan for ongoing updates, database backups, and storage for uploaded files.",
 			"requirements": "The documented minimum is 2 GB of RAM and 10 GB of disk space, with Docker 20.10 or newer and Docker Compose V2. Allow more capacity for your workload, database growth, and uploaded files.",
-			"compose": "Use the maintained compose.yml in the Docker Compose guide. It defines PostgreSQL, a persistent database volume, the Kaneo application, and health checks. Configure the environment file before starting the services; for production, pin an image version so updates are deliberate.",
+			"compose": "Use the maintained compose.yml in the Docker Compose guide. It defines PostgreSQL, a persistent database volume, the LPM application, and health checks. Configure the environment file before starting the services; for production, pin an image version so updates are deliberate.",
 			"backups": "Back up both PostgreSQL and any object storage used for uploads. Choose a schedule based on how much work your team can afford to lose, store copies off the application server, and test restoring them before you need them.",
 			"worth": "Self-hosting makes sense when you need control over infrastructure and data, and someone can own maintenance. Include server capacity, storage, backups, and that maintenance time when comparing costs with a managed service.",
 			"minimum": "The installation guide specifies Docker 20.10 or newer, Docker Compose V2, at least 2 GB of RAM, and 10 GB of disk space. The Compose setup includes PostgreSQL. Redis is optional for a single API instance.",
@@ -4465,8 +4210,8 @@
 			"tooManyRequests": "Πάρα πολλά αιτήματα. Περιμένετε λίγο.",
 			"serverProblem": "Ο διακομιστής αντιμετώπισε πρόβλημα ({{status}}).",
 			"requestFailed": "Το αίτημα απέτυχε ({{status}}).",
-			"notKaneo": "Το {{url}} δεν μοιάζει με διακομιστή Kaneo.",
-			"noInstance": "Δεν βρέθηκε εγκατάσταση Kaneo στο {{url}} (HTTP {{status}}).",
+			"notKaneo": "Το {{url}} δεν μοιάζει με διακομιστή LPM.",
+			"noInstance": "Δεν βρέθηκε εγκατάσταση LPM στο {{url}} (HTTP {{status}}).",
 			"noSession": "Ο διακομιστής δεν επέστρεψε συνεδρία. Δοκιμάστε να συνδεθείτε μέσω του προγράμματος περιήγησης.",
 			"deviceFailed": "Η σύνδεση συσκευής απέτυχε (HTTP {{status}}).",
 			"apiKeyRejected": "Το κλειδί API απορρίφθηκε.",
@@ -4480,7 +4225,7 @@
 			"captcha": "Αυτός ο διακομιστής απαιτεί έλεγχο μέσω προγράμματος περιήγησης για αυτό το βήμα. Χρησιμοποιήστε το «Συνέχεια στο πρόγραμμα περιήγησης».",
 			"invalidClient": "Αυτός ο διακομιστής δεν επιτρέπει σύνδεση συσκευής. Ζητήστε από τον διαχειριστή να προσθέσει το «kaneo-cli» στο DEVICE_AUTH_CLIENT_IDS ή συνδεθείτε με κωδικό πρόσβασης ή κλειδί API.",
 			"serverAddress": "Διεύθυνση διακομιστή",
-			"serverAddressHint": "Η διεύθυνση όπου ανοίγετε το Kaneo. Χρησιμοποιήστε http:// για διακομιστές χωρίς TLS. Αν το API τρέχει σε άλλο host, εισαγάγετε τη διεύθυνση του API.",
+			"serverAddressHint": "Η διεύθυνση όπου ανοίγετε το LPM. Χρησιμοποιήστε http:// για διακομιστές χωρίς TLS. Αν το API τρέχει σε άλλο host, εισαγάγετε τη διεύθυνση του API.",
 			"connect": "Σύνδεση",
 			"recent": "Πρόσφατα",
 			"change": "Αλλαγή",
@@ -4495,7 +4240,7 @@
 			"sendTo": "Αποστολή στο {{email}}",
 			"noPassword": "Χωρίς κωδικό πρόσβασης",
 			"useApiKey": "Χρήση κλειδιού API",
-			"newToKaneo": "Νέος στο Kaneo;",
+			"newToKaneo": "Νέος στο LPM;",
 			"createAccount": "Δημιουργία λογαριασμού",
 			"code": {
 				"title": "Σύνδεση με κωδικό",
@@ -4511,7 +4256,7 @@
 				"denied": "Η σύνδεση απορρίφθηκε στο πρόγραμμα περιήγησης.",
 				"expired": "Ο κωδικός σύνδεσης έληξε. Ξεκινήστε ξανά για να λάβετε νέο.",
 				"openFailed": "Δεν ήταν δυνατό το άνοιγμα προγράμματος περιήγησης. Αντιγράψτε τον σύνδεσμο.",
-				"message": "Εγκρίνετε αυτή τη συσκευή από τον ιστότοπο του Kaneo. Εκεί λειτουργούν τα GitHub, Google, Discord και SSO.",
+				"message": "Εγκρίνετε αυτή τη συσκευή από τον ιστότοπο του LPM. Εκεί λειτουργούν τα GitHub, Google, Discord και SSO.",
 				"yourCode": "Ο κωδικός σας",
 				"copyCode": "Αντιγραφή κωδικού",
 				"codeCopied": "Ο κωδικός αντιγράφηκε",
@@ -4990,7 +4735,7 @@
 		"background": {
 			"summary_one": "{{count}} ακόμα νέα ειδοποίηση",
 			"summary_other": "{{count}} ακόμα νέες ειδοποιήσεις",
-			"channelName": "Δραστηριότητα Kaneo",
+			"channelName": "Δραστηριότητα LPM",
 			"channelDescription": "Αναθέσεις, σχόλια και αναφορές από τους χώρους εργασίας σας"
 		},
 		"ui": {
@@ -5084,7 +4829,7 @@
 				"delivery": "Παράδοση και συμβάντα",
 				"deliveryHint": "Email, ntfy, Gotify, webhooks",
 				"invitations": "Προσκλήσεις",
-				"permissionDenied": "Επιτρέψτε πρώτα τις ειδοποιήσεις για το Kaneo στις ρυθμίσεις συστήματος."
+				"permissionDenied": "Επιτρέψτε πρώτα τις ειδοποιήσεις για το LPM στις ρυθμίσεις συστήματος."
 			},
 			"connection": {
 				"title": "Σύνδεση",
@@ -5136,7 +4881,7 @@
 		},
 		"notificationSettings": {
 			"title": "Ειδοποιήσεις",
-			"description": "Πού σας ειδοποιεί το Kaneo και για ποια θέματα.",
+			"description": "Πού σας ειδοποιεί το LPM και για ποια θέματα.",
 			"on": "Ενεργό",
 			"off": "Ανενεργό",
 			"notSet": "Δεν έχει οριστεί",
@@ -5294,7 +5039,7 @@
 			}
 		},
 		"permissions": {
-			"photos": "Το Kaneo χρησιμοποιεί τις φωτογραφίες σας για να επισυνάπτει εικόνες σε εργασίες και σχόλια, καθώς και για τη φωτογραφία προφίλ σας."
+			"photos": "Το LPM χρησιμοποιεί τις φωτογραφίες σας για να επισυνάπτει εικόνες σε εργασίες και σχόλια, καθώς και για τη φωτογραφία προφίλ σας."
 		}
 	}
 }

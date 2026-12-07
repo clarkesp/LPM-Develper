@@ -1,6 +1,6 @@
 {
 	"common": {
-		"appName": "Kaneo",
+		"appName": "LPM",
 		"actions": {
 			"cancel": "취소",
 			"close": "닫기",
@@ -193,6 +193,7 @@
 			},
 			"instanceStatusError": "서버에 연결할 수 없습니다. 잠시 후 다시 시도하세요.",
 			"heading": "Kaneo에 로그인",
+			"devLogin": "Continue with dev login",
 			"submitPassword": "로그인",
 			"invitation": {
 				"title": "{{inviterName}}님이 {{workspaceName}}에 초대했습니다",
@@ -258,7 +259,7 @@
 			"toggleMessage": "이미 계정이 있으신가요?",
 			"toggleLink": "로그인",
 			"instanceStatusError": "서버에 연결할 수 없습니다. 잠시 후 다시 시도하세요.",
-			"instanceAdminTitle": "Kaneo 인스턴스 설정",
+			"instanceAdminTitle": "LPM 인스턴스 설정",
 			"instanceAdminSubtitle": "이 계정은 전체 권한을 가진 인스턴스 관리자가 됩니다.",
 			"heading": "계정 만들기",
 			"submitPassword": "계정 만들기",
@@ -363,11 +364,6 @@
 					"sent_other": "{{count}} invitations sent",
 					"skip": "Skip for now"
 				},
-				"plan": {
-					"continueTrial": "Start free trial",
-					"recommended": "Recommended",
-					"trialUsed": "You've already used your free trial. Pick a plan to start creating projects and tasks."
-				},
 				"usageLabel": "Who will use this workspace?",
 				"usageSolo": "Just me",
 				"usageSoloDescription": "Keep track of your own work",
@@ -421,21 +417,6 @@
 				"label": "팀원 이메일",
 				"send_other": "초대 {{count}}개 보내기",
 				"sendNone": "초대 보내기"
-			},
-			"plan": {
-				"title": "어떻게 시작할까요?",
-				"descriptionTrial_other": "모든 플랜에 프로젝트와 작업이 무제한으로 포함됩니다. {{name}} 워크스페이스를 {{count}}일 동안 무료로 체험하거나 지금 구독하세요.",
-				"choose": "플랜 선택",
-				"description": {
-					"team": "무제한 멤버, 역할 및 권한",
-					"personal": "1인용"
-				},
-				"perUserMonth": "사용자당 월 요금",
-				"perMonth": "월 요금",
-				"subscribe": "{{plan}} 플랜 구독",
-				"checkout": "결제 계속하기",
-				"trialNote": "체험판에는 카드가 필요 없습니다. 결제는 Creem에서 처리합니다.",
-				"paymentNote": "결제는 Creem에서 처리합니다."
 			},
 			"ready": {
 				"title": "{{name}} 준비 완료",
@@ -506,7 +487,7 @@
 		"device": {
 			"connect": {
 				"title": "기기 연결",
-				"description": "터미널이나 앱에 표시된 코드를 입력하여 Kaneo 계정에 연결하세요.",
+				"description": "터미널이나 앱에 표시된 코드를 입력하여 LPM 계정에 연결하세요.",
 				"label": "기기 코드",
 				"submit": "계속",
 				"noCode": "아직 코드가 없나요? 먼저 앱에서 로그인을 시작하세요.",
@@ -540,7 +521,7 @@
 				"description": "로그인 후 바로 이곳으로 돌아와 승인할 수 있습니다.",
 				"submit": "로그인"
 			},
-			"openApp": "Open Kaneo"
+			"openApp": "Open LPM"
 		},
 		"mcp": {
 			"authorize": {
@@ -932,16 +913,8 @@
 			"githubSectionSubtitle": "작업을 GitHub 이슈와 동기화하고 양방향 동기화를 활성화합니다.",
 			"giteaSectionTitle": "Gitea 연동",
 			"giteaSectionSubtitle": "자체 호스팅 Gitea 인스턴스(이슈, PR, 웹훅)와 작업을 동기화합니다.",
-			"discordSectionTitle": "Discord 연동",
-			"discordSectionSubtitle": "웹훅을 사용하여 프로젝트 작업 업데이트를 Discord 채널로 전송합니다.",
 			"genericWebhookSectionTitle": "웹훅",
 			"genericWebhookSectionSubtitle": "프로젝트 작업 이벤트를 모든 HTTP 엔드포인트로 JSON 형식으로 전송합니다.",
-			"slackSectionTitle": "Slack 연동",
-			"slackSectionSubtitle": "수신 웹훅을 사용하여 프로젝트 작업 업데이트를 Slack 채널로 전송합니다.",
-			"telegramSectionTitle": "Telegram 연동",
-			"telegramSectionSubtitle": "봇을 사용하여 프로젝트 작업 업데이트를 Telegram 채팅 또는 토픽으로 전송합니다.",
-			"mattermostSectionSubtitle": "Send project task updates into a Mattermost channel with an incoming webhook.",
-			"mattermostSectionTitle": "Mattermost Integration",
 			"gitlabSectionSubtitle": "GitLab.com 또는 자체 관리형 인스턴스와 작업을 동기화합니다.",
 			"gitlabSectionTitle": "GitLab Integration",
 			"codeHostingTitle": "코드 호스팅",
@@ -951,8 +924,7 @@
 			"connect": "연결",
 			"configure": "구성",
 			"done": "완료",
-			"turnedOffByAdmin": "Turned off by an administrator",
-			"tangledSectionSubtitle": "Link Tangled branches to tasks and automate task status."
+			"turnedOffByAdmin": "Turned off by an administrator"
 		},
 		"projectVisibility": {
 			"pageTitle": "프로젝트 공개 설정",
@@ -1023,7 +995,7 @@
 				"commentOnDisabled": "새 이슈의 작업 링크 댓글이 꺼져 있습니다",
 				"settingsUpdateError": "GitHub 연동 업데이트에 실패했습니다"
 			},
-			"commentTaskLinkTitle": "새 이슈에 Kaneo 링크 댓글 달기",
+			"commentTaskLinkTitle": "새 이슈에 LPM 링크 댓글 달기",
 			"commentTaskLinkHint": "GitHub 사용자가 작업으로 바로 이동할 수 있습니다.",
 			"updatePermissions": "권한 업데이트",
 			"installGithubApp": "GitHub 앱 설치",
@@ -1040,9 +1012,9 @@
 			"linkAccountTitle": "GitHub 계정 연결",
 			"linked": "연결됨",
 			"linkGithub": "GitHub 연결",
-			"verifyMissingPermissions": "Kaneo GitHub 앱에 다음 권한이 없습니다: {{list}}.",
-			"verifyNotInstalled": "Kaneo GitHub 앱이 이 저장소에 설치되어 있지 않습니다.",
-			"verifyReady": "Kaneo GitHub 앱이 필요한 권한으로 설치되어 있습니다.",
+			"verifyMissingPermissions": "LPM GitHub 앱에 다음 권한이 없습니다: {{list}}.",
+			"verifyNotInstalled": "LPM GitHub 앱이 이 저장소에 설치되어 있지 않습니다.",
+			"verifyReady": "LPM GitHub 앱이 필요한 권한으로 설치되어 있습니다.",
 			"workflowHint": "풀 리퀘스트가 열리거나 병합될 때 작업을 옮기려면",
 			"workflowLink": "워크플로"
 		},
@@ -1064,7 +1036,7 @@
 				"commentOnDisabled": "새 이슈의 작업 링크 댓글이 꺼져 있습니다",
 				"settingsUpdateError": "Gitea 연동 업데이트에 실패했습니다"
 			},
-			"commentTaskLinkTitle": "새 이슈에 Kaneo 링크 댓글 달기",
+			"commentTaskLinkTitle": "새 이슈에 LPM 링크 댓글 달기",
 			"commentTaskLinkHint": "Gitea 사용자가 작업으로 바로 이동할 수 있습니다.",
 			"webhookHint": "변경 사항이 Kaneo에 반영되도록 저장소 설정에서 이 웹훅을 추가하세요.",
 			"baseUrlLabel": "Gitea URL",
@@ -1078,42 +1050,6 @@
 			"browseEmpty": "이 토큰으로 볼 수 있는 저장소가 없습니다.",
 			"chooseRepositoryDescription": "owner/name을 입력하거나 목록에서 선택하세요.",
 			"webhookEvents": "푸시, 풀 리퀘스트, 이슈, 이슈 댓글, 생성 이벤트를 켜세요."
-		},
-		"slackIntegration": {
-			"validation": {
-				"webhookInvalid": "유효한 Slack 웹훅 URL을 입력하세요"
-			},
-			"toast": {
-				"saved": "Slack 연동이 저장되었습니다",
-				"saveError": "Slack 연동 저장에 실패했습니다",
-				"enabled": "Slack 알림이 활성화되었습니다",
-				"disabled": "Slack 알림이 일시 중지되었습니다",
-				"updateError": "Slack 연동 업데이트에 실패했습니다",
-				"removed": "Slack 연동이 제거되었습니다",
-				"removeError": "Slack 연동 제거에 실패했습니다"
-			},
-			"webhookPlaceholder": "https://hooks.slack.com/services/...",
-			"webhookHint": "Slack에서 수신 웹훅을 만들고 여기에 붙여넣으세요.",
-			"connect": "Slack 연결",
-			"update": "Slack 업데이트"
-		},
-		"discordIntegration": {
-			"validation": {
-				"webhookInvalid": "유효한 Discord 웹훅 URL을 입력하세요"
-			},
-			"toast": {
-				"saved": "Discord 연동이 저장되었습니다",
-				"saveError": "Discord 연동 저장에 실패했습니다",
-				"enabled": "Discord 알림이 활성화되었습니다",
-				"disabled": "Discord 알림이 일시 중지되었습니다",
-				"updateError": "Discord 연동 업데이트에 실패했습니다",
-				"removed": "Discord 연동이 제거되었습니다",
-				"removeError": "Discord 연동 제거에 실패했습니다"
-			},
-			"webhookPlaceholder": "https://discord.com/api/webhooks/...",
-			"webhookHint": "Discord에서 채널 웹훅을 만들고 여기에 붙여넣으세요.",
-			"connect": "Discord 연결",
-			"update": "Discord 업데이트"
 		},
 		"genericWebhookIntegration": {
 			"validation": {
@@ -1134,7 +1070,7 @@
 			"webhookHint": "Kaneo는 활성화된 각 이벤트에 대해 JSON 페이로드와 함께 POST 요청을 전송합니다.",
 			"secretLabel": "서명 시크릿",
 			"secretPlaceholder": "공유 시크릿",
-			"secretHint": "Kaneo가 이 값으로 각 요청에 서명하고 다이제스트를 X-Kaneo-Signature 헤더로 보냅니다.",
+			"secretHint": "Kaneo가 이 값으로 각 요청에 서명하고 다이제스트를 X-LPM-Signature 헤더로 보냅니다.",
 			"secretHintConfigured": "현재 시크릿: {{secret}}. 교체하려면 새 시크릿을 붙여넣으세요.",
 			"eventsTitle": "전송 조건",
 			"events": {
@@ -1159,43 +1095,9 @@
 			"reminderLeadTimeAfter": "시간 전에 알림 보내기",
 			"reminderLeadTimeBefore": "작업 마감"
 		},
-		"telegramIntegration": {
-			"validation": {
-				"botTokenInvalid": "유효한 Telegram 봇 토큰을 입력하세요",
-				"chatIdRequired": "채팅 ID는 필수입니다",
-				"threadIdInvalid": "유효한 토픽 ID를 입력하세요",
-				"botTokenRequiredForServer": "Enter the bot token again to use a different server",
-				"serverUrlInvalid": "Enter a valid server URL, for example https://tg.example.com"
-			},
-			"toast": {
-				"saved": "Telegram 연동이 저장되었습니다",
-				"saveError": "Telegram 연동 저장에 실패했습니다",
-				"enabled": "Telegram 알림이 활성화되었습니다",
-				"disabled": "Telegram 알림이 일시 중지되었습니다",
-				"updateError": "Telegram 연동 업데이트에 실패했습니다",
-				"removed": "Telegram 연동이 제거되었습니다",
-				"removeError": "Telegram 연동 제거에 실패했습니다"
-			},
-			"botTokenLabel": "봇 토큰",
-			"botTokenPlaceholder": "123456789:AAExampleBotToken",
-			"botTokenHint": "BotFather로 봇을 만들고 해당 토큰을 여기에 붙여넣으세요.",
-			"botTokenHintConfigured": "현재 토큰: {{token}}",
-			"serverUrlHint": "Optional. Set this if you run your own Bot API server. Leave empty to use api.telegram.org.",
-			"serverUrlLabel": "Bot API server URL",
-			"serverUrlPlaceholder": "https://api.telegram.org",
-			"chatIdLabel": "채팅 ID",
-			"chatIdPlaceholder": "-1001234567890 또는 @team_updates",
-			"threadIdLabel": "토픽 ID",
-			"threadIdPlaceholder": "포럼 토픽용",
-			"chatLabelLabel": "채팅 이름",
-			"chatLabelPlaceholder": "엔지니어링 업데이트",
-			"connect": "Telegram 연결",
-			"botTokenSavedPlaceholder": "저장되었습니다. 교체하려면 새 토큰을 붙여넣으세요.",
-			"loadError": "Telegram 설정을 불러오지 못했습니다."
-		},
 		"repositoryBrowser": {
 			"title": "저장소 선택",
-			"description": "Kaneo GitHub 앱이 볼 수 있는 저장소입니다.",
+			"description": "LPM GitHub 앱이 볼 수 있는 저장소입니다.",
 			"searchPlaceholder": "저장소 검색",
 			"loadError": "저장소를 불러오지 못했습니다.",
 			"tryAgain": "다시 시도",
@@ -1513,24 +1415,6 @@
 			"sectionTitle": "워크스페이스 라벨",
 			"subtitleWithWorkspace": "라벨은 {{workspaceName}}의 모든 프로젝트에서 공유됩니다."
 		},
-		"mattermostIntegration": {
-			"connect": "Connect Mattermost",
-			"toast": {
-				"disabled": "Mattermost notifications paused",
-				"enabled": "Mattermost notifications enabled",
-				"removed": "Mattermost integration removed successfully",
-				"removeError": "Failed to remove Mattermost integration",
-				"saved": "Mattermost integration saved successfully",
-				"saveError": "Failed to save Mattermost integration",
-				"updateError": "Failed to update Mattermost integration"
-			},
-			"update": "Update Mattermost",
-			"validation": {
-				"webhookInvalid": "Enter a valid Mattermost webhook URL"
-			},
-			"webhookHint": "Mattermost에서 수신 웹훅을 만들고 여기에 붙여넣으세요.",
-			"webhookPlaceholder": "https://your-mattermost-server.com/hooks/..."
-		},
 		"customFields": {
 			"createError": "Failed to create custom field.",
 			"createSuccess": "Custom field created.",
@@ -1679,7 +1563,7 @@
 				"active": "Active",
 				"deactivated": "Deactivated"
 			},
-			"subtitle": "이 Kaneo 인스턴스에 계정이 있는 모든 사용자입니다.",
+			"subtitle": "이 LPM 인스턴스에 계정이 있는 모든 사용자입니다.",
 			"title": "사용자",
 			"toast": {
 				"actionError": "Failed to update user status",
@@ -1805,14 +1689,14 @@
 			"browseModalHint": "토큰이 멤버로 속한 프로젝트입니다.",
 			"browseNeedsCredentials": "찾아보려면 GitLab URL과 토큰을 입력하세요.",
 			"commentTaskLinkHint": "GitLab 사용자가 작업으로 바로 이동할 수 있습니다.",
-			"commentTaskLinkTitle": "Comment a Kaneo link on issues opened in GitLab",
+			"commentTaskLinkTitle": "Comment a LPM link on issues opened in GitLab",
 			"importSectionHint": "열린 이슈와 머지 리퀘스트를 작업으로 가져옵니다.",
 			"openInGitlab": "Open {{project}} in GitLab",
 			"projectPathLabel": "Project path",
 			"searchProjects": "프로젝트 검색",
 			"toast": {
 				"commentOnDisabled": "Task link comments on issues opened in GitLab are turned off",
-				"commentOnEnabled": "Kaneo will comment with a task link on issues opened in GitLab",
+				"commentOnEnabled": "LPM will comment with a task link on issues opened in GitLab",
 				"importError": "Failed to import issues",
 				"issuesImported": "Issues imported successfully",
 				"removed": "GitLab integration removed",
@@ -1880,104 +1764,6 @@
 			"revoking": "폐기 중…"
 		},
 		"invitationEmailFailed": "Invitation saved, but email delivery failed. Check SMTP settings and resend the invitation.",
-		"billing": {
-			"accessEnds": "Access ends",
-			"adminsOnly": "Only workspace owners and admins can manage billing.",
-			"choose": "Choose {{plan}}",
-			"choosePlan": {
-				"subtitle": "Switch anytime. Cancel whenever you like.",
-				"title": "Choose a plan"
-			},
-			"currentPlan": {
-				"title": "Current plan"
-			},
-			"disabled": "Billing isn't enabled on this instance. Self-hosted Kaneo includes every feature, free forever.",
-			"expiredCallout": {
-				"action": "Choose a plan",
-				"adminDescription": "You can still view everything, but creating and editing are paused until you choose a plan. Nothing has been deleted.",
-				"memberDescription": "You can still view everything, but creating and editing are paused until a workspace owner or admin chooses a plan.",
-				"title": "Your free trial has ended"
-			},
-			"features": {
-				"backups": "Automatic backups and updates",
-				"emailSupport": "Email support",
-				"prioritySupport": "Priority email support",
-				"roles": "Workspace roles and permissions",
-				"singleUser": "Single user",
-				"unlimitedMembers": "Unlimited team members",
-				"unlimitedProjects": "Unlimited projects and tasks"
-			},
-			"foundingFree": {
-				"badge": "Free",
-				"description": "This workspace has free access to Kaneo Cloud as an early supporter. Thank you for being here from the start.",
-				"title": "Founding Free"
-			},
-			"interval": {
-				"annual": "Annual",
-				"annualBadge": "2 months free",
-				"monthly": "Monthly"
-			},
-			"manage": "Manage billing",
-			"mostPopular": "Most popular",
-			"opening": "Opening...",
-			"pageTitle": "Billing",
-			"plans": {
-				"personal": {
-					"name": "Personal",
-					"tagline": "For individuals"
-				},
-				"team": {
-					"name": "Team",
-					"tagline": "For teams working together"
-				}
-			},
-			"portalHint": "청구서, 결제 수단, 해지는 Creem에서 처리됩니다.",
-			"price": {
-				"billedMonthly": "Billed monthly",
-				"billedYearly": "{{price}} / month, billed yearly",
-				"billedYearlyPerUser": "{{price}} / user / month, billed yearly",
-				"perMonth": "/ month",
-				"perUserMonth": "/ user / month",
-				"perUserYear": "/ user / year",
-				"perYear": "/ year"
-			},
-			"processedBy": "Payments are securely processed by Creem. Prices exclude tax where applicable.",
-			"renews": "Renews",
-			"seats_other": "{{count}} seats",
-			"starting": "Starting...",
-			"status": {
-				"active": "Active",
-				"canceled": "Canceled",
-				"expired": "Expired",
-				"past_due": "Payment past due",
-				"paused": "Paused",
-				"scheduled_cancel": "Cancels soon",
-				"trialing": "Trial"
-			},
-			"subtitle": "{{workspace}}의 요금제입니다.",
-			"trial": {
-				"activeTitle": "Free trial",
-				"expiredDescription": "Subscribe to a plan below to keep creating and editing. Your data stays safe and exportable in the meantime.",
-				"expiredTitle": "Your trial has ended",
-				"noDate": "Choose a plan below to continue after your trial.",
-				"badgeDaysLeft_other": "{{count}}일 남음"
-			},
-			"trialCard": {
-				"activeDescription": "Upgrade anytime to keep your workspace after the trial.",
-				"choosePlan": "Choose a plan",
-				"daysLeft_other": "{{count}} days left in trial",
-				"dismiss": "Dismiss",
-				"ended": "Trial ended",
-				"endingDescription": "Pick a plan now so your team isn't interrupted.",
-				"expiredDescription": "Subscribe to keep creating and editing.",
-				"viewPlans": "View plans"
-			},
-			"openFailed": "Couldn't open billing for this workspace",
-			"checkoutSuccess": {
-				"title": "구독해 주셔서 감사합니다",
-				"description": "결제가 접수되었습니다. 확인되는 대로 아래 플랜이 업데이트됩니다."
-			}
-		},
 		"workspacePlugins": {
 			"empty": {
 				"description": "플러그인은 인스턴스 관리자가 kaneo.config.ts에서 추가합니다. 플러그인이 설치되면 여기에 표시되며 워크스페이스 관리자가 활성화할 수 있습니다.",
@@ -2027,8 +1813,8 @@
 			"filtered": "Only matching labels",
 			"impact": "{{matching}} of {{total}} tasks match. {{create}} tasks will be exported, {{pause}} links will pause, and {{review}} links need review to resume.",
 			"impactTitle": "What will change",
-			"incoming": "Repository → Kaneo",
-			"incomingHint": "Choose which issues can be imported or create tasks. Use exact repository label names. Existing links follow the Kaneo task rule.",
+			"incoming": "Repository → LPM",
+			"incomingHint": "Choose which issues can be imported or create tasks. Use exact repository label names. Existing links follow the LPM task rule.",
 			"loadError": "Sync rules could not be loaded.",
 			"loading": "Loading sync rules…",
 			"matchLabels": "Label matching",
@@ -2038,8 +1824,8 @@
 			"noDescription": "No description",
 			"noLabels": "Create workspace labels before configuring a task filter.",
 			"open": "Open",
-			"outgoing": "Kaneo → repository",
-			"outgoingHint": "Choose which Kaneo tasks can sync. Losing a matching label pauses both directions for an existing task.",
+			"outgoing": "LPM → repository",
+			"outgoingHint": "Choose which LPM tasks can sync. Losing a matching label pauses both directions for an existing task.",
 			"paused": "Sync paused",
 			"pausedHint": "Records and links are preserved. Tasks that match again need review before syncing resumes.",
 			"preserveHint": "Pausing keeps both records and their link. Resuming requires a comparison; historical comments are never replayed.",
@@ -2061,7 +1847,7 @@
 			"sharedHint": "These rules apply to everyone using this project. Hiding advanced settings does not disable them.",
 			"title": "동기화 대상",
 			"unavailableLabel": "Unavailable label",
-			"useKaneo": "Keep Kaneo values",
+			"useKaneo": "Keep LPM values",
 			"useRepository": "Keep repository values",
 			"exportPending": "Export matching tasks",
 			"inactiveHint": "This integration is paused. No tasks will be exported until it is reactivated.",
@@ -2074,9 +1860,9 @@
 			"issuesLabelled": "라벨이 지정된 이슈:",
 			"joinAnd": "그리고",
 			"joinOr": "또는",
-			"kaneoToProvider": "Kaneo → {{provider}}",
+			"kaneoToProvider": "LPM → {{provider}}",
 			"pausedSummary_other": "동기화 규칙과 더 이상 일치하지 않아 작업 {{count}}개의 동기화가 중지되었습니다.",
-			"providerToKaneo": "{{provider}} → Kaneo",
+			"providerToKaneo": "{{provider}} → LPM",
 			"reviewPaused": "검토",
 			"tasksLabelled": "라벨이 지정된 작업:"
 		},
@@ -2160,7 +1946,7 @@
 			"searchCount_other": "{{count}} matching workspaces",
 			"searchLabel": "Search workspaces",
 			"searchPlaceholder": "이름 또는 슬러그로 검색",
-			"subtitle": "이 Kaneo 인스턴스의 모든 워크스페이스입니다. 내가 속하지 않은 워크스페이스도 포함됩니다.",
+			"subtitle": "이 LPM 인스턴스의 모든 워크스페이스입니다. 내가 속하지 않은 워크스페이스도 포함됩니다.",
 			"title": "워크스페이스",
 			"toast": {
 				"added": "Member added",
@@ -2651,7 +2437,7 @@
 				"storageOk": "Bucket reachable",
 				"storageWarning": "Can't check the bucket with these credentials ({{code}}).",
 				"title": "Instance",
-				"version": "Kaneo version",
+				"version": "LPM version",
 				"versionUnknown": "Unknown"
 			},
 			"integrations": {
@@ -2841,43 +2627,6 @@
 			"title": "Webhooks",
 			"url": "URL",
 			"save": "Save"
-		},
-		"tangledIntegration": {
-			"active": "Enable this connection",
-			"baseUrl": "Tangled read API origin",
-			"branchPattern": "Branch naming pattern",
-			"connect": "Connect Tangled",
-			"disconnectDescription": "This removes the connection and its managed links. Manual links and tasks remain.",
-			"disconnectTitle": "Disconnect Tangled?",
-			"instructions": "Choose a spindle in Tangled, then create a signed webhook using the URL below. The Kaneo API must be publicly reachable without redirects. Pull request events are not linked automatically.",
-			"loadError": "Could not load the Tangled connection.",
-			"outcomeEmpty": "No Tangled deliveries have been processed yet.",
-			"outcomeError": "Could not load the latest delivery result.",
-			"outcomeLoading": "Loading the latest delivery result…",
-			"outcomes": {
-				"branchConflict": "The branch is linked to a different task. Review the existing link.",
-				"branchLinked": "A branch was linked to a task.",
-				"branchUnchanged": "The branch link is up to date.",
-				"branchUnmatched": "The branch name does not match this project's pattern.",
-				"prUnsupported": "Pull request events cannot be linked automatically yet.",
-				"repositoryChanged": "The repository identity changed. Verify and update the connection.",
-				"tagIgnored": "Tag updates are not linked to tasks.",
-				"taskNotFound": "No task matches the branch name.",
-				"upstreamFailed": "Could not read the current branch from Tangled. Check the read API and retry.",
-				"branchMissing": "The branch no longer exists. Scheduled reconciliation removes its link."
-			},
-			"removed": "Tangled connection removed",
-			"removeError": "Could not disconnect Tangled. Try again.",
-			"repositoryDid": "Repository DID",
-			"repositoryId": "Webhook repository identity (owner DID/name)",
-			"repositoryUrl": "Repository URL",
-			"retry": "Retry",
-			"saved": "Tangled connection saved",
-			"saveError": "Could not save the Tangled connection. Check the repository identity and read API, then retry.",
-			"secret": "Webhook secret",
-			"secretHint": "Leave the secret blank to keep the current secret. Use the same secret in Tangled.",
-			"webhookUrl": "Webhook URL",
-			"repositoryDidHint": "Disconnect and reconnect Tangled to change the repository DID."
 		}
 	},
 	"navigation": {
@@ -3889,7 +3638,7 @@
 			"cta": "초대 수락",
 			"sameEmail": "이 메시지를 받은 이메일과 동일한 이메일로 수락할 수 있습니다.",
 			"ignore": "예상하지 못한 초대라면 이 이메일을 무시하셔도 됩니다.",
-			"footer": "Kaneo 워크스페이스 초대",
+			"footer": "LPM 워크스페이스 초대",
 			"details": {
 				"title": "초대 세부 정보",
 				"sentTo": "받는 사람",
@@ -4155,55 +3904,55 @@
 	},
 	"press": {
 		"title": "Press kit",
-		"headline": "Kaneo press kit",
-		"intro": "Kaneo logos and product screenshots for articles, videos, and other media.",
-		"description": "Kaneo press resources: product information, logos, screenshots, and contact details for journalists and creators.",
+		"headline": "LPM press kit",
+		"intro": "LPM logos and product screenshots for articles, videos, and other media.",
+		"description": "LPM press resources: product information, logos, screenshots, and contact details for journalists and creators.",
 		"downloadKit": "Download all assets",
-		"boilerplateTitle": "About Kaneo",
+		"boilerplateTitle": "About LPM",
 		"boilerplate": "Kaneo is an open-source project management platform created by Andrej Acevski. Teams can organize tasks in board and list views, assign work, set priorities and due dates, and connect GitHub. Kaneo is available under the MIT license for self-hosting, or as a managed service through Kaneo Cloud.",
 		"logosTitle": "Logos",
 		"darkLogo": "Dark wordmark",
-		"darkLogoAlt": "Dark Kaneo logo on a light background",
+		"darkLogoAlt": "Dark LPM logo on a light background",
 		"darkLogoDetail": "SVG",
 		"lightLogo": "Light wordmark",
-		"lightLogoAlt": "Light Kaneo logo on a dark background",
+		"lightLogoAlt": "Light LPM logo on a dark background",
 		"lightLogoDetail": "SVG",
 		"icon": "App icon",
-		"iconAlt": "Kaneo app icon",
+		"iconAlt": "LPM app icon",
 		"iconDetail": "PNG, 512 × 512",
 		"download": "Download",
 		"screenshotsTitle": "Screenshots",
 		"lightScreenshot": "Board (light)",
-		"lightScreenshotAlt": "Kaneo board in light theme, with task cards arranged by status",
+		"lightScreenshotAlt": "LPM board in light theme, with task cards arranged by status",
 		"darkScreenshot": "Board (dark)",
-		"darkScreenshotAlt": "Kaneo board in dark theme, with task cards arranged by status",
+		"darkScreenshotAlt": "LPM board in dark theme, with task cards arranged by status",
 		"contactTitle": "Press enquiries",
-		"contactBody": "Contact the Kaneo team for product questions, interviews, or additional materials.",
+		"contactBody": "Contact the LPM team for product questions, interviews, or additional materials.",
 		"usageContrast": "Choose the light wordmark for dark backgrounds and the dark wordmark for light backgrounds.",
 		"usageProportions": "Keep the original proportions and colours, without stretching or adding effects.",
 		"usageSpace": "Leave enough space around the logo to keep it clear and readable.",
 		"darkListScreenshot": "List (dark)",
-		"darkListScreenshotAlt": "Kaneo task list in dark theme, grouped by status with assignees, priorities, labels, and due dates",
+		"darkListScreenshotAlt": "LPM task list in dark theme, grouped by status with assignees, priorities, labels, and due dates",
 		"darkTaskScreenshot": "Task details (dark)",
-		"darkTaskScreenshotAlt": "Kaneo task details in dark theme, with a description, checklist, team comment, and task properties",
+		"darkTaskScreenshotAlt": "LPM task details in dark theme, with a description, checklist, team comment, and task properties",
 		"darkTimelineScreenshot": "Timeline (dark)",
-		"darkTimelineScreenshotAlt": "Kaneo Gantt timeline in dark theme, showing scheduled tasks and their durations",
+		"darkTimelineScreenshotAlt": "LPM Gantt timeline in dark theme, showing scheduled tasks and their durations",
 		"lightListScreenshot": "List (light)",
-		"lightListScreenshotAlt": "Kaneo task list in light theme, grouped by status with assignees, priorities, labels, and due dates",
+		"lightListScreenshotAlt": "LPM task list in light theme, grouped by status with assignees, priorities, labels, and due dates",
 		"lightTaskScreenshot": "Task details (light)",
-		"lightTaskScreenshotAlt": "Kaneo task details in light theme, with a description, checklist, team comment, and task properties",
+		"lightTaskScreenshotAlt": "LPM task details in light theme, with a description, checklist, team comment, and task properties",
 		"lightTimelineScreenshot": "Timeline (light)",
-		"lightTimelineScreenshotAlt": "Kaneo Gantt timeline in light theme, showing scheduled tasks and their durations"
+		"lightTimelineScreenshotAlt": "LPM Gantt timeline in light theme, showing scheduled tasks and their durations"
 	},
 	"landing": {
 		"sponsors": {
 			"ciSponsor": "파트너"
 		},
 		"founder": {
-			"title": "Why Kaneo exists",
-			"intro": "I'm Andrej, and I created Kaneo because I was tired of project management tools that got in the way more than they helped. After years of using bloated, overcomplicated platforms that distracted from actual work, I knew there had to be a better way.",
+			"title": "Why LPM exists",
+			"intro": "I'm Andrej, and I created LPM because I was tired of project management tools that got in the way more than they helped. After years of using bloated, overcomplicated platforms that distracted from actual work, I knew there had to be a better way.",
 			"problem": "The problem wasn't that these tools lacked features - it was that they had too many. Every notification, every unnecessary button, every complex workflow was pulling my team away from what mattered: building great products.",
-			"principle": "I believe the best tools are invisible. They should amplify your team's natural workflow, not force you to adapt to theirs. Kaneo is built on the principle that less is more - every feature exists because it solves a real problem, not because it looks impressive in a demo."
+			"principle": "I believe the best tools are invisible. They should amplify your team's natural workflow, not force you to adapt to theirs. LPM is built on the principle that less is more - every feature exists because it solves a real problem, not because it looks impressive in a demo."
 		},
 		"hero": {
 			"cloudCta": "Try Kaneo Cloud",
@@ -4228,12 +3977,12 @@
 			"community": "커뮤니티",
 			"menu": "Menu",
 			"closeMenu": "Close menu",
-			"home": "Kaneo home",
+			"home": "LPM home",
 			"signIn": "Sign In",
 			"getStarted": "Get Started"
 		},
 		"showcase": {
-			"label": "Kaneo product views",
+			"label": "LPM product views",
 			"controls": "Choose a product view",
 			"play": "Play product views",
 			"pause": "Pause product views",
@@ -4256,7 +4005,7 @@
 			"hosting": {
 				"title": "Run it on your own server.",
 				"description": "Deploy with Docker and keep your workspace on infrastructure you control.",
-				"link": "Self-host Kaneo"
+				"link": "Self-host LPM"
 			},
 			"source": {
 				"title": "The code is open, too.",
@@ -4264,8 +4013,8 @@
 				"link": "View the source"
 			},
 			"preview": {
-				"taskAlt": "Interactive Kaneo task and subtask preview.",
-				"githubAlt": "Interactive preview of a GitHub merge updating a Kaneo task.",
+				"taskAlt": "Interactive LPM task and subtask preview.",
+				"githubAlt": "Interactive preview of a GitHub merge updating a LPM task.",
 				"taskTitle": "Publish the new homepage",
 				"taskDescription": "Update the copy and check the layout before the next release.",
 				"checklistDone": "Review the copy",
@@ -4275,7 +4024,7 @@
 				"date": "Oct 12",
 				"design": "design",
 				"done": "Done",
-				"relationsAlt": "Interactive Kaneo task dependencies preview.",
+				"relationsAlt": "Interactive LPM task dependencies preview.",
 				"inReview": "In Review",
 				"trySubtasks": "Try checking off a subtask.",
 				"tryGithub": "Preview a merge to see the task update.",
@@ -4297,13 +4046,13 @@
 			}
 		},
 		"seo": {
-			"title": "Kaneo — Open-source, self-hosted project management",
+			"title": "LPM — Open-source, self-hosted project management",
 			"description": "Open-source project management with boards, Gantt charts, and GitHub integration. Self-host for free with SSO included, or use Kaneo Cloud."
 		},
 		"resources": {
 			"eyebrow": "Make it your own",
 			"title": "A clear path from trying it to using it.",
-			"description": "Set up your server, connect your tools, or compare Kaneo with your current tracker.",
+			"description": "Set up your server, connect your tools, or compare LPM with your current tracker.",
 			"sso": {
 				"title": "Bring your own identity provider",
 				"description": "Configure OIDC single sign-on in the free self-hosted build."
@@ -4313,7 +4062,7 @@
 				"description": "Use MCP to work with tasks and projects through an AI client."
 			},
 			"linear": {
-				"title": "Compare Kaneo and Linear",
+				"title": "Compare LPM and Linear",
 				"description": "See the differences in hosting, licensing, and workflow."
 			},
 			"startups": {
@@ -4326,23 +4075,23 @@
 			"description": "The practical details about hosting, planning, and connecting your team.",
 			"overview": "Kaneo is an open-source, MIT-licensed project management platform with boards, backlog, Gantt and calendar views, custom fields, time tracking, and GitHub integration. Self-host it on your own infrastructure or use Kaneo Cloud.",
 			"hosting": {
-				"question": "Is Kaneo free to self-host?",
-				"answer": "Yes. Kaneo is MIT licensed and free to self-host, with single sign-on included. Run the application alongside PostgreSQL using Docker Compose, or deploy with the official Helm chart. You manage infrastructure, updates, and backups.",
+				"question": "Is LPM free to self-host?",
+				"answer": "Yes. LPM is MIT licensed and free to self-host, with single sign-on included. Run the application alongside PostgreSQL using Docker Compose, or deploy with the official Helm chart. You manage infrastructure, updates, and backups.",
 				"link": "Read the installation guide"
 			},
 			"planning": {
-				"question": "Does Kaneo have Gantt charts?",
-				"answer": "Yes. Kaneo includes Gantt and calendar views alongside boards, lists, and backlog planning. Use task start dates and due dates to plan work on a timeline. Budgeting, baseline comparisons, and sprint burndown reports are outside its current scope.",
+				"question": "Does LPM have Gantt charts?",
+				"answer": "Yes. LPM includes Gantt and calendar views alongside boards, lists, and backlog planning. Use task start dates and due dates to plan work on a timeline. Budgeting, baseline comparisons, and sprint burndown reports are outside its current scope.",
 				"link": "Compare planning features"
 			},
 			"sso": {
 				"question": "Is single sign-on included?",
-				"answer": "Yes. The free self-hosted build supports Google, GitHub, Discord, and custom OAuth/OIDC providers. Configure your provider on your instance without purchasing a separate Kaneo edition.",
+				"answer": "Yes. The free self-hosted build supports Google, GitHub, Discord, and custom OAuth/OIDC providers. Configure your provider on your instance without purchasing a separate LPM edition.",
 				"link": "Configure OIDC"
 			},
 			"agents": {
-				"question": "Can AI clients work with Kaneo?",
-				"answer": "Yes. Kaneo provides an MCP server through the @kaneo/mcp package and an HTTP endpoint. Compatible AI clients can read and update tasks using an API key tied to a user, subject to workspace permissions.",
+				"question": "Can AI clients work with LPM?",
+				"answer": "Yes. LPM provides an MCP server through the @kaneo/mcp package and an HTTP endpoint. Compatible AI clients can read and update tasks using an API key tied to a user, subject to workspace permissions.",
 				"link": "Read the MCP guide"
 			},
 			"mobile": {
@@ -4358,9 +4107,9 @@
 		},
 		"selfHostingGuide": {
 			"summary": "What self-hosting involves, with links to the maintained Docker Compose configuration and installation steps.",
-			"answer": "To self-host Kaneo, run the application and PostgreSQL with Docker Compose, configure your public URL and secrets, and put a TLS reverse proxy in front. The installation guide specifies at least 2 GB of RAM and 10 GB of disk space. Plan for ongoing updates, database backups, and storage for uploaded files.",
+			"answer": "To self-host LPM, run the application and PostgreSQL with Docker Compose, configure your public URL and secrets, and put a TLS reverse proxy in front. The installation guide specifies at least 2 GB of RAM and 10 GB of disk space. Plan for ongoing updates, database backups, and storage for uploaded files.",
 			"requirements": "The documented minimum is 2 GB of RAM and 10 GB of disk space, with Docker 20.10 or newer and Docker Compose V2. Allow more capacity for your workload, database growth, and uploaded files.",
-			"compose": "Use the maintained compose.yml in the Docker Compose guide. It defines PostgreSQL, a persistent database volume, the Kaneo application, and health checks. Configure the environment file before starting the services; for production, pin an image version so updates are deliberate.",
+			"compose": "Use the maintained compose.yml in the Docker Compose guide. It defines PostgreSQL, a persistent database volume, the LPM application, and health checks. Configure the environment file before starting the services; for production, pin an image version so updates are deliberate.",
 			"backups": "Back up both PostgreSQL and any object storage used for uploads. Choose a schedule based on how much work your team can afford to lose, store copies off the application server, and test restoring them before you need them.",
 			"worth": "Self-hosting makes sense when you need control over infrastructure and data, and someone can own maintenance. Include server capacity, storage, backups, and that maintenance time when comparing costs with a managed service.",
 			"minimum": "The installation guide specifies Docker 20.10 or newer, Docker Compose V2, at least 2 GB of RAM, and 10 GB of disk space. The Compose setup includes PostgreSQL. Redis is optional for a single API instance.",
@@ -4385,7 +4134,7 @@
 				"delivery": "전달 방식 및 이벤트",
 				"deliveryHint": "이메일, ntfy, Gotify, 웹훅",
 				"invitations": "초대",
-				"permissionDenied": "먼저 시스템 설정에서 Kaneo 알림을 허용하세요.",
+				"permissionDenied": "먼저 시스템 설정에서 LPM 알림을 허용하세요.",
 				"phone": "휴대폰 알림",
 				"phoneHint": "약 15분마다 확인",
 				"title": "알림"
@@ -4448,7 +4197,7 @@
 		},
 		"background": {
 			"channelDescription": "워크스페이스의 할당, 댓글, 멘션",
-			"channelName": "Kaneo 활동",
+			"channelName": "LPM 활동",
 			"summary_other": "새 알림 {{count}}개 더 있음"
 		},
 		"board": {
@@ -4535,10 +4284,10 @@
 			"apiKeyRejected": "API 키가 거부되었습니다.",
 			"deviceFailed": "기기 로그인에 실패했습니다(HTTP {{status}}).",
 			"forbidden": "이 작업을 수행할 권한이 없습니다.",
-			"noInstance": "{{url}}에서 Kaneo 인스턴스를 찾을 수 없습니다(HTTP {{status}}).",
+			"noInstance": "{{url}}에서 LPM 인스턴스를 찾을 수 없습니다(HTTP {{status}}).",
 			"noSession": "서버에서 세션을 반환하지 않았습니다. 브라우저에서 로그인해 보세요.",
 			"notFound": "찾을 수 없습니다.",
-			"notKaneo": "{{url}}은(는) Kaneo 서버가 아닌 것 같습니다.",
+			"notKaneo": "{{url}}은(는) LPM 서버가 아닌 것 같습니다.",
 			"notSignedIn": "로그인되지 않았습니다",
 			"requestFailed": "요청에 실패했습니다({{status}}).",
 			"serverProblem": "서버에 문제가 발생했습니다({{status}}).",
@@ -4957,7 +4706,7 @@
 				"expired": "로그인 코드가 만료되었습니다. 처음부터 다시 시작해 새 코드를 받으세요.",
 				"gettingCode": "코드 받는 중…",
 				"linkCopied": "링크가 복사되었습니다",
-				"message": "Kaneo 웹사이트에서 이 기기를 승인하세요. GitHub, Google, Discord, SSO를 모두 사용할 수 있습니다.",
+				"message": "LPM 웹사이트에서 이 기기를 승인하세요. GitHub, Google, Discord, SSO를 모두 사용할 수 있습니다.",
 				"openBrowser": "브라우저 열기",
 				"openFailed": "브라우저를 열 수 없습니다. 링크를 복사하세요.",
 				"tryAgain": "다시 시도",

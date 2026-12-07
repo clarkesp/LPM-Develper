@@ -10,7 +10,7 @@ Treat this guide as a set of defaults. The developer's request takes precedence.
 
 LPM runs on the user's own machine, for one person.
 
-- Package manager is **Bun**. Never use pnpm/npm/yarn. Install: `bun install`. Run: `bun run dev` (API on http://localhost:1337, web on http://localhost:5173).
+- Package manager is **Bun**. Never use pnpm/npm/yarn. Install: `bun install`. Run: `bun run dev` (API on http://localhost:1337, web on http://localhost:5173), or as a background service: `bun run service install|status|logs|restart`. Both bind to 127.0.0.1 unless `LPM_HOST` is set.
 - Database is **PGlite** (in-process Postgres), stored in `./data/`. Enabled by `PGLITE_DIR` in `.env`. No Postgres server, no cloud DB.
 - **Dev login** (`DEV_LOGIN=true` in `.env`): the web app signs in automatically. To use the API as an AI/script:
 

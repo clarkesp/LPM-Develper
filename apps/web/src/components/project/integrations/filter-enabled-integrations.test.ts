@@ -9,19 +9,19 @@ describe("filterEnabledIntegrations", () => {
   it("drops turned-off providers, mapping the generic webhook name", () => {
     const all = [
       definition("github"),
-      definition("slack"),
+      definition("gitlab"),
       definition("webhook"),
     ];
     expect(
-      filterEnabledIntegrations(all, ["slack", "generic-webhook"]).map(
+      filterEnabledIntegrations(all, ["gitlab", "generic-webhook"]).map(
         (integration) => integration.id,
       ),
     ).toEqual(["github"]);
     expect(filterEnabledIntegrations(all, [])).toEqual(all);
     expect(
-      filterEnabledIntegrations(all, ["github", "slack", "generic-webhook"], {
+      filterEnabledIntegrations(all, ["github", "gitlab", "generic-webhook"], {
         github: { state: "connected" },
-        slack: { state: "disconnected" },
+        gitlab: { state: "disconnected" },
         webhook: { state: "paused" },
       }).map((integration) => integration.id),
     ).toEqual(["github", "webhook"]);

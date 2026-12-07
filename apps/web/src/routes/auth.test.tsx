@@ -1,10 +1,25 @@
-import { beforeEach, expect, it, vi } from "vite-plus/test";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vite-plus/test";
 import { signOutState } from "@/lib/sign-out-state";
 import { Route } from "./auth";
 
 const mocks = vi.hoisted(() => ({
   getSession: vi.fn(),
   getSettledSession: vi.fn(),
+  devLoginEnabled: vi.fn(),
+  devLoginPaused: vi.fn(),
+}));
+vi.mock("@/lib/dev-login", () => ({
+  isDevLoginEnabled: mocks.devLoginEnabled,
+  isDevLoginPaused: mocks.devLoginPaused,
+  devLoginUrl: (back: string) =>
+    `http://api.test/api/dev/login?redirect=${back}`,
 }));
 vi.mock("@/lib/auth-client", () => ({
   authClient: { getSession: mocks.getSession },
@@ -23,6 +38,8 @@ const beforeLoad = Route.options.beforeLoad as (context: {
 beforeEach(() => {
   mocks.getSession.mockReset();
   mocks.getSettledSession.mockReset().mockReturnValue(undefined);
+  mocks.devLoginEnabled.mockReset().mockReturnValue(false);
+  mocks.devLoginPaused.mockReset().mockReturnValue(false);
 });
 
 it.each([
@@ -76,4 +93,47 @@ it("lets a signing-out session reach the sign-in page", async () => {
   } finally {
     signOutState.isRedirecting = false;
   }
+});
+
+describe("with dev login on", () => {
+  const original = window.location;
+  let href = "";
+  beforeEach(() => {
+    href = "";
+    mocks.devLoginEnabled.mockReturnValue(true);
+    mocks.getSettledSession.mockReturnValue(null);
+    Object.defineProperty(window, "location", {
+      configurable: true,
+      value: {
+        origin: "http://localhost:5173",
+        set href(value: string) {
+          href = value;
+        },
+        get href() {
+          return href;
+        },
+      },
+    });
+  });
+  afterEach(() => {
+    Object.defineProperty(window, "location", {
+      configurable: true,
+      value: original,
+    });
+  });
+
+  it("signs a signed-out visitor straight in", async () => {
+    await beforeLoad({ location: { pathname: "/auth/sign-in" } });
+    expect(href).toBe(
+      "http://api.test/api/dev/login?redirect=http://localhost:5173/dashboard",
+    );
+  });
+
+  it("shows the sign-in page after you sign out", async () => {
+    mocks.devLoginPaused.mockReturnValue(true);
+    await expect(
+      beforeLoad({ location: { pathname: "/auth/sign-in" } }),
+    ).resolves.toEqual({ session: null });
+    expect(href).toBe("");
+  });
 });

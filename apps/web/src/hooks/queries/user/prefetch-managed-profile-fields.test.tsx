@@ -16,10 +16,9 @@ import useManagedProfileFields from "./use-managed-profile-fields";
 const m = vi.hoisted(() => ({
   getConfig: vi.fn(),
   getCurrentUser: vi.fn(),
-  captureException: vi.fn(),
 }));
+const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
 
-vi.mock("@sentry/react", () => ({ captureException: m.captureException }));
 vi.mock("@/components/providers/auth-provider/hooks/use-auth", () => ({
   default: () => ({ user: { id: "user-1" } }),
 }));
@@ -59,7 +58,7 @@ describe("prefetchManagedProfileFields", () => {
   beforeEach(() => {
     m.getConfig.mockReset();
     m.getCurrentUser.mockReset();
-    m.captureException.mockClear();
+    consoleError.mockClear();
   });
 
   it("opens with the server's fields for people with a provider account", async () => {
@@ -101,7 +100,7 @@ describe("prefetchManagedProfileFields", () => {
 
     expect(managedFieldsOnFirstRender()).toEqual(["name"]);
     expect(m.getConfig).toHaveBeenCalledTimes(2);
-    expect(m.captureException).not.toHaveBeenCalled();
+    expect(consoleError).not.toHaveBeenCalled();
   });
 
   it("rides out a single failed user lookup", async () => {
@@ -114,7 +113,7 @@ describe("prefetchManagedProfileFields", () => {
 
     expect(managedFieldsOnFirstRender()).toEqual(["name"]);
     expect(m.getCurrentUser).toHaveBeenCalledTimes(2);
-    expect(m.captureException).not.toHaveBeenCalled();
+    expect(consoleError).not.toHaveBeenCalled();
   });
 
   it("lets the page open when the server keeps failing", async () => {

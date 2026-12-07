@@ -216,7 +216,7 @@ export function getPgliteClient(): PGlite {
 }
 
 /** Relative PGLITE_DIR values are resolved from the repo root (where bun.lock lives). */
-function findRepoRoot(): string {
+export function findRepoRoot(): string {
   let dir = process.cwd();
   while (!fs.existsSync(path.join(dir, "bun.lock"))) {
     const parent = path.dirname(dir);

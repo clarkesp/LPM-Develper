@@ -24,9 +24,6 @@ import TestEmail, { type TestEmailProps } from "./templates/test-email";
 import PasswordResetEmail, {
   type PasswordResetEmailProps,
 } from "./templates/password-reset";
-import TrialReminderEmail, {
-  type TrialReminderEmailProps,
-} from "./templates/trial-reminder";
 import WorkspaceInvitationEmail, {
   type WorkspaceInvitationEmailProps,
 } from "./templates/workspace-invitation";
@@ -166,26 +163,6 @@ export const sendNotificationEmail = async (
   } catch (error) {
     console.error("Error sending notification email", error);
     throw error;
-  }
-};
-
-export const sendTrialReminderEmail = async (
-  to: string,
-  subject: EmailSubject,
-  data: TrialReminderEmailProps,
-) => {
-  const email = await render(
-    TrialReminderEmail({ email: to, ...data }),
-    subject,
-  );
-  try {
-    await transporter.sendMail({
-      from: process.env.SMTP_FROM,
-      to,
-      ...email,
-    });
-  } catch (error) {
-    console.error("Error sending trial reminder email", error);
   }
 };
 

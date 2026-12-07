@@ -6,6 +6,7 @@ import { getIdToken } from "@/fetchers/oauth/get-id-token";
 import { descriptionSaveQueue } from "@/lib/description-save-queue";
 import { i18n } from "@/lib/i18n";
 import { authClient } from "@/lib/auth-client";
+import { isDevLoginEnabled, pauseDevLogin } from "@/lib/dev-login";
 import { signOutState } from "@/lib/sign-out-state";
 
 function useSignOut(idpLogoutUrl?: string | null) {
@@ -48,6 +49,7 @@ function useSignOut(idpLogoutUrl?: string | null) {
         if (result.error) {
           throw new Error(result.error.message);
         }
+        if (isDevLoginEnabled()) pauseDevLogin();
         descriptionSaveQueue.clear();
         // Drop the signed-out user's data before leaving the app, but keep the
         // instance config and status that the auth pages reuse.

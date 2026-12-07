@@ -52,10 +52,7 @@ export function AutomationCard({
           ) : undefined
         }
       />
-      {(connection.id === "tangled"
-        ? ["branch_push" as const]
-        : WORKFLOW_EVENTS
-      ).map((event) => (
+      {WORKFLOW_EVENTS.map((event) => (
         <AutomationRuleRow
           key={event}
           event={event}

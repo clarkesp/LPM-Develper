@@ -3,6 +3,11 @@ import { configQueryOptions } from "@/hooks/queries/config/use-get-config";
 import { instanceStatusQueryOptions } from "@/hooks/queries/instance/use-instance-status";
 import { authClient } from "@/lib/auth-client";
 import { getSettledSession } from "@/lib/cached-session";
+import {
+  devLoginUrl,
+  isDevLoginEnabled,
+  isDevLoginPaused,
+} from "@/lib/dev-login";
 import { signOutState } from "@/lib/sign-out-state";
 
 async function resolveSession() {
@@ -32,15 +37,15 @@ export const Route = createFileRoute("/auth")({
       });
     }
     // Single-user local mode: skip the sign-in form (see apps/api/src/dev-login).
+    // Paused after you sign out, until you pick dev login again.
     if (
       !session &&
       !isPasswordRecovery &&
       !signOutState.isRedirecting &&
-      import.meta.env.VITE_DEV_LOGIN === "true"
+      isDevLoginEnabled() &&
+      !isDevLoginPaused()
     ) {
-      const api = import.meta.env.VITE_API_URL || "http://localhost:1337";
-      const back = `${window.location.origin}/dashboard`;
-      window.location.href = `${api}/api/dev/login?redirect=${encodeURIComponent(back)}`;
+      window.location.href = devLoginUrl(`${window.location.origin}/dashboard`);
       return { session };
     }
     return { session };

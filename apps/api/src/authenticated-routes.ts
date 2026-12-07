@@ -5,12 +5,10 @@ import { integrationPlugins } from "./plugins";
 import integrationSync from "./integration-sync";
 import activity from "./activity";
 import admin from "./admin";
-import billing from "./billing";
 import calendarFeed from "./calendar-feed";
 import column from "./column";
 import comment from "./comment";
 import customField from "./custom-field";
-import discordIntegration from "./discord-integration";
 import externalLink from "./external-link";
 import genericWebhookIntegration from "./generic-webhook-integration";
 import giteaIntegration from "./gitea-integration";
@@ -19,17 +17,13 @@ import gitlabIntegration from "./gitlab-integration";
 import importRoutes from "./import";
 import invitation from "./invitation";
 import label from "./label";
-import mattermostIntegration from "./mattermost-integration";
 import notification from "./notification";
 import notificationPreferences from "./notification-preferences";
 import oauth from "./oauth";
 import project from "./project";
 import search from "./search";
-import slackIntegration from "./slack-integration";
 import task from "./task";
 import taskRelation from "./task-relation";
-import tangledIntegration from "./tangled-integration";
-import telegramIntegration from "./telegram-integration";
 import timeEntry from "./time-entry";
 import user from "./user";
 import workflowRule from "./workflow-rule";
@@ -39,7 +33,6 @@ import { requireIntegrationProviderEnabled } from "./instance-settings/require-i
 export function registerAuthenticatedRoutes(api: OpenAPIHono<ApiEnvironment>) {
   const oauthApi = api.route("/oauth", oauth);
 
-  const billingApi = api.route("/billing", billing);
   const projectApi = api.route("/project", project);
   const calendarFeedApi = api.route("/calendar-feed", calendarFeed);
   const taskApi = api.route("/task", task);
@@ -72,10 +65,6 @@ export function registerAuthenticatedRoutes(api: OpenAPIHono<ApiEnvironment>) {
     githubIntegration,
   );
   const giteaIntegrationApi = api.route("/gitea-integration", giteaIntegration);
-  const tangledIntegrationApi = api.route(
-    "/tangled-integration",
-    tangledIntegration,
-  );
   const gitlabIntegrationApi = api.route(
     "/gitlab-integration",
     gitlabIntegration,
@@ -83,19 +72,6 @@ export function registerAuthenticatedRoutes(api: OpenAPIHono<ApiEnvironment>) {
   const genericWebhookIntegrationApi = api.route(
     "/generic-webhook-integration",
     genericWebhookIntegration,
-  );
-  const discordIntegrationApi = api.route(
-    "/discord-integration",
-    discordIntegration,
-  );
-  const mattermostIntegrationApi = api.route(
-    "/mattermost-integration",
-    mattermostIntegration,
-  );
-  const slackIntegrationApi = api.route("/slack-integration", slackIntegration);
-  const telegramIntegrationApi = api.route(
-    "/telegram-integration",
-    telegramIntegration,
   );
   const taskRelationApi = api.route("/task-relation", taskRelation);
   const externalLinkApi = api.route("/external-link", externalLink);
@@ -111,7 +87,6 @@ export function registerAuthenticatedRoutes(api: OpenAPIHono<ApiEnvironment>) {
 
   return {
     oauthApi,
-    billingApi,
     projectApi,
     calendarFeedApi,
     taskApi,
@@ -126,13 +101,8 @@ export function registerAuthenticatedRoutes(api: OpenAPIHono<ApiEnvironment>) {
     integrationSyncApi,
     githubIntegrationApi,
     giteaIntegrationApi,
-    tangledIntegrationApi,
     gitlabIntegrationApi,
     genericWebhookIntegrationApi,
-    discordIntegrationApi,
-    mattermostIntegrationApi,
-    slackIntegrationApi,
-    telegramIntegrationApi,
     taskRelationApi,
     externalLinkApi,
     workflowRuleApi,

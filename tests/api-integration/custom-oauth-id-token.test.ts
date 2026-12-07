@@ -36,16 +36,12 @@ beforeEach(async () => {
 });
 
 describe("custom OAuth ID-token sign-in", () => {
-  it.each(["unmanaged", "managed", "backchannel"])(
+  it.each(["unmanaged", "managed"])(
     "requires the callback for %s provider sessions",
     async (mode) => {
       vi.stubEnv(
         "CUSTOM_OAUTH_MANAGED_PROFILE_FIELDS",
         mode === "managed" ? "name" : "",
-      );
-      vi.stubEnv(
-        "CUSTOM_OAUTH_BACKCHANNEL_LOGOUT",
-        mode === "backchannel" ? "true" : "false",
       );
       const now = Math.floor(Date.now() / 1000);
       const input = `${encode({ alg: "RS256", kid: "id-token-test" })}.${encode(

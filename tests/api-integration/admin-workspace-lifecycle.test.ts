@@ -1,6 +1,5 @@
 import * as realtime from "../../apps/api/src/ws";
 import * as events from "../../apps/api/src/events";
-import * as billing from "../../apps/api/src/billing/controllers/find-billable-workspaces";
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
 import type { WSContext } from "hono/ws";
@@ -446,24 +445,6 @@ describe("deleting a workspace", () => {
     });
   });
 
-  it("keeps subscribed workspaces and their audit history unchanged", async () => {
-    const { workspace } = await workspaceFixture();
-    mockAuthenticatedSession(await createInstanceAdmin());
-    vi.spyOn(billing, "findBillableWorkspaces").mockResolvedValue([
-      { workspaceId: workspace.id, name: workspace.name },
-    ]);
-    const response = await projectAccessApi()(
-      `/admin/workspaces/${workspace.id}`,
-      { method: "DELETE" },
-    );
-    expect(response.status).toBe(409);
-    expect(await response.json()).toMatchObject({
-      code: "WORKSPACE_HAS_ACTIVE_SUBSCRIPTION",
-    });
-    expect(await readWorkspace(workspace.id)).toBeDefined();
-    expect(await readAuditLog()).toEqual([]);
-  });
-
   it("preserves the native owner's key authentication and consumes its request quota", async () => {
     const { owner, workspace } = await workspaceFixture();
     const { key, id } = await auth.api.createApiKey({
@@ -484,8 +465,8 @@ describe("deleting a workspace", () => {
     expect(stored.requestCount).toBe(1);
   });
 
-  it("retains native deletion permissions and the subscription guard", async () => {
-    const { owner, workspace } = await workspaceFixture();
+  it("retains native deletion permissions", async () => {
+    const { workspace } = await workspaceFixture();
     const outsider = await createWorkspaceMember();
     const { app } = createApp();
     const call = (key: string) =>
@@ -498,15 +479,6 @@ describe("deleting a workspace", () => {
       body: { userId: outsider.user.id },
     });
     expect((await call(denied.key)).status).toBe(403);
-    const allowed = await auth.api.createApiKey({ body: { userId: owner.id } });
-    vi.spyOn(billing, "findBillableWorkspaces").mockResolvedValue([
-      { workspaceId: workspace.id, name: workspace.name },
-    ]);
-    const response = await call(allowed.key);
-    expect(response.status).toBe(409);
-    expect(await response.json()).toMatchObject({
-      code: "WORKSPACE_HAS_ACTIVE_SUBSCRIPTION",
-    });
     expect(await readWorkspace(workspace.id)).toBeDefined();
   });
 

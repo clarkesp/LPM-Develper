@@ -27,9 +27,7 @@ const m = vi.hoisted(() => ({
   config: vi.fn(),
   authUser: vi.fn(),
   getSession: vi.fn(),
-  getBilling: vi.fn(),
   inviteMember: vi.fn(),
-  checkout: vi.fn(),
   signOut: vi.fn(),
   useSignOut: vi.fn(),
   toastError: vi.fn(),
@@ -58,12 +56,6 @@ vi.mock("@/lib/auth-client", () => ({
     getSession: (options: unknown) => m.getSession(options),
     signOut: () => m.signOut(),
   },
-}));
-vi.mock("@/fetchers/billing/get-billing", () => ({
-  getBilling: (workspaceId: string) => m.getBilling(workspaceId),
-}));
-vi.mock("@/hooks/mutations/billing/use-billing-actions", () => ({
-  useCreateCheckout: () => ({ mutate: m.checkout, isPending: false }),
 }));
 vi.mock("@/hooks/mutations/workspace-user/use-invite-workspace-user", () => ({
   default: () => ({ mutateAsync: m.inviteMember }),
@@ -101,7 +93,6 @@ beforeEach(() => {
     data: { disableWorkspaceCreation: false },
     isPending: false,
   });
-  m.getBilling.mockResolvedValue({ billingEnabled: false });
   m.inviteMember.mockResolvedValue({ id: "invite-1" });
   m.signOut.mockResolvedValue({});
   m.useSignOut.mockReturnValue({ mutateAsync: m.signOut });
@@ -139,21 +130,13 @@ const toBoard = {
   replace: true,
 };
 
-const trialBilling = {
-  billingEnabled: true,
-  foundingFree: false,
-  plan: null,
-  status: null,
-  trialEndsAt: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString(),
-};
-
 async function walkToProject({
   cloud = false,
   smtp = false,
   usage = "team",
 }: { cloud?: boolean; smtp?: boolean; usage?: "solo" | "team" } = {}) {
   m.config.mockReturnValue({
-    data: { isCloud: cloud, billingEnabled: cloud, hasSmtp: smtp },
+    data: { isCloud: cloud, hasSmtp: smtp },
     isPending: false,
   });
   render(<OnboardingFlow />);
@@ -379,102 +362,6 @@ describe("OnboardingFlow invites", () => {
       await screen.findByText("auth:onboarding.ready.title"),
     ).toBeInTheDocument();
     expect(m.inviteMember).not.toHaveBeenCalled();
-  });
-});
-
-describe("OnboardingFlow plan step", () => {
-  it("offers the trial or a plan on cloud, and the trial opens the workspace", async () => {
-    m.getBilling.mockResolvedValue(trialBilling);
-    await createWorkspace({ cloud: true, usage: "solo" });
-
-    expect(
-      await screen.findByText("auth:onboarding.plan.title"),
-    ).toBeInTheDocument();
-    expect(screen.queryByText("auth:onboarding.invite.title")).toBeNull();
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: "auth:onboarding.cloud.plan.continueTrial",
-      }),
-    );
-
-    await waitFor(() => expect(m.navigate).toHaveBeenCalledWith(toBoard));
-    expect(m.checkout).not.toHaveBeenCalled();
-  });
-
-  it("subscribes to the recommended plan right away", async () => {
-    m.getBilling.mockResolvedValue(trialBilling);
-    await createWorkspace({ cloud: true, usage: "solo" });
-    fireEvent.click(
-      await screen.findByRole("button", {
-        name: "auth:onboarding.plan.subscribe",
-      }),
-    );
-
-    expect(m.checkout).toHaveBeenCalledWith({
-      plan: "personal",
-      interval: "annual",
-    });
-    expect(m.navigate).not.toHaveBeenCalled();
-  });
-
-  it("puts a plan picked on the pricing page first and clears it", async () => {
-    m.getBilling.mockResolvedValue(trialBilling);
-    localStorage.setItem("kaneo:pending-checkout", "team-monthly");
-    await createWorkspace({ cloud: true, usage: "solo" });
-    fireEvent.click(
-      await screen.findByRole("button", {
-        name: "auth:onboarding.plan.checkout",
-      }),
-    );
-
-    expect(m.checkout).toHaveBeenCalledWith({
-      plan: "team",
-      interval: "monthly",
-    });
-    expect(localStorage.getItem("kaneo:pending-checkout")).toBeNull();
-  });
-
-  it("drops a pricing-page plan when the person chooses the trial", async () => {
-    m.getBilling.mockResolvedValue(trialBilling);
-    localStorage.setItem("kaneo:pending-checkout", "team-annual");
-    await createWorkspace({ cloud: true, usage: "solo" });
-    fireEvent.click(
-      await screen.findByRole("button", {
-        name: "auth:onboarding.cloud.plan.continueTrial",
-      }),
-    );
-
-    await waitFor(() => expect(m.navigate).toHaveBeenCalledWith(toBoard));
-    expect(localStorage.getItem("kaneo:pending-checkout")).toBeNull();
-    expect(m.checkout).not.toHaveBeenCalled();
-  });
-
-  it("only offers subscribing once the trial is used", async () => {
-    m.getBilling.mockResolvedValue({
-      ...trialBilling,
-      trialEndsAt: new Date(Date.now() - 1000).toISOString(),
-    });
-    await createWorkspace({ cloud: true, usage: "solo" });
-
-    expect(
-      await screen.findByRole("button", {
-        name: "auth:onboarding.plan.subscribe",
-      }),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByRole("button", {
-        name: "auth:onboarding.cloud.plan.continueTrial",
-      }),
-    ).toBeNull();
-  });
-
-  it("ends on Ready when billing cannot be read", async () => {
-    m.getBilling.mockRejectedValue(new Error("offline"));
-    await createWorkspace({ cloud: true, usage: "solo" });
-
-    expect(
-      await screen.findByText("auth:onboarding.ready.title"),
-    ).toBeInTheDocument();
   });
 });
 

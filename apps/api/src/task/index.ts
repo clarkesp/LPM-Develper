@@ -1,7 +1,6 @@
 import { withVerifiedStorageObject } from "../storage/cleanup-queue";
 import { eq } from "drizzle-orm";
 import { HTTPException } from "hono/http-exception";
-import { requireEntitlement } from "../billing/require-entitlement-middleware";
 import db from "../database";
 import {
   assetTable,
@@ -53,7 +52,6 @@ import {
   finalizeStagedTaskAsset,
 } from "./controllers/stage-task-asset";
 import {
-  requireBulkTaskEntitlement,
   requireBulkTaskPermission,
   requireTaskAssigneePermission,
   requireTaskRecurrencePermission,
@@ -166,11 +164,7 @@ const bulkUpdateTasksRoute = createRoute({
   summary: "Bulk update tasks",
   description:
     "Apply one operation to many tasks at once. Every task must be in the same workspace.",
-  middleware: [
-    workspaceAccess.fromTasks(),
-    requireBulkTaskPermission,
-    requireBulkTaskEntitlement,
-  ] as const,
+  middleware: [workspaceAccess.fromTasks(), requireBulkTaskPermission] as const,
   request: {
     body: {
       required: true,
@@ -203,7 +197,6 @@ const stagedUploadRoute = createRoute({
   middleware: [
     workspaceAccess.fromProject("projectId"),
     requireWorkspacePermission({ task: ["create"] }),
-    requireEntitlement,
   ] as const,
   request: {
     params: projectIdParam,
@@ -229,7 +222,6 @@ const finalizeStagedUploadRoute = createRoute({
   middleware: [
     workspaceAccess.fromProject("projectId"),
     requireWorkspacePermission({ task: ["create"] }),
-    requireEntitlement,
   ] as const,
   request: {
     params: projectIdParam,
@@ -261,7 +253,6 @@ const reorderTasksRoute = createRoute({
   middleware: [
     workspaceAccess.fromProject("projectId"),
     requireWorkspacePermission({ task: ["update"] }),
-    requireEntitlement,
   ] as const,
   request: {
     body: {
@@ -297,7 +288,6 @@ const createTaskRoute = createRoute({
   middleware: [
     workspaceAccess.fromProject("projectId"),
     requireWorkspacePermission({ task: ["create"] }),
-    requireEntitlement,
   ] as const,
   request: {
     params: projectIdParam,
@@ -327,7 +317,6 @@ const duplicateTaskRoute = createRoute({
   middleware: [
     workspaceAccess.fromTask(),
     requireWorkspacePermission({ task: ["create"] }),
-    requireEntitlement,
   ] as const,
   request: {
     params: taskParam,
@@ -400,7 +389,6 @@ const moveTaskRoute = createRoute({
   middleware: [
     workspaceAccess.fromTask(),
     requireWorkspacePermission({ task: ["update"] }),
-    requireEntitlement,
   ] as const,
   request: {
     params: taskParam,
@@ -435,7 +423,6 @@ const updateTaskRoute = createRoute({
     workspaceAccess.fromTask(),
     requireWorkspacePermission({ task: ["update"] }),
     requireTaskAssigneePermission,
-    requireEntitlement,
   ] as const,
   request: {
     params: taskParam,
@@ -465,7 +452,6 @@ const patchTaskRoute = createRoute({
   middleware: [
     workspaceAccess.fromTask(),
     requireWorkspacePermission({ task: ["update"] }),
-    requireEntitlement,
   ] as const,
   request: {
     params: taskParam,
@@ -516,7 +502,6 @@ const importTasksRoute = createRoute({
   middleware: [
     workspaceAccess.fromProject("projectId"),
     requireWorkspacePermission({ task: ["create"] }),
-    requireEntitlement,
   ] as const,
   request: {
     params: projectIdParam,
@@ -568,7 +553,6 @@ const updateTaskStatusRoute = createRoute({
   middleware: [
     workspaceAccess.fromTask(),
     requireWorkspacePermission({ task: ["update"] }),
-    requireEntitlement,
   ] as const,
   request: {
     params: taskParam,
@@ -597,7 +581,6 @@ const updateTaskPriorityRoute = createRoute({
   middleware: [
     workspaceAccess.fromTask(),
     requireWorkspacePermission({ task: ["update"] }),
-    requireEntitlement,
   ] as const,
   request: {
     params: taskParam,
@@ -627,7 +610,6 @@ const updateTaskAssigneeRoute = createRoute({
   middleware: [
     workspaceAccess.fromTask(),
     requireWorkspacePermission({ task: ["assign"] }),
-    requireEntitlement,
   ] as const,
   request: {
     params: taskParam,
@@ -658,7 +640,6 @@ const updateTaskDueDateRoute = createRoute({
   middleware: [
     workspaceAccess.fromTask(),
     requireWorkspacePermission({ task: ["update"] }),
-    requireEntitlement,
   ] as const,
   request: {
     params: taskParam,
@@ -688,7 +669,6 @@ const updateTaskRecurrenceRoute = createRoute({
   middleware: [
     workspaceAccess.fromTask(),
     requireTaskRecurrencePermission,
-    requireEntitlement,
   ] as const,
   request: {
     params: taskParam,
@@ -720,7 +700,6 @@ const updateTaskTitleRoute = createRoute({
   middleware: [
     workspaceAccess.fromTask(),
     requireWorkspacePermission({ task: ["update"] }),
-    requireEntitlement,
   ] as const,
   request: {
     params: taskParam,
@@ -750,7 +729,6 @@ const createTaskImageUploadRoute = createRoute({
   middleware: [
     workspaceAccess.fromTask(),
     requireWorkspacePermission({ task: ["update"] }),
-    requireEntitlement,
   ] as const,
   request: {
     params: taskParam,
@@ -781,7 +759,6 @@ const finalizeTaskImageUploadRoute = createRoute({
   middleware: [
     workspaceAccess.fromTask(),
     requireWorkspacePermission({ task: ["update"] }),
-    requireEntitlement,
   ] as const,
   request: {
     params: taskParam,
@@ -812,7 +789,6 @@ const updateTaskDescriptionRoute = createRoute({
   middleware: [
     workspaceAccess.fromTask(),
     requireWorkspacePermission({ task: ["update"] }),
-    requireEntitlement,
   ] as const,
   request: {
     params: taskParam,

@@ -1,6 +1,5 @@
 import { providerRateLimitHeaders } from "../../sync/provider-rate-limit-headers";
 import { setTimeout as delay } from "node:timers/promises";
-import * as Sentry from "@sentry/node";
 import { destinationFetch } from "../../../import/destination-fetch";
 import { assertPublicDestination } from "../../../utils/assert-public-destination";
 import type { GitlabConfig, GitlabTokenType } from "../config";
@@ -143,11 +142,6 @@ export async function gitlabFetch<T>(
   }
 
   try {
-    Sentry.addBreadcrumb({
-      category: "integration",
-      level: "info",
-      data: { integration: "gitlab" },
-    });
     const res = await destinationFetch(url, {
       ...init,
       signal: controller.signal,

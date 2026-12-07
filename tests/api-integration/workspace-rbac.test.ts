@@ -1073,10 +1073,10 @@ describe("API integration: workspace RBAC enforcement", () => {
   });
 
   describe("resource coverage: workspace:manage_settings", () => {
-    // The integration endpoints (slack/discord/etc.) all gate on
-    // workspace:manage_settings. Use Slack as the canonical surface; the
+    // The integration endpoints all gate on workspace:manage_settings.
+    // Use the generic webhook as the canonical surface; the
     // 403 fires in middleware before the handler ever tries to call out.
-    it("blocks a member from creating a Slack integration", async () => {
+    it("blocks a member from creating a webhook integration", async () => {
       const member = await createWorkspaceMember({ role: "member" });
       const { project } = await createProjectFixture({
         workspaceId: member.workspace.id,
@@ -1085,19 +1085,19 @@ describe("API integration: workspace RBAC enforcement", () => {
       const { app } = createApp();
 
       const response = await app.request(
-        `/api/slack-integration/project/${project.id}`,
+        `/api/generic-webhook-integration/project/${project.id}`,
         {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({
-            webhookUrl: "https://hooks.slack.com/services/x/y/z",
+            webhookUrl: "https://hooks.example.com/kaneo",
           }),
         },
       );
       expect(response.status).toBe(403);
     });
 
-    it("blocks a viewer from creating a Slack integration", async () => {
+    it("blocks a viewer from creating a webhook integration", async () => {
       const member = await createWorkspaceMember({ role: "viewer" });
       const { project } = await createProjectFixture({
         workspaceId: member.workspace.id,
@@ -1106,12 +1106,12 @@ describe("API integration: workspace RBAC enforcement", () => {
       const { app } = createApp();
 
       const response = await app.request(
-        `/api/slack-integration/project/${project.id}`,
+        `/api/generic-webhook-integration/project/${project.id}`,
         {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({
-            webhookUrl: "https://hooks.slack.com/services/x/y/z",
+            webhookUrl: "https://hooks.example.com/kaneo",
           }),
         },
       );
@@ -1127,7 +1127,7 @@ describe("API integration: workspace RBAC enforcement", () => {
       const { app } = createApp();
 
       const response = await app.request(
-        `/api/slack-integration/project/${project.id}`,
+        `/api/generic-webhook-integration/project/${project.id}`,
         {
           method: "DELETE",
         },

@@ -1,5 +1,4 @@
 import "./lib/plugins/install-shared-modules";
-import "./instrument";
 
 import { QueryClientProvider } from "@tanstack/react-query";
 import { createRouter, RouterProvider } from "@tanstack/react-router";
@@ -16,15 +15,11 @@ import AuthProvider from "./components/providers/auth-provider";
 import { ThemeProvider } from "./components/providers/theme-provider";
 import { ErrorBoundary } from "./components/ui/error-boundary";
 import { ShortcutListener } from "./lib/shortcuts/shortcut-listener";
-import { captureCheckoutIntent } from "./lib/checkout-intent";
 import { preloadRouteComponents } from "./lib/preload-route-components";
 import { AppI18nProvider } from "./lib/i18n/provider";
 import { installPluginHost } from "./lib/plugins/host/plugin-host";
 import { routeTree } from "./routeTree.gen";
 
-// Capture a pricing-page `?checkout=<plan>-<interval>` deep link before the
-// router runs and strips it across the sign-up → onboarding redirect chain.
-captureCheckoutIntent();
 installPluginHost();
 
 console.log(`
@@ -69,7 +64,7 @@ function App() {
 
 // Root boundary fallback: shows a generic message and a refresh button,
 // without rendering the raw error.message. The full error is still
-// captured to Sentry by the boundary itself.
+// logged to the browser console by the boundary itself.
 function RootCrashFallback({
   resetError,
 }: {

@@ -2,7 +2,6 @@ import { cleanup, render, screen } from "@testing-library/react";
 import type { PluginInfo } from "@kaneo/plugin-sdk/web";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
-vi.mock("@sentry/react", () => ({ captureReactException: vi.fn() }));
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));

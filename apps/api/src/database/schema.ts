@@ -18,7 +18,6 @@ import type { AuditWebhookPayload } from "../admin/webhooks/audit-webhook-payloa
 import type { GitHubImportState } from "../github-integration/import-state";
 import type { ImportRunProject } from "../import/import-run-project";
 import type { TaskRecurrence } from "../task/recurrence/schema";
-import type { TangledOutcome } from "../plugins/tangled/outcome-types";
 
 // Timestamp columns without a time zone hold UTC (Drizzle reads and writes
 // them as UTC). A bare now() default would be cast through the session time
@@ -1284,9 +1283,9 @@ export const tangledIntegrationStateTable = pgTable(
         onDelete: "cascade",
         onUpdate: "cascade",
       }),
-    eventType: text("event_type").$type<TangledOutcome["eventType"]>(),
-    outcome: text("outcome").$type<TangledOutcome["outcome"]>(),
-    code: text("code").$type<TangledOutcome["code"]>(),
+    eventType: text("event_type"),
+    outcome: text("outcome"),
+    code: text("code"),
     ref: text("ref"),
     checkedAt: timestamp("checked_at", { mode: "date" }),
     lastScanAt: timestamp("last_scan_at", { mode: "date" }),

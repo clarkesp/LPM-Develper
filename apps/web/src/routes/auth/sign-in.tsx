@@ -21,6 +21,7 @@ import {
 } from "@/components/auth/auth-methods";
 import { AuthPage } from "@/components/auth/auth-page";
 import { AutoLoginRedirect } from "@/components/auth/auto-login-redirect";
+import { DevLoginButton } from "@/components/auth/dev-login-button";
 import { EmailCodeForm } from "@/components/auth/email-code-form";
 import { InvitationNotice } from "@/components/auth/invitation-notice";
 import { PasswordSignInForm } from "@/components/auth/password-sign-in-form";
@@ -177,6 +178,7 @@ function SignIn() {
           ) : null
         }
       >
+        <DevLoginButton destination={destination} />
         {emailMethod === "code" ? (
           <EmailCodeForm
             defaultEmail={search.email}

@@ -1,12 +1,10 @@
 import { startWebhookWorker } from "./admin/webhooks/start-webhook-worker";
 import { drainPasswordResetDeliveries } from "./utils/password-reset-delivery";
-import "./instrument";
 import { dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { serve } from "@hono/node-server";
 import { createNodeWebSocket } from "@hono/node-ws";
 import { OpenAPIHono } from "@hono/zod-openapi";
-import * as Sentry from "@sentry/node";
 import { sql } from "drizzle-orm";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { Hono } from "hono";
@@ -77,14 +75,14 @@ export function createApp() {
       );
     }
     if (err instanceof HTTPException) {
-      // expected errors (401/404/...) are not reported; real failures are
+      // Expected errors (401/404/...) are not logged; real failures are.
       if (err.status >= 500) {
-        Sentry.captureException(err);
+        console.error(err);
       }
       return httpExceptionResponse(err);
     }
 
-    Sentry.captureException(err);
+    console.error(err);
     return httpExceptionResponse(
       new HTTPException(500, { message: "Internal Server Error" }),
     );
@@ -190,8 +188,7 @@ export function createApp() {
     },
   );
 
-  const { publicProjectApi, invitationPublicApi, tangledWebhookApi } =
-    registerPublicRoutes(api);
+  const { publicProjectApi, invitationPublicApi } = registerPublicRoutes(api);
 
   api.use("/auth/*", async (c, next) => {
     const apiKeyHeader = c.req.header("x-api-key")?.trim();
@@ -395,7 +392,6 @@ export function createApp() {
     configApi,
     invitationPublicApi,
     publicProjectApi,
-    tangledWebhookApi,
     ...authenticatedRoutes,
   };
 }
@@ -463,6 +459,8 @@ export async function startServer(
     {
       fetch: app.fetch,
       port,
+      // Local-only by default: set LPM_HOST=0.0.0.0 to expose on the network.
+      hostname: process.env.LPM_HOST || "127.0.0.1",
     },
     () => {
       console.log(
@@ -520,7 +518,7 @@ const isMainModule =
   import.meta.url === pathToFileURL(entrypoint).href;
 
 if (isMainModule) {
-  void startServer(injectWebSocket);
+  void startServer(injectWebSocket, Number(process.env.PORT) || 1337);
 }
 
 type ClientRoutes = Omit<
@@ -530,6 +528,5 @@ type ClientRoutes = Omit<
 
 export type AppType = ClientRoutes[keyof ClientRoutes];
 
-export default app;
 
 export type { ProjectBroadcastMessage } from "./ws/broadcast-adapter";

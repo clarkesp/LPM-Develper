@@ -1,7 +1,5 @@
 import { eq } from "drizzle-orm";
 import { HTTPException } from "hono/http-exception";
-import { requireWorkspaceEntitlement } from "../billing/controllers/require-entitlement";
-import { requireEntitlement } from "../billing/require-entitlement-middleware";
 import db from "../database";
 import { projectTable } from "../database/schema";
 import { publishEvent } from "../events";
@@ -123,7 +121,6 @@ const createProjectRoute = createRoute({
   middleware: [
     workspaceAccess.fromBody(),
     requireWorkspacePermission({ project: ["create"] }),
-    requireEntitlement,
   ] as const,
   request: {
     body: {
@@ -321,7 +318,6 @@ const uploadProjectBackgroundRoute = createRoute({
   middleware: [
     workspaceAccess.fromProject(),
     requireWorkspacePermission({ project: ["update"] }),
-    requireEntitlement,
   ] as const,
   request: {
     params: projectParam,
@@ -356,7 +352,6 @@ const finalizeProjectBackgroundRoute = createRoute({
   middleware: [
     workspaceAccess.fromProject(),
     requireWorkspacePermission({ project: ["update"] }),
-    requireEntitlement,
   ] as const,
   request: {
     params: projectParam,
@@ -424,7 +419,6 @@ const project = apiRouter<BaseVariables & { workspaceId: string }>()
       throw new HTTPException(403, {
         message: "Insufficient permissions in the target workspace",
       });
-    await requireWorkspaceEntitlement(targetWorkspaceId);
     return c.json(
       toPublicProject(
         await moveProjectCtrl(id, sourceWorkspaceId, targetWorkspaceId, userId),

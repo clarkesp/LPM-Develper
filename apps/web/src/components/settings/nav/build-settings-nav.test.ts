@@ -10,7 +10,6 @@ function build(
   return buildSettingsNav({
     t,
     workspaceName: "Acme",
-    billingEnabled: false,
     canImport: false,
     adminPermissions: [],
     projects: [],
@@ -26,16 +25,6 @@ describe("buildSettingsNav", () => {
     );
   });
 
-  it("only offers billing when billing is enabled", () => {
-    const linkIds = (nav: ReturnType<typeof build>) =>
-      nav.workspace.links.map((link) => link.id);
-
-    expect(linkIds(build())).not.toContain("workspace-billing");
-    expect(linkIds(build({ billingEnabled: true }))).toContain(
-      "workspace-billing",
-    );
-  });
-
   it("only offers import to people who can import", () => {
     const links = (nav: ReturnType<typeof build>) =>
       nav.workspace.links.map((link) => link.to);
@@ -43,13 +32,12 @@ describe("buildSettingsNav", () => {
     expect(links(build())).not.toContain(
       "/dashboard/settings/workspace/import",
     );
-    expect(links(build({ canImport: true, billingEnabled: true }))).toEqual([
+    expect(links(build({ canImport: true }))).toEqual([
       "/dashboard/settings/workspace/general",
       "/dashboard/settings/workspace/roles",
       "/dashboard/settings/workspace/labels",
       "/dashboard/settings/workspace/plugins",
       "/dashboard/settings/workspace/import",
-      "/dashboard/settings/workspace/billing",
     ]);
   });
 

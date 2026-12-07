@@ -29,7 +29,6 @@ vi.mock("@/lib/http-error", async (importOriginal) => ({
   // Leave the page mounted to exercise a delayed sign-in redirect.
   handleUnauthorized: vi.fn(),
 }));
-vi.mock("@sentry/react", () => ({ captureException: vi.fn() }));
 
 function wrapper({ children }: PropsWithChildren) {
   return (

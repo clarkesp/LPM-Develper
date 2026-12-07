@@ -764,6 +764,9 @@
 						"heading": {
 							"type": "string"
 						},
+						"devLogin": {
+							"type": "string"
+						},
 						"submitPassword": {
 							"type": "string"
 						},
@@ -850,6 +853,7 @@
 						"errors",
 						"instanceStatusError",
 						"heading",
+						"devLogin",
 						"submitPassword",
 						"invitation",
 						"footer",
@@ -1442,22 +1446,6 @@
 										"invalidEmail",
 										"failed"
 									]
-								},
-								"plan": {
-									"type": "object",
-									"additionalProperties": false,
-									"properties": {
-										"trialUsed": {
-											"type": "string"
-										},
-										"recommended": {
-											"type": "string"
-										},
-										"continueTrial": {
-											"type": "string"
-										}
-									},
-									"required": ["trialUsed", "recommended", "continueTrial"]
 								}
 							},
 							"required": [
@@ -1466,8 +1454,7 @@
 								"usageSoloDescription",
 								"usageTeam",
 								"usageTeamDescription",
-								"invite",
-								"plan"
+								"invite"
 							]
 						},
 						"projectNameDefault": {
@@ -1645,78 +1632,6 @@
 							},
 							"required": ["title", "description", "label", "sendNone"]
 						},
-						"plan": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"title": {
-									"type": "string"
-								},
-								"descriptionTrial_one": {
-									"type": "string"
-								},
-								"descriptionTrial_zero": {
-									"type": "string"
-								},
-								"descriptionTrial_two": {
-									"type": "string"
-								},
-								"descriptionTrial_few": {
-									"type": "string"
-								},
-								"descriptionTrial_many": {
-									"type": "string"
-								},
-								"descriptionTrial_other": {
-									"type": "string"
-								},
-								"choose": {
-									"type": "string"
-								},
-								"description": {
-									"type": "object",
-									"additionalProperties": false,
-									"properties": {
-										"team": {
-											"type": "string"
-										},
-										"personal": {
-											"type": "string"
-										}
-									},
-									"required": ["team", "personal"]
-								},
-								"perUserMonth": {
-									"type": "string"
-								},
-								"perMonth": {
-									"type": "string"
-								},
-								"subscribe": {
-									"type": "string"
-								},
-								"checkout": {
-									"type": "string"
-								},
-								"trialNote": {
-									"type": "string"
-								},
-								"paymentNote": {
-									"type": "string"
-								}
-							},
-							"required": [
-								"title",
-								"choose",
-								"description",
-								"perUserMonth",
-								"perMonth",
-								"subscribe",
-								"checkout",
-								"trialNote",
-								"paymentNote"
-							]
-						},
 						"ready": {
 							"type": "object",
 							"additionalProperties": false,
@@ -1816,7 +1731,6 @@
 						"usage",
 						"project",
 						"invite",
-						"plan",
 						"ready",
 						"preview"
 					]
@@ -7794,162 +7708,10 @@
 						"moving"
 					]
 				},
-				"tangledIntegration": {
-					"type": "object",
-					"additionalProperties": false,
-					"properties": {
-						"instructions": {
-							"type": "string"
-						},
-						"webhookUrl": {
-							"type": "string"
-						},
-						"baseUrl": {
-							"type": "string"
-						},
-						"repositoryDid": {
-							"type": "string"
-						},
-						"repositoryDidHint": {
-							"type": "string"
-						},
-						"repositoryId": {
-							"type": "string"
-						},
-						"repositoryUrl": {
-							"type": "string"
-						},
-						"secret": {
-							"type": "string"
-						},
-						"secretHint": {
-							"type": "string"
-						},
-						"branchPattern": {
-							"type": "string"
-						},
-						"active": {
-							"type": "string"
-						},
-						"connect": {
-							"type": "string"
-						},
-						"saved": {
-							"type": "string"
-						},
-						"saveError": {
-							"type": "string"
-						},
-						"removed": {
-							"type": "string"
-						},
-						"removeError": {
-							"type": "string"
-						},
-						"disconnectTitle": {
-							"type": "string"
-						},
-						"disconnectDescription": {
-							"type": "string"
-						},
-						"loadError": {
-							"type": "string"
-						},
-						"retry": {
-							"type": "string"
-						},
-						"outcomeLoading": {
-							"type": "string"
-						},
-						"outcomeError": {
-							"type": "string"
-						},
-						"outcomeEmpty": {
-							"type": "string"
-						},
-						"outcomes": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"branchLinked": {
-									"type": "string"
-								},
-								"branchUnchanged": {
-									"type": "string"
-								},
-								"branchMissing": {
-									"type": "string"
-								},
-								"branchUnmatched": {
-									"type": "string"
-								},
-								"branchConflict": {
-									"type": "string"
-								},
-								"taskNotFound": {
-									"type": "string"
-								},
-								"tagIgnored": {
-									"type": "string"
-								},
-								"prUnsupported": {
-									"type": "string"
-								},
-								"upstreamFailed": {
-									"type": "string"
-								},
-								"repositoryChanged": {
-									"type": "string"
-								}
-							},
-							"required": [
-								"branchLinked",
-								"branchUnchanged",
-								"branchMissing",
-								"branchUnmatched",
-								"branchConflict",
-								"taskNotFound",
-								"tagIgnored",
-								"prUnsupported",
-								"upstreamFailed",
-								"repositoryChanged"
-							]
-						}
-					},
-					"required": [
-						"instructions",
-						"webhookUrl",
-						"baseUrl",
-						"repositoryDid",
-						"repositoryDidHint",
-						"repositoryId",
-						"repositoryUrl",
-						"secret",
-						"secretHint",
-						"branchPattern",
-						"active",
-						"connect",
-						"saved",
-						"saveError",
-						"removed",
-						"removeError",
-						"disconnectTitle",
-						"disconnectDescription",
-						"loadError",
-						"retry",
-						"outcomeLoading",
-						"outcomeError",
-						"outcomeEmpty",
-						"outcomes"
-					]
-				},
 				"projectIntegrations": {
 					"type": "object",
 					"additionalProperties": false,
 					"properties": {
-						"tangledSectionSubtitle": {
-							"type": "string"
-						},
 						"turnedOffByAdmin": {
 							"type": "string"
 						},
@@ -7980,34 +7742,10 @@
 						"gitlabSectionSubtitle": {
 							"type": "string"
 						},
-						"discordSectionTitle": {
-							"type": "string"
-						},
-						"discordSectionSubtitle": {
-							"type": "string"
-						},
 						"genericWebhookSectionTitle": {
 							"type": "string"
 						},
 						"genericWebhookSectionSubtitle": {
-							"type": "string"
-						},
-						"slackSectionTitle": {
-							"type": "string"
-						},
-						"slackSectionSubtitle": {
-							"type": "string"
-						},
-						"mattermostSectionTitle": {
-							"type": "string"
-						},
-						"mattermostSectionSubtitle": {
-							"type": "string"
-						},
-						"telegramSectionTitle": {
-							"type": "string"
-						},
-						"telegramSectionSubtitle": {
 							"type": "string"
 						},
 						"codeHostingTitle": {
@@ -8033,7 +7771,6 @@
 						}
 					},
 					"required": [
-						"tangledSectionSubtitle",
 						"turnedOffByAdmin",
 						"pageTitle",
 						"title",
@@ -8044,16 +7781,8 @@
 						"giteaSectionSubtitle",
 						"gitlabSectionTitle",
 						"gitlabSectionSubtitle",
-						"discordSectionTitle",
-						"discordSectionSubtitle",
 						"genericWebhookSectionTitle",
 						"genericWebhookSectionSubtitle",
-						"slackSectionTitle",
-						"slackSectionSubtitle",
-						"mattermostSectionTitle",
-						"mattermostSectionSubtitle",
-						"telegramSectionTitle",
-						"telegramSectionSubtitle",
 						"codeHostingTitle",
 						"chatTitle",
 						"statusConnected",
@@ -9000,222 +8729,6 @@
 						"webhookEvents"
 					]
 				},
-				"slackIntegration": {
-					"type": "object",
-					"additionalProperties": false,
-					"properties": {
-						"validation": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"webhookInvalid": {
-									"type": "string"
-								}
-							},
-							"required": ["webhookInvalid"]
-						},
-						"toast": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"saved": {
-									"type": "string"
-								},
-								"saveError": {
-									"type": "string"
-								},
-								"enabled": {
-									"type": "string"
-								},
-								"disabled": {
-									"type": "string"
-								},
-								"updateError": {
-									"type": "string"
-								},
-								"removed": {
-									"type": "string"
-								},
-								"removeError": {
-									"type": "string"
-								}
-							},
-							"required": [
-								"saved",
-								"saveError",
-								"enabled",
-								"disabled",
-								"updateError",
-								"removed",
-								"removeError"
-							]
-						},
-						"webhookPlaceholder": {
-							"type": "string"
-						},
-						"webhookHint": {
-							"type": "string"
-						},
-						"connect": {
-							"type": "string"
-						},
-						"update": {
-							"type": "string"
-						}
-					},
-					"required": [
-						"validation",
-						"toast",
-						"webhookPlaceholder",
-						"webhookHint",
-						"connect",
-						"update"
-					]
-				},
-				"discordIntegration": {
-					"type": "object",
-					"additionalProperties": false,
-					"properties": {
-						"validation": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"webhookInvalid": {
-									"type": "string"
-								}
-							},
-							"required": ["webhookInvalid"]
-						},
-						"toast": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"saved": {
-									"type": "string"
-								},
-								"saveError": {
-									"type": "string"
-								},
-								"enabled": {
-									"type": "string"
-								},
-								"disabled": {
-									"type": "string"
-								},
-								"updateError": {
-									"type": "string"
-								},
-								"removed": {
-									"type": "string"
-								},
-								"removeError": {
-									"type": "string"
-								}
-							},
-							"required": [
-								"saved",
-								"saveError",
-								"enabled",
-								"disabled",
-								"updateError",
-								"removed",
-								"removeError"
-							]
-						},
-						"webhookPlaceholder": {
-							"type": "string"
-						},
-						"webhookHint": {
-							"type": "string"
-						},
-						"connect": {
-							"type": "string"
-						},
-						"update": {
-							"type": "string"
-						}
-					},
-					"required": [
-						"validation",
-						"toast",
-						"webhookPlaceholder",
-						"webhookHint",
-						"connect",
-						"update"
-					]
-				},
-				"mattermostIntegration": {
-					"type": "object",
-					"additionalProperties": false,
-					"properties": {
-						"validation": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"webhookInvalid": {
-									"type": "string"
-								}
-							},
-							"required": ["webhookInvalid"]
-						},
-						"toast": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"saved": {
-									"type": "string"
-								},
-								"saveError": {
-									"type": "string"
-								},
-								"enabled": {
-									"type": "string"
-								},
-								"disabled": {
-									"type": "string"
-								},
-								"updateError": {
-									"type": "string"
-								},
-								"removed": {
-									"type": "string"
-								},
-								"removeError": {
-									"type": "string"
-								}
-							},
-							"required": [
-								"saved",
-								"saveError",
-								"enabled",
-								"disabled",
-								"updateError",
-								"removed",
-								"removeError"
-							]
-						},
-						"webhookPlaceholder": {
-							"type": "string"
-						},
-						"webhookHint": {
-							"type": "string"
-						},
-						"connect": {
-							"type": "string"
-						},
-						"update": {
-							"type": "string"
-						}
-					},
-					"required": [
-						"validation",
-						"toast",
-						"webhookPlaceholder",
-						"webhookHint",
-						"connect",
-						"update"
-					]
-				},
 				"genericWebhookIntegration": {
 					"type": "object",
 					"additionalProperties": false,
@@ -9390,144 +8903,6 @@
 						"reminderLeadTimeAfter",
 						"disconnectTitle",
 						"disconnectDescription"
-					]
-				},
-				"telegramIntegration": {
-					"type": "object",
-					"additionalProperties": false,
-					"properties": {
-						"validation": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"botTokenInvalid": {
-									"type": "string"
-								},
-								"chatIdRequired": {
-									"type": "string"
-								},
-								"threadIdInvalid": {
-									"type": "string"
-								},
-								"serverUrlInvalid": {
-									"type": "string"
-								},
-								"botTokenRequiredForServer": {
-									"type": "string"
-								}
-							},
-							"required": [
-								"botTokenInvalid",
-								"chatIdRequired",
-								"threadIdInvalid",
-								"serverUrlInvalid",
-								"botTokenRequiredForServer"
-							]
-						},
-						"toast": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"saved": {
-									"type": "string"
-								},
-								"saveError": {
-									"type": "string"
-								},
-								"enabled": {
-									"type": "string"
-								},
-								"disabled": {
-									"type": "string"
-								},
-								"updateError": {
-									"type": "string"
-								},
-								"removed": {
-									"type": "string"
-								},
-								"removeError": {
-									"type": "string"
-								}
-							},
-							"required": [
-								"saved",
-								"saveError",
-								"enabled",
-								"disabled",
-								"updateError",
-								"removed",
-								"removeError"
-							]
-						},
-						"botTokenLabel": {
-							"type": "string"
-						},
-						"botTokenPlaceholder": {
-							"type": "string"
-						},
-						"botTokenHint": {
-							"type": "string"
-						},
-						"botTokenHintConfigured": {
-							"type": "string"
-						},
-						"serverUrlLabel": {
-							"type": "string"
-						},
-						"serverUrlPlaceholder": {
-							"type": "string"
-						},
-						"serverUrlHint": {
-							"type": "string"
-						},
-						"chatIdLabel": {
-							"type": "string"
-						},
-						"chatIdPlaceholder": {
-							"type": "string"
-						},
-						"threadIdLabel": {
-							"type": "string"
-						},
-						"threadIdPlaceholder": {
-							"type": "string"
-						},
-						"chatLabelLabel": {
-							"type": "string"
-						},
-						"chatLabelPlaceholder": {
-							"type": "string"
-						},
-						"connect": {
-							"type": "string"
-						},
-						"loadError": {
-							"type": "string"
-						},
-						"botTokenSavedPlaceholder": {
-							"type": "string"
-						}
-					},
-					"required": [
-						"validation",
-						"toast",
-						"botTokenLabel",
-						"botTokenPlaceholder",
-						"botTokenHint",
-						"botTokenHintConfigured",
-						"serverUrlLabel",
-						"serverUrlPlaceholder",
-						"serverUrlHint",
-						"chatIdLabel",
-						"chatIdPlaceholder",
-						"threadIdLabel",
-						"threadIdPlaceholder",
-						"chatLabelLabel",
-						"chatLabelPlaceholder",
-						"connect",
-						"loadError",
-						"botTokenSavedPlaceholder"
 					]
 				},
 				"repositoryBrowser": {
@@ -10166,429 +9541,6 @@
 				},
 				"invitationEmailFailed": {
 					"type": "string"
-				},
-				"billing": {
-					"type": "object",
-					"additionalProperties": false,
-					"properties": {
-						"pageTitle": {
-							"type": "string"
-						},
-						"subtitle": {
-							"type": "string"
-						},
-						"disabled": {
-							"type": "string"
-						},
-						"currentPlan": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"title": {
-									"type": "string"
-								}
-							},
-							"required": ["title"]
-						},
-						"foundingFree": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"title": {
-									"type": "string"
-								},
-								"badge": {
-									"type": "string"
-								},
-								"description": {
-									"type": "string"
-								}
-							},
-							"required": ["title", "badge", "description"]
-						},
-						"seats_one": {
-							"type": "string"
-						},
-						"seats_zero": {
-							"type": "string"
-						},
-						"seats_two": {
-							"type": "string"
-						},
-						"seats_few": {
-							"type": "string"
-						},
-						"seats_many": {
-							"type": "string"
-						},
-						"seats_other": {
-							"type": "string"
-						},
-						"accessEnds": {
-							"type": "string"
-						},
-						"renews": {
-							"type": "string"
-						},
-						"portalHint": {
-							"type": "string"
-						},
-						"manage": {
-							"type": "string"
-						},
-						"opening": {
-							"type": "string"
-						},
-						"trial": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"activeTitle": {
-									"type": "string"
-								},
-								"expiredTitle": {
-									"type": "string"
-								},
-								"expiredDescription": {
-									"type": "string"
-								},
-								"noDate": {
-									"type": "string"
-								},
-								"badgeDaysLeft_one": {
-									"type": "string"
-								},
-								"badgeDaysLeft_zero": {
-									"type": "string"
-								},
-								"badgeDaysLeft_two": {
-									"type": "string"
-								},
-								"badgeDaysLeft_few": {
-									"type": "string"
-								},
-								"badgeDaysLeft_many": {
-									"type": "string"
-								},
-								"badgeDaysLeft_other": {
-									"type": "string"
-								}
-							},
-							"required": [
-								"activeTitle",
-								"expiredTitle",
-								"expiredDescription",
-								"noDate"
-							]
-						},
-						"choosePlan": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"title": {
-									"type": "string"
-								},
-								"subtitle": {
-									"type": "string"
-								}
-							},
-							"required": ["title", "subtitle"]
-						},
-						"interval": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"monthly": {
-									"type": "string"
-								},
-								"annual": {
-									"type": "string"
-								},
-								"annualBadge": {
-									"type": "string"
-								}
-							},
-							"required": ["monthly", "annual", "annualBadge"]
-						},
-						"mostPopular": {
-							"type": "string"
-						},
-						"choose": {
-							"type": "string"
-						},
-						"starting": {
-							"type": "string"
-						},
-						"processedBy": {
-							"type": "string"
-						},
-						"adminsOnly": {
-							"type": "string"
-						},
-						"price": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"perMonth": {
-									"type": "string"
-								},
-								"perYear": {
-									"type": "string"
-								},
-								"perUserMonth": {
-									"type": "string"
-								},
-								"perUserYear": {
-									"type": "string"
-								},
-								"billedMonthly": {
-									"type": "string"
-								},
-								"billedYearly": {
-									"type": "string"
-								},
-								"billedYearlyPerUser": {
-									"type": "string"
-								}
-							},
-							"required": [
-								"perMonth",
-								"perYear",
-								"perUserMonth",
-								"perUserYear",
-								"billedMonthly",
-								"billedYearly",
-								"billedYearlyPerUser"
-							]
-						},
-						"plans": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"personal": {
-									"type": "object",
-									"additionalProperties": false,
-									"properties": {
-										"name": {
-											"type": "string"
-										},
-										"tagline": {
-											"type": "string"
-										}
-									},
-									"required": ["name", "tagline"]
-								},
-								"team": {
-									"type": "object",
-									"additionalProperties": false,
-									"properties": {
-										"name": {
-											"type": "string"
-										},
-										"tagline": {
-											"type": "string"
-										}
-									},
-									"required": ["name", "tagline"]
-								}
-							},
-							"required": ["personal", "team"]
-						},
-						"features": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"singleUser": {
-									"type": "string"
-								},
-								"unlimitedMembers": {
-									"type": "string"
-								},
-								"unlimitedProjects": {
-									"type": "string"
-								},
-								"roles": {
-									"type": "string"
-								},
-								"backups": {
-									"type": "string"
-								},
-								"emailSupport": {
-									"type": "string"
-								},
-								"prioritySupport": {
-									"type": "string"
-								}
-							},
-							"required": [
-								"singleUser",
-								"unlimitedMembers",
-								"unlimitedProjects",
-								"roles",
-								"backups",
-								"emailSupport",
-								"prioritySupport"
-							]
-						},
-						"status": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"active": {
-									"type": "string"
-								},
-								"trialing": {
-									"type": "string"
-								},
-								"past_due": {
-									"type": "string"
-								},
-								"scheduled_cancel": {
-									"type": "string"
-								},
-								"canceled": {
-									"type": "string"
-								},
-								"expired": {
-									"type": "string"
-								},
-								"paused": {
-									"type": "string"
-								}
-							},
-							"required": [
-								"active",
-								"trialing",
-								"past_due",
-								"scheduled_cancel",
-								"canceled",
-								"expired",
-								"paused"
-							]
-						},
-						"trialCard": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"daysLeft_one": {
-									"type": "string"
-								},
-								"daysLeft_zero": {
-									"type": "string"
-								},
-								"daysLeft_two": {
-									"type": "string"
-								},
-								"daysLeft_few": {
-									"type": "string"
-								},
-								"daysLeft_many": {
-									"type": "string"
-								},
-								"daysLeft_other": {
-									"type": "string"
-								},
-								"ended": {
-									"type": "string"
-								},
-								"activeDescription": {
-									"type": "string"
-								},
-								"endingDescription": {
-									"type": "string"
-								},
-								"expiredDescription": {
-									"type": "string"
-								},
-								"viewPlans": {
-									"type": "string"
-								},
-								"choosePlan": {
-									"type": "string"
-								},
-								"dismiss": {
-									"type": "string"
-								}
-							},
-							"required": [
-								"ended",
-								"activeDescription",
-								"endingDescription",
-								"expiredDescription",
-								"viewPlans",
-								"choosePlan",
-								"dismiss"
-							]
-						},
-						"expiredCallout": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"title": {
-									"type": "string"
-								},
-								"adminDescription": {
-									"type": "string"
-								},
-								"memberDescription": {
-									"type": "string"
-								},
-								"action": {
-									"type": "string"
-								}
-							},
-							"required": [
-								"title",
-								"adminDescription",
-								"memberDescription",
-								"action"
-							]
-						},
-						"openFailed": {
-							"type": "string"
-						},
-						"checkoutSuccess": {
-							"type": "object",
-							"additionalProperties": false,
-							"properties": {
-								"title": {
-									"type": "string"
-								},
-								"description": {
-									"type": "string"
-								}
-							},
-							"required": ["title", "description"]
-						}
-					},
-					"required": [
-						"pageTitle",
-						"subtitle",
-						"disabled",
-						"currentPlan",
-						"foundingFree",
-						"accessEnds",
-						"renews",
-						"portalHint",
-						"manage",
-						"opening",
-						"trial",
-						"choosePlan",
-						"interval",
-						"mostPopular",
-						"choose",
-						"starting",
-						"processedBy",
-						"adminsOnly",
-						"price",
-						"plans",
-						"features",
-						"status",
-						"trialCard",
-						"expiredCallout",
-						"openFailed",
-						"checkoutSuccess"
-					]
 				},
 				"chatIntegrations": {
 					"type": "object",
@@ -11986,7 +10938,6 @@
 				"workspacePlugins",
 				"workspaceImport",
 				"projectGeneral",
-				"tangledIntegration",
 				"projectIntegrations",
 				"projectVisibility",
 				"projectWorkflow",
@@ -11996,11 +10947,7 @@
 				"githubIntegration",
 				"giteaIntegration",
 				"gitlabIntegration",
-				"slackIntegration",
-				"discordIntegration",
-				"mattermostIntegration",
 				"genericWebhookIntegration",
-				"telegramIntegration",
 				"repositoryBrowser",
 				"tasksImportExport",
 				"workflowEditor",
@@ -12009,7 +10956,6 @@
 				"securityPage",
 				"calendarFeeds",
 				"invitationEmailFailed",
-				"billing",
 				"chatIntegrations",
 				"codeHosting",
 				"shared",

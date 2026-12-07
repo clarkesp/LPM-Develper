@@ -32,7 +32,6 @@ function config(overrides: Partial<GetConfigResponse> = {}) {
     customOAuthLogoutUrl: null,
     customOAuthManagedProfileFields: [],
     customOAuthAccountUrl: null,
-    billingEnabled: false,
     ...overrides,
   } satisfies GetConfigResponse;
 }

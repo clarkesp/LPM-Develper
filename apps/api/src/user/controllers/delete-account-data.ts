@@ -1,10 +1,5 @@
 import { APIError } from "better-auth/api";
 import { and, eq, inArray } from "drizzle-orm";
-import {
-  findBillableWorkspaces,
-  formatBillableWorkspacesMessage,
-} from "../../billing/controllers/find-billable-workspaces";
-import { syncWorkspaceSeats } from "../../billing/controllers/sync-seats";
 import db from "../../database";
 import { revokeWorkspaceConnections } from "../../ws";
 import {
@@ -78,19 +73,6 @@ export async function deleteAccountData(userId: string, database: DbOrTx = db) {
     });
   }
 
-  const billable = await findBillableWorkspaces(
-    plan.workspaceIdsToDelete,
-    database,
-  );
-  if (billable.length > 0) {
-    throw new APIError("CONFLICT", {
-      code: "WORKSPACE_HAS_ACTIVE_SUBSCRIPTION",
-      message: formatBillableWorkspacesMessage(
-        billable.map((workspace) => workspace.name),
-      ),
-    });
-  }
-
   if (plan.workspaceIdsToDelete.length > 0) {
     const admins = await database
       .select({ userId: userTable.id })
@@ -121,16 +103,6 @@ export async function deleteAccountData(userId: string, database: DbOrTx = db) {
           inArray(workspaceUserTable.workspaceId, plan.workspaceIdsToLeave),
         ),
       );
-
-    for (const workspaceId of plan.workspaceIdsToLeave) {
-      await syncWorkspaceSeats(workspaceId, database).catch((error) => {
-        console.error(
-          "Seat sync after account deletion failed:",
-          workspaceId,
-          error,
-        );
-      });
-    }
   }
 
   for (const workspaceId of plan.workspaceIdsToLeave) {

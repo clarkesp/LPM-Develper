@@ -1,16 +1,10 @@
 import type { OpenAPIHono } from "@hono/zod-openapi";
 import type { ApiEnvironment } from "./api-environment";
-import {
-  handleBackchannelLogoutRoute,
-  MAX_LOGOUT_REQUEST_BYTES,
-  noStore,
-} from "./backchannel-logout";
 import { publicCalendarFeed } from "./calendar-feed";
 import { validationHookWithMessage } from "./errors/validation-error";
 import { handleGiteaWebhookRoute } from "./gitea-integration";
 import { handleGithubWebhookRoute } from "./github-integration";
 import { handleGitlabWebhookRoute } from "./gitlab-integration";
-import { tangledWebhook } from "./tangled-integration/webhook";
 import getInstanceStatus from "./instance/controllers/get-instance-status";
 import { createRoute, errorResponse, jsonResponse, z } from "./openapi";
 import { dispatchPluginWebhook, servePluginAsset } from "./plugin-host";
@@ -21,9 +15,10 @@ import {
 } from "./task/description-pages";
 import { boardSchema, descriptionPageSchema } from "./task/response";
 import { descriptionPageQuery, listTasksQuery } from "./task/schema";
-import { boundedRequestBody } from "./utils/bounded-request-body";
 import { getInvitationDetails } from "./utils/check-registration-allowed";
 import { registerDevLogin } from "./dev-login";
+import { registerBackupRoutes } from "./backup/routes";
+import { registerLocalFolderRoutes } from "./local-folder/routes";
 
 export function registerPublicRoutes(api: OpenAPIHono<ApiEnvironment>) {
   api.get("/health", (c) => {
@@ -31,6 +26,8 @@ export function registerPublicRoutes(api: OpenAPIHono<ApiEnvironment>) {
   });
 
   registerDevLogin(api);
+  registerBackupRoutes(api);
+  registerLocalFolderRoutes(api);
 
   api.openapi(
     createRoute({
@@ -160,8 +157,6 @@ export function registerPublicRoutes(api: OpenAPIHono<ApiEnvironment>) {
 
   api.route("/calendar-feed", publicCalendarFeed);
 
-  const tangledWebhookApi = api.route("/tangled-integration", tangledWebhook);
-
   api.post("/github-integration/webhook", handleGithubWebhookRoute);
 
   api.post(
@@ -177,18 +172,11 @@ export function registerPublicRoutes(api: OpenAPIHono<ApiEnvironment>) {
   api.get("/plugins/:pluginId/assets/*", servePluginAsset);
   api.all("/plugins/:pluginId/webhooks/*", dispatchPluginWebhook);
 
-  api.post(
-    "/auth/oauth2/backchannel-logout/custom",
-    noStore,
-    boundedRequestBody(MAX_LOGOUT_REQUEST_BYTES),
-    handleBackchannelLogoutRoute,
-  );
-
   const invitationPublicApi = api.get("/invitation/public/:id", async (c) => {
     const { id } = c.req.param();
     const result = await getInvitationDetails(id);
     return c.json(result);
   });
 
-  return { publicProjectApi, invitationPublicApi, tangledWebhookApi };
+  return { publicProjectApi, invitationPublicApi };
 }

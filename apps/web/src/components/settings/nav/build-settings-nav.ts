@@ -3,7 +3,6 @@ import {
   Bell,
   Building2,
   Code,
-  CreditCard,
   Import,
   KeyRound,
   LayoutDashboard,
@@ -35,7 +34,6 @@ type Translate = (key: string) => string;
 type BuildSettingsNavInput = {
   t: Translate;
   workspaceName?: string;
-  billingEnabled: boolean;
   canImport: boolean;
   /** The signed-in user's instance permissions. */
   adminPermissions: readonly InstancePermission[];
@@ -130,7 +128,6 @@ function buildProject(
 export function buildSettingsNav({
   t,
   workspaceName,
-  billingEnabled,
   canImport,
   adminPermissions,
   projects,
@@ -214,16 +211,6 @@ export function buildSettingsNav({
                 label: t("settings:workspaceImport.title"),
                 to: "/dashboard/settings/workspace/import",
                 icon: Import,
-              },
-            ]
-          : []),
-        ...(billingEnabled
-          ? [
-              {
-                id: "workspace-billing",
-                label: t("settings:billing.pageTitle"),
-                to: "/dashboard/settings/workspace/billing",
-                icon: CreditCard,
               },
             ]
           : []),

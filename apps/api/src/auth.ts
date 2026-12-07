@@ -46,14 +46,6 @@ import type { AccessControl } from "better-auth/plugins/access";
 import type { UserWithAnonymous } from "better-auth/plugins/anonymous";
 import { config } from "dotenv-mono";
 import { eq, sql } from "drizzle-orm";
-import {
-  assertBackchannelLogoutEnv,
-  resolveBackchannelLogoutConfig,
-} from "./backchannel-logout/config";
-import {
-  rememberSignInSessionId,
-  takeSignInSessionId,
-} from "./backchannel-logout/sign-in-session-id";
 import db, { schema } from "./database";
 import { authDatabaseAdapter } from "./database/auth-adapter";
 import {
@@ -190,7 +182,6 @@ const authSecret = (() => {
 
 try {
   assertCustomOAuthEnv();
-  assertBackchannelLogoutEnv();
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error));
   process.exit(1);
@@ -253,7 +244,7 @@ async function shouldDeliverSignInEmail(email: string) {
   return true;
 }
 
-function getAuthEmailCopy(locale?: string | null, instanceName = "Kaneo") {
+function getAuthEmailCopy(locale?: string | null, instanceName = "LPM") {
   const localeKey = getLocaleKey(locale);
 
   if (localeKey === "de") {
@@ -872,25 +863,7 @@ export const auth = betterAuth({
         },
       },
     },
-    account: {
-      create: {
-        before: async (account, ctx) => {
-          rememberSignInSessionId(account.idToken, ctx);
-        },
-      },
-      update: {
-        before: async (account, ctx) => {
-          rememberSignInSessionId(account.idToken, ctx);
-        },
-      },
-    },
     session: {
-      create: {
-        before: async (_session, ctx) => {
-          const oidcSid = takeSignInSessionId(ctx);
-          if (oidcSid) return { data: { oidcSid } };
-        },
-      },
       delete: {
         // Sign-out, revoking other sessions, password resets and deactivation
         // all end sessions here; close their realtime connections right away.
@@ -1055,8 +1028,7 @@ export const auth = betterAuth({
             (ctx.path === "/sign-in/social" &&
               ctx.body?.provider === "custom" &&
               ctx.body?.idToken)) &&
-          (parseManagedProfileFields().length > 0 ||
-            resolveBackchannelLogoutConfig().enabled)
+          parseManagedProfileFields().length > 0
         ) {
           throw new APIError("NOT_FOUND");
         }

@@ -5,7 +5,6 @@ import { getSettingsBreadcrumb } from "@/components/settings/nav/get-settings-br
 const nav = buildSettingsNav({
   t: (key) => key,
   workspaceName: "Acme",
-  billingEnabled: false,
   canImport: false,
   adminPermissions: [
     "users:read",

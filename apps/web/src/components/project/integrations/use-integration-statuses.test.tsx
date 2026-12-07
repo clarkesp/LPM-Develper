@@ -14,15 +14,7 @@ const fetchers = vi.hoisted(() => ({
   github: vi.fn(),
   gitea: vi.fn(),
   gitlab: vi.fn(),
-  slack: vi.fn(),
-  discord: vi.fn(),
-  mattermost: vi.fn(),
-  telegram: vi.fn(),
   webhook: vi.fn(),
-  tangled: vi.fn(),
-}));
-vi.mock("@/fetchers/tangled-integration/connection", () => ({
-  getTangledConnection: fetchers.tangled,
 }));
 vi.mock("@/fetchers/github-integration/get-github-integration", () => ({
   default: fetchers.github,
@@ -32,18 +24,6 @@ vi.mock("@/fetchers/gitea-integration/get-gitea-integration", () => ({
 }));
 vi.mock("@/fetchers/gitlab-integration/get-gitlab-integration", () => ({
   default: fetchers.gitlab,
-}));
-vi.mock("@/fetchers/slack-integration/get-slack-integration", () => ({
-  default: fetchers.slack,
-}));
-vi.mock("@/fetchers/discord-integration/get-discord-integration", () => ({
-  default: fetchers.discord,
-}));
-vi.mock("@/fetchers/mattermost-integration/get-mattermost-integration", () => ({
-  default: fetchers.mattermost,
-}));
-vi.mock("@/fetchers/telegram-integration/get-telegram-integration", () => ({
-  default: fetchers.telegram,
 }));
 vi.mock(
   "@/fetchers/generic-webhook-integration/get-generic-webhook-integration",
@@ -64,34 +44,18 @@ afterEach(() => {
   client.clear();
 });
 describe("useIntegrationStatuses", () => {
-  it("reports the connected Tangled repository", async () => {
-    fetchers.tangled.mockResolvedValue({
-      repositoryUrl: "https://tangled.org/owner/repo",
-      isActive: true,
-    });
-    const { result } = renderHook(() => useIntegrationStatuses("p1"), {
-      wrapper,
-    });
-    await waitFor(() =>
-      expect(result.current.statuses.tangled).toEqual({
-        state: "connected",
-        detail: "https://tangled.org/owner/repo",
-      }),
-    );
-  });
   it("reads all integrations without a management permission gate", async () => {
-    fetchers.slack.mockResolvedValue({
-      webhookConfigured: true,
-      channelName: "general",
+    fetchers.gitlab.mockResolvedValue({
+      projectPath: "group/repo",
       isActive: true,
     });
     const { result } = renderHook(() => useIntegrationStatuses("p1"), {
       wrapper,
     });
     await waitFor(() =>
-      expect(result.current.statuses.slack).toEqual({
+      expect(result.current.statuses.gitlab).toEqual({
         state: "connected",
-        detail: "#general",
+        detail: "group/repo",
       }),
     );
     for (const fetcher of Object.values(fetchers))

@@ -10,7 +10,6 @@ import {
 import { postToGenericWebhook } from "../plugins/generic-webhook/client";
 import { giteaFetch } from "../plugins/gitea/utils/gitea-api";
 import { gitlabFetch } from "../plugins/gitlab/utils/gitlab-api";
-import { postToMattermost } from "../plugins/mattermost/client";
 import { assertPublicDestination } from "./assert-public-destination";
 import { sendOutboundRequest } from "./outbound-request";
 
@@ -84,7 +83,6 @@ describe("outbound connection destination validation", () => {
     ],
     ["Gitea", (url: string) => giteaFetch(url, "token", "/user")],
     ["GitLab", (url: string) => gitlabFetch(url, "token", "private", "/user")],
-    ["Mattermost", (url: string) => postToMattermost(url, { text: "Task" })],
   ] as const)(
     "blocks a private connection answer for %s",
     async (_name, send) => {

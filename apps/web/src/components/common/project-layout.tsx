@@ -16,6 +16,7 @@ import { useGoToProjectView } from "@/components/project/views/use-go-to-project
 import { useProjectViewShortcuts } from "@/components/project/views/use-project-view-shortcuts";
 import { useTasksView } from "@/components/project/views/use-tasks-view";
 import { viewLocation } from "@/components/project/views/view-location";
+import { LocalFolderBadge } from "@/components/project/local-folder-badge";
 import CreateProjectModal from "@/components/shared/modals/create-project-modal";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import {
@@ -154,6 +155,12 @@ export default function ProjectLayout({
               onSelectProject={handleProjectSwitch}
               onAddProject={() => setIsCreateProjectModalOpen(true)}
             />
+          </div>
+
+          <div className="ml-auto min-w-0">
+            <TooltipProvider>
+              <LocalFolderBadge projectId={projectId} />
+            </TooltipProvider>
           </div>
         </div>
       </Layout.Header>

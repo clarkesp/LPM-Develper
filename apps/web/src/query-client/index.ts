@@ -1,11 +1,10 @@
-import * as Sentry from "@sentry/react";
 import { MutationCache, QueryCache, QueryClient } from "@tanstack/react-query";
 import { handleUnauthorized, isUnauthorizedError } from "@/lib/http-error";
 import { isForbiddenOrNotFound } from "@/lib/is-forbidden-or-not-found";
 
 // TanStack raises these before any fetcher-level message exists; CORS rejections
-// from the browser also surface here. Used both to skip auto-retry and to tag
-// the captured event so offline-tab reloads don't drown the queue.
+// from the browser also surface here. Used both to skip auto-retry and to
+// rate-limit logging so an offline tab doesn't flood the console.
 function isNetworkError(error: unknown): boolean {
   if (!(error instanceof Error)) return false;
   return (
@@ -25,7 +24,7 @@ function isCancellationError(error: Error): boolean {
   );
 }
 
-// In-module cooldown so an offline tab doesn't fire one Sentry event per cache
+// In-module cooldown so an offline tab doesn't log one error per cache
 // entry on every retry tick. Network-class only; API errors are not rate-limited.
 const NETWORK_REPORT_COOLDOWN_MS = 60_000;
 const networkErrorCooldowns = new Map<string, number>();
@@ -51,7 +50,7 @@ function captureCacheError(error: unknown, context: "query" | "mutation") {
     if (networkErrorCooldowns.size > 50) networkErrorCooldowns.clear();
   }
 
-  Sentry.captureException(error, { tags: { area } });
+  console.error(`[${area}]`, error);
 }
 
 const queryClient = new QueryClient({

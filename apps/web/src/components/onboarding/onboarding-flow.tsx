@@ -8,8 +8,6 @@ import {
   DEFAULT_WORKSPACE_USAGE,
   type WorkspaceUsage,
 } from "@/constants/onboarding";
-import { getBilling } from "@/fetchers/billing/get-billing";
-import { useCreateCheckout } from "@/hooks/mutations/billing/use-billing-actions";
 import useSignOut from "@/hooks/mutations/use-sign-out";
 import useGetConfig from "@/hooks/queries/config/use-get-config";
 import { prefetchBoard } from "@/hooks/queries/task/prefetch-board";
@@ -17,12 +15,6 @@ import useCreateWorkspace from "@/hooks/queries/workspace/use-create-workspace";
 import useWorkspaceCreationAccess from "@/hooks/use-workspace-creation-access";
 import { track } from "@/lib/analytics/track";
 import { authClient } from "@/lib/auth-client";
-import {
-  getTrialState,
-  recommendedPlanFor,
-  type TrialState,
-} from "@/lib/billing";
-import { clearCheckoutIntent, readCheckoutIntent } from "@/lib/checkout-intent";
 import generateProjectSlug from "@/lib/generate-project-id";
 import {
   createStarterProject,
@@ -39,7 +31,6 @@ import {
   getStepProgress,
   type OnboardingStepId,
 } from "./onboarding-steps";
-import { PlanStep } from "./plan-step";
 import { WorkspacePreview } from "./preview/workspace-preview";
 import { ProjectStep } from "./project-step";
 import { ReadyStep } from "./ready-step";
@@ -70,17 +61,11 @@ export function OnboardingFlow() {
   );
   const [invitedCount, setInvitedCount] = useState(0);
   const [created, setCreated] = useState<CreatedWorkspace | null>(null);
-  const [trial, setTrial] = useState<TrialState | null>(null);
   const [isCreating, setIsCreating] = useState(false);
   const [opening, setOpening] = useState(false);
-  const [intent] = useState(readCheckoutIntent);
-  const checkout = useCreateCheckout(created?.workspaceId);
 
   const canInvite = isCloud || config?.hasSmtp === true;
-  const offersPlan = trial
-    ? trial.kind !== "none"
-    : isCloud && config?.billingEnabled === true;
-  const steps = getOnboardingSteps({ usage, canInvite, offersPlan });
+  const steps = getOnboardingSteps({ usage, canInvite });
   const name = workspaceName.trim();
   const projectKey = generateProjectSlug(projectName) || FALLBACK_PROJECT_SLUG;
   const stepIndex = steps.indexOf(step);
@@ -141,29 +126,8 @@ export function OnboardingFlow() {
       }
       await queryClient.invalidateQueries({ queryKey: ["projects"] });
 
-      let trialState: TrialState = { kind: "none" };
-      if (isCloud) {
-        try {
-          const billing = await queryClient.fetchQuery({
-            queryKey: ["billing", workspace.id],
-            queryFn: () => getBilling(workspace.id),
-          });
-          trialState = getTrialState(billing);
-        } catch {}
-      }
-
       setCreated({ workspaceId: workspace.id, projectId });
-      setTrial(trialState);
-      setStep(
-        getNextStep(
-          getOnboardingSteps({
-            usage,
-            canInvite,
-            offersPlan: trialState.kind !== "none",
-          }),
-          "project",
-        ),
-      );
+      setStep(getNextStep(steps, "project"));
     } catch (error) {
       toast.error(
         error instanceof Error && error.message
@@ -173,11 +137,6 @@ export function OnboardingFlow() {
     } finally {
       setIsCreating(false);
     }
-  };
-
-  const startTrial = () => {
-    clearCheckoutIntent();
-    setOpening(true);
   };
 
   const handleSignOut = async () => {
@@ -242,20 +201,6 @@ export function OnboardingFlow() {
             }}
           />
         ) : null;
-      case "plan":
-        return (
-          <PlanStep
-            canTrial={trial?.kind === "active"}
-            recommended={recommendedPlanFor(usage)}
-            intent={intent}
-            isStartingCheckout={checkout.isPending}
-            onStartTrial={startTrial}
-            onSubscribe={(choice) => {
-              clearCheckoutIntent();
-              checkout.mutate(choice);
-            }}
-          />
-        );
       default:
         return (
           <ReadyStep
@@ -289,16 +234,6 @@ export function OnboardingFlow() {
     invite: {
       title: t("auth:onboarding.invite.title"),
       description: t("auth:onboarding.invite.description", { name }),
-    },
-    plan: {
-      title: t("auth:onboarding.plan.title"),
-      description:
-        trial?.kind === "active"
-          ? t("auth:onboarding.plan.descriptionTrial", {
-              name,
-              count: trial.daysLeft,
-            })
-          : t("auth:onboarding.cloud.plan.trialUsed"),
     },
     ready: {
       title: t("auth:onboarding.ready.title", { name }),
