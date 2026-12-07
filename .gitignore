@@ -64,12 +64,12 @@ apps/web/.tanstack/
 .vitest/
 
 # local PGlite database
-data/
+/data/
 
 # Personal, not shared
-zbox/
+/zbox/
 CLAUDE.local.md
 
 # Local database backups
-backups/
-data.before-restore-*/
+/backups/
+/data.before-restore-*/
